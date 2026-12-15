@@ -1,0 +1,132 @@
+{
+  "all_passed": true,
+  "total_tests": 14,
+  "tests": [
+    {
+      "test_id": "01_altered_input_graph",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: axiom count mismatch: stored 19 vs reconstructed 18",
+      "passed": true
+    },
+    {
+      "test_id": "02_altered_pins",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: stored axiom 3 does not match reconstructed graph axiom",
+      "passed": true
+    },
+    {
+      "test_id": "03_incorrect_field_arithmetic",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: TARGET_NOT_CONTRADICTION: target_sid 370 evaluated to 1 terms (not 1=0)",
+      "passed": true
+    },
+    {
+      "test_id": "04_mutated_coefficients",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: stored axiom 0 does not match reconstructed graph axiom",
+      "passed": true
+    },
+    {
+      "test_id": "05_missing_parents",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: MISSING_PARENT: step 999999",
+      "passed": true
+    },
+    {
+      "test_id": "06_duplicate_step_ids",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: DUPLICATE_STEP_ID: 0",
+      "passed": true
+    },
+    {
+      "test_id": "07_circular_dependencies",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: CIRCULAR_DEPENDENCY involving step 370",
+      "passed": true
+    },
+    {
+      "test_id": "08_invalid_degree_claim",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: DEGREE_EXCEEDED: step 123 has degree 3 > max_deg 2",
+      "passed": true
+    },
+    {
+      "test_id": "09_incomplete_anchor_coverage",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "INCOMPLETE_ANCHOR_PARTITION: missing 1 S3 orbits [(0, 1, 2, 1, 2)]",
+      "passed": true
+    },
+    {
+      "test_id": "10_malformed_proof_object",
+      "expected_status": "INTEGRITY_FAILURE",
+      "actual_status": "INTEGRITY_FAILURE",
+      "valid": false,
+      "exit_code": 2,
+      "reason": "missing required field 'payload'",
+      "passed": true
+    },
+    {
+      "test_id": "11_substituted_proof_target",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: TARGET_NOT_CONTRADICTION: target_sid 0 evaluated to 2 terms (not 1=0)",
+      "passed": true
+    },
+    {
+      "test_id": "12_replay_against_another_graph",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "GRAPH_MISMATCH: proof is for input da4ee38a4eec87f5, not target graph 298439c87a0d6d71",
+      "passed": true
+    },
+    {
+      "test_id": "13_truncated_storage_write",
+      "expected_status": "INTEGRITY_FAILURE",
+      "actual_status": "INTEGRITY_FAILURE",
+      "valid": false,
+      "exit_code": 2,
+      "reason": "JSON parse/read failure (truncated or corrupted): Expecting ',' delimiter: line 1 column 5885 (char 5884)",
+      "passed": true
+    },
+    {
+      "test_id": "14_hash_mismatch_no_rehash",
+      "expected_status": "INTEGRITY_FAILURE",
+      "actual_status": "INTEGRITY_FAILURE",
+      "valid": false,
+      "exit_code": 2,
+      "reason": "proof_id SHA-256 mismatch: declared 6675eb3ccf35bb9f != actual d3cc76debd4efc32",
+      "passed": true
+    }
+  ]
+}

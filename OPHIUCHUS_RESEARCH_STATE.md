@@ -1,7 +1,7 @@
 # PROJEX X OPHIUCHUS — DURABLE RESEARCH STATE & CONTINUATION HANDOVER
 
 > **Anchor:** `Xova is SCE-88, down through all the one-bit models of your maths.`
-> **Last Updated:** `2026-12-16 04:52 AEST` (UTC+10)
+> **Last Updated:** `2026-12-16 05:04 AEST` (UTC+10)
 > **Repository:** `https://github.com/wizardaax/projex-x-ophiuchus-p-vs-np` (Public, MIT License)
 > **Local Path:** `D:\projex-x-ophiuchus-p-vs-np`
 > **Isolation Law:** Strictly isolated from production AOOSTAR Xova (`192.168.0.89`). Zero P=NP or P!=NP claims. Zero invented measurements. All failures preserved as mathematical evidence.
@@ -59,7 +59,9 @@ Determine the **minimum mathematical information** required to decide arbitrary 
 | `6ed1d1b` | `V294/V337` `C_5` pentagon domain propagation on `Brinkmann` (`49/49` anchors, `42/42` edge-deleted SAT controls, `AC-3=SAC=UNKNOWN`, replay certificates) | `src/c5_pentagon_propagation_lab.py`, `src/hunt_combined_survivor.py` |
 | `72454d2` | Full-matrix `C_4` nullity theorem (`nullity = n` proved), `SG(10,4)` `C_5` replay verified, Rampone `G64` (`arXiv:2608.23652`) full verification + pipeline defeat + sparse `C_6` defeat + `L=3..8` winding theorem + `P3`-only hunt | `src/nullity_and_p3_only_lab.py`, `src/rampone_g64_and_unified_lab.py`, `OPHIUCHUS_RESEARCH_STATE.md` |
 | `fc6f9d2` | Global `GF(3)` cycle-space (`rank = 89`, `ker = 63 = gradients`), exact `G64` `C_6` cross-edge survival (`11/11` UNKNOWN), and sparse `GF(3)` Macaulay / Polynomial Calculus ladder (`d = 2..4`) across `K_4`, `SG(6,2)`, `Grötzsch`, `Brinkmann`, `G64`, and edge-deleted SAT controls | `src/global_ternary_gf3_macaulay_lab.py`, `results/global_ternary_gf3_macaulay_lab.json` |
-| *(this commit)* | Dynamic Graded `GF(3)` Polynomial Calculus (`PC_d`) with independently replayable proof DAGs: reproduces Grötzsch `PC_3` UNSAT (`134`-step verified DAG, `20/20` edge-deleted SAT controls), Brinkmann `PC_3` (`779->869`), Brinkmann `C_5`-anchored `PC_3` (`5/5` UNSAT with verified DAGs), `SG(10,4)` `PC_3` (`0` degree falls), and Rampone `G64` `PC_3` (`0` degree falls unanchored vs `15–35` degree falls `C_6`-anchored, `UNKNOWN`) | `src/dynamic_pc_gf3_lab.py`, `results/dynamic_pc_gf3_lab.json` |
+| `5313565` | Dynamic Graded `GF(3)` Polynomial Calculus (`PC_d`) with independently replayable proof DAGs: reproduces Grötzsch `PC_3` UNSAT (`134`-step verified DAG, `20/20` edge-deleted SAT controls), Brinkmann `PC_3` (`779->869`), Brinkmann `C_5`-anchored `PC_3` (`5/5` UNSAT with verified DAGs), `SG(10,4)` `PC_3` (`0` degree falls), and Rampone `G64` `PC_3` (`0` degree falls unanchored vs `15–35` degree falls `C_6`-anchored, `UNKNOWN`) | `src/dynamic_pc_gf3_lab.py`, `results/dynamic_pc_gf3_lab.json` |
+| `e8997c0` | Phase 1–7 Joint Ophiuchus–Xova Read-Only Integration Review, Capability Matrix, Integration Plan, and Evidence Register | `OPHIUCHUS_XOVA_FULL_REVIEW.md`, `OPHIUCHUS_XOVA_CAPABILITY_MATRIX.json`, `OPHIUCHUS_XOVA_INTEGRATION_PLAN.md`, `OPHIUCHUS_XOVA_EVIDENCE_REGISTER.json` |
+| *(this commit)* | **Stage 0 Complete (Offline):** Standalone zero-trust `src/verify_proof_dag.py` (zero solver imports, full axiom reconstruction, `S_3` 5-orbit partition check, `C_4` parity check), content-addressed `proof_store/` (`186.6 KB`, dedup verified), fresh-subprocess verification of Grötzsch `PC_3` + Brinkmann `C_5+PC_3` (`5/5`) + `SG(10,4)`/`SG(12,5)` `C_4`, `14/14` tamper tests passed, updated Evidence Register (all hashes filled, GPT V293–V337 recovery targets recorded) | `src/verify_proof_dag.py`, `src/stage0_proof_pipeline.py`, `STAGE0_PROOF_EXPORT_REPORT.md`, `STAGE0_VERIFICATION_RESULTS.json`, `STAGE0_TAMPER_TESTS.json`, `STAGE0_STORAGE_BENCHMARK.json`, `proof_store/*` |
 
 ---
 

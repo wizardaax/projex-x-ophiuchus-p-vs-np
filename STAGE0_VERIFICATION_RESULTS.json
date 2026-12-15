@@ -1,0 +1,117 @@
+{
+  "schema_version": "stage0-verification-results-1.0",
+  "verifier_script": "src/verify_proof_dag.py",
+  "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
+  "regressions": {
+    "grotzsch_pc3": {
+      "claim_status": "REFUTED",
+      "execution_status": "COMPLETED",
+      "verification": {
+        "verification_status": "VALID_REFUTATION",
+        "valid": true,
+        "proof_kind": "DYNAMIC_PC_GF3",
+        "proof_id": "6675eb3ccf35bb9f7f2c513af12bfb3469999da4448d9803c084079a17ae2220",
+        "input_sha256": "da4ee38a4eec87f5f3ad55a34694cb4bc807345865e22f598614c89c407b6711",
+        "branches_verified": 1,
+        "total_dag_steps_replayed": 134,
+        "max_deg": 3,
+        "verifier_version": "stage0-verify-proof-dag-1.0.0",
+        "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
+        "verify_s": 0.016215,
+        "exit_code": 0
+      },
+      "pruned_dag_steps": 134,
+      "total_steps_before_pruning": 371,
+      "proof_support_axiom_count": 19,
+      "dedup_second_write_skipped": true
+    },
+    "grotzsch_20_edge_deleted_controls": {
+      "total_controls": 20,
+      "dsatur_sat": 20,
+      "pc3_false_unsat": 0,
+      "claim_status": "PROVEN_SAT_BY_WITNESS"
+    },
+    "brinkmann_c5_anchored_pc3": {
+      "claim_status": "REFUTED",
+      "execution_status": "COMPLETED",
+      "verification": {
+        "verification_status": "VALID_REFUTATION",
+        "valid": true,
+        "proof_kind": "DYNAMIC_PC_GF3",
+        "proof_id": "24443f535750f3a5f78ad54d832d871a412637ca951d9b7ac09bd1c684ae4acf",
+        "input_sha256": "095444695624e9c4fab8e5d3cadc3ab2a21fe2324ef8eb873b348bfbd915936f",
+        "branches_verified": 5,
+        "total_dag_steps_replayed": 2489,
+        "max_deg": 3,
+        "verifier_version": "stage0-verify-proof-dag-1.0.0",
+        "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
+        "verify_s": 0.044852,
+        "exit_code": 0
+      },
+      "branch_dag_steps": [
+        634,
+        470,
+        464,
+        443,
+        478
+      ],
+      "total_pruned_dag_steps": 2489
+    },
+    "brinkmann_unanchored_pc3": {
+      "claim_status": "UNKNOWN",
+      "execution_status": "COMPLETED_FIXED_POINT",
+      "verdict": "UNKNOWN",
+      "final_rank": 869,
+      "degree_falls": 6,
+      "seconds": 0.0179
+    },
+    "rampone_g64_unanchored_pc3": {
+      "claim_status": "UNKNOWN",
+      "execution_status": "COMPLETED_FIXED_POINT",
+      "verdict": "UNKNOWN",
+      "final_rank": 9362,
+      "degree_falls": 0,
+      "seconds": 0.17378
+    },
+    "resource_timeout_separation": {
+      "claim_status": "UNKNOWN",
+      "execution_status": "TIMEOUT",
+      "never_coerced_to_refuted": true,
+      "seconds": 0.05732
+    },
+    "c4_parity_certificates": {
+      "SG(10,4)_n25": {
+        "claim_status": "REFUTED",
+        "verification": {
+          "verification_status": "VALID_REFUTATION",
+          "valid": true,
+          "proof_kind": "GLOBAL_C4_GF2_PARITY",
+          "proof_id": "a4f22a6db6b92c917b5f8302c08585b545a74eb49449a704c1bf4ba4ce02da2f",
+          "input_sha256": "f0c157492d6364b1f883f43f67e1d1607dc4cedf2dd4b607e4e5a96b0aa0e6ba",
+          "certificate_cycles_verified": 27,
+          "verifier_version": "stage0-verify-proof-dag-1.0.0",
+          "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
+          "verify_s": 0.008633,
+          "exit_code": 0
+        },
+        "bytes": 1263
+      },
+      "SG(12,5)_n36": {
+        "claim_status": "REFUTED",
+        "verification": {
+          "verification_status": "VALID_REFUTATION",
+          "valid": true,
+          "proof_kind": "GLOBAL_C4_GF2_PARITY",
+          "proof_id": "07a828cfc890ec66a8839505279857703fb00a367549c2eb10637d9c9909a77c",
+          "input_sha256": "6531b20102ee817292ef4f353d3aa980966272b9734d970e3975f06c87dfdc9f",
+          "certificate_cycles_verified": 39,
+          "verifier_version": "stage0-verify-proof-dag-1.0.0",
+          "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
+          "verify_s": 0.00703,
+          "exit_code": 0
+        },
+        "bytes": 1699
+      }
+    }
+  }
+}
