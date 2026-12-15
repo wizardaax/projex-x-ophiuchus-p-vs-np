@@ -1,0 +1,332 @@
+{
+  "rampone_g64_verification": {
+    "provenance": {
+      "paper": "Glauco Rampone, Improved bounds for the smallest 4-chromatic graph of girth six (arXiv:2608.23652, 24 Aug 2026)",
+      "source_tar_sha256": "76b80ec7de840e9d637686868276b16c37381b4caca8ef4eaea7e30a311e2d66",
+      "verify_g64_py_sha256": "3280827092808f66a0670f793540a5fe96f087990fd7b5c83c13e825a7223372",
+      "record64_json_sha256": "01894ccbd3bc1e442b807217147194085a9dbd345cfa589a3ae2df0b81e8bdb5",
+      "g64_g6_sha256": "08fba47932d51977ae3a9105a4decea4b7e5a3788b07115c6af2a0e4b79e0f79"
+    },
+    "n": 64,
+    "m": 152,
+    "degree_distribution": {
+      "4": 16,
+      "5": 48
+    },
+    "connected": true,
+    "aut_shift8_verified": true,
+    "c3_count": 0,
+    "c4_count": 0,
+    "c5_count": 0,
+    "c6_count": 484,
+    "c6_enum_seconds": 0.0033,
+    "girth": 6,
+    "chi_le_4_verified": true,
+    "independent_dsatur_3col": {
+      "verdict": "UNSAT",
+      "nodes": 33128,
+      "seconds": 0.1607,
+      "valid_colouring": null
+    }
+  },
+  "rampone_g64_existing_pipeline": {
+    "P1": {
+      "verdict": "UNKNOWN",
+      "seconds": 6e-05
+    },
+    "P2_FIXPOINT": {
+      "verdict": "UNKNOWN",
+      "deduced_F_size": 0,
+      "seconds": 0.02016
+    },
+    "P3_FIXPOINT": {
+      "verdict": "UNKNOWN",
+      "deduced_F_size": 0,
+      "seconds": 3.58717
+    },
+    "C4_PARITY": {
+      "verdict": "UNKNOWN",
+      "c4_count": 0,
+      "seconds": 0.00022
+    },
+    "C5_PROPAGATION": {
+      "verdict": "UNKNOWN",
+      "c5_count": 0,
+      "seconds": 0.00028
+    },
+    "VERTEX_AC3_SAC": {
+      "ac3": "UNKNOWN",
+      "sac": "UNKNOWN"
+    }
+  },
+  "cycle_winding_projection_table": [
+    {
+      "L": 3,
+      "valid_3colourings": 6,
+      "s3_canonical_patterns": 1,
+      "allowed_windings": {
+        "-3": 3,
+        "3": 3
+      },
+      "gf2_neg_parity_counts": {
+        "0": 3,
+        "1": 3
+      },
+      "gf2_parity_forced": false
+    },
+    {
+      "L": 4,
+      "valid_3colourings": 18,
+      "s3_canonical_patterns": 3,
+      "allowed_windings": {
+        "0": 18
+      },
+      "gf2_neg_parity_counts": {
+        "0": 18
+      },
+      "gf2_parity_forced": true
+    },
+    {
+      "L": 5,
+      "valid_3colourings": 30,
+      "s3_canonical_patterns": 5,
+      "allowed_windings": {
+        "-3": 15,
+        "3": 15
+      },
+      "gf2_neg_parity_counts": {
+        "0": 15,
+        "1": 15
+      },
+      "gf2_parity_forced": false
+    },
+    {
+      "L": 6,
+      "valid_3colourings": 66,
+      "s3_canonical_patterns": 11,
+      "allowed_windings": {
+        "-6": 3,
+        "0": 60,
+        "6": 3
+      },
+      "gf2_neg_parity_counts": {
+        "0": 6,
+        "1": 60
+      },
+      "gf2_parity_forced": false
+    },
+    {
+      "L": 7,
+      "valid_3colourings": 126,
+      "s3_canonical_patterns": 21,
+      "allowed_windings": {
+        "-3": 63,
+        "3": 63
+      },
+      "gf2_neg_parity_counts": {
+        "0": 63,
+        "1": 63
+      },
+      "gf2_parity_forced": false
+    },
+    {
+      "L": 8,
+      "valid_3colourings": 258,
+      "s3_canonical_patterns": 43,
+      "allowed_windings": {
+        "-6": 24,
+        "0": 210,
+        "6": 24
+      },
+      "gf2_neg_parity_counts": {
+        "0": 210,
+        "1": 48
+      },
+      "gf2_parity_forced": false
+    }
+  ],
+  "rampone_g64_sparse_c6_shared": {
+    "verdict": "UNKNOWN",
+    "c6_count": 484,
+    "interacting_pairs": 40512,
+    "anchor_cycle": [
+      0,
+      15,
+      34,
+      2,
+      54,
+      49
+    ],
+    "include_cross_edges": false,
+    "struct_seconds": 0.0305,
+    "total_seconds": 5.8631,
+    "branches": [
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 16968,
+        "alive_total": 14911,
+        "initial_total": 31879,
+        "pattern": "010101"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 17019,
+        "alive_total": 14860,
+        "initial_total": 31879,
+        "pattern": "010102"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 16967,
+        "alive_total": 14912,
+        "initial_total": 31879,
+        "pattern": "010121"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 16940,
+        "alive_total": 14939,
+        "initial_total": 31879,
+        "pattern": "010201"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 16969,
+        "alive_total": 14910,
+        "initial_total": 31879,
+        "pattern": "010202"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 16751,
+        "alive_total": 15128,
+        "initial_total": 31879,
+        "pattern": "010212"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 16648,
+        "alive_total": 15231,
+        "initial_total": 31879,
+        "pattern": "012012"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 16846,
+        "alive_total": 15033,
+        "initial_total": 31879,
+        "pattern": "012021"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 16989,
+        "alive_total": 14890,
+        "initial_total": 31879,
+        "pattern": "012101"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 17054,
+        "alive_total": 14825,
+        "initial_total": 31879,
+        "pattern": "012102"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 76872,
+        "elims": 17058,
+        "alive_total": 14821,
+        "initial_total": 31879,
+        "pattern": "012121"
+      }
+    ]
+  },
+  "rampone_g64_sparse_c6_cross": {
+    "verdict": "TIMEOUT",
+    "c6_count": 484,
+    "interacting_pairs": 106436,
+    "anchor_cycle": [
+      0,
+      15,
+      34,
+      2,
+      54,
+      49
+    ],
+    "include_cross_edges": true,
+    "struct_seconds": 0.3177,
+    "total_seconds": 12.9394,
+    "branches": [
+      {
+        "status": "UNKNOWN",
+        "revisions": 201807,
+        "elims": 16976,
+        "alive_total": 14903,
+        "initial_total": 31879,
+        "pattern": "010101"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 201807,
+        "elims": 17027,
+        "alive_total": 14852,
+        "initial_total": 31879,
+        "pattern": "010102"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 201807,
+        "elims": 16975,
+        "alive_total": 14904,
+        "initial_total": 31879,
+        "pattern": "010121"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 201807,
+        "elims": 16948,
+        "alive_total": 14931,
+        "initial_total": 31879,
+        "pattern": "010201"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 201807,
+        "elims": 16977,
+        "alive_total": 14902,
+        "initial_total": 31879,
+        "pattern": "010202"
+      },
+      {
+        "status": "UNKNOWN",
+        "revisions": 201807,
+        "elims": 16759,
+        "alive_total": 15120,
+        "initial_total": 31879,
+        "pattern": "010212"
+      },
+      {
+        "status": "TIMEOUT",
+        "revisions": 0,
+        "elims": 0,
+        "pattern": "012012"
+      }
+    ]
+  },
+  "targeted_p3_only_hunt": {
+    "tested_unsat": 682,
+    "c4_unsat": 663,
+    "c4_miss_p3_unsat": 19,
+    "p3_only_witnesses": []
+  }
+}

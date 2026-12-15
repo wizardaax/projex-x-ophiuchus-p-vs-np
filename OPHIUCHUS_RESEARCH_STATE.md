@@ -1,0 +1,113 @@
+# PROJEX X OPHIUCHUS — DURABLE RESEARCH STATE & CONTINUATION HANDOVER
+
+> **Anchor:** `Xova is SCE-88, down through all the one-bit models of your maths.`
+> **Last Updated:** `2026-12-16 04:41 AEST` (UTC+10)
+> **Repository:** `https://github.com/wizardaax/projex-x-ophiuchus-p-vs-np` (Public, MIT License)
+> **Local Path:** `D:\projex-x-ophiuchus-p-vs-np`
+> **Isolation Law:** Strictly isolated from production AOOSTAR Xova (`192.168.0.89`). Zero P=NP or P!=NP claims. Zero invented measurements. All failures preserved as mathematical evidence.
+
+---
+
+## 1. Original Research Objective & Guiding Principles
+
+### Primary Objective
+Determine the **minimum mathematical information** required to decide arbitrary graph 3-colourability (`3-COL`), and test whether recursive factorisation, residual contradiction reconstruction, global algebraic cancellation, and overlapping local compatibility can compress exponential search — while measuring **every** computational cost (discovery, construction, storage, propagation, elimination, certificate generation, and independent verification) and deliberately hunting counterexamples.
+
+### Adam's Seven Research Principles & Hidden-Zero Foundation
+1. Examine what remains after cancellation.
+2. Study failures as information.
+3. Distinguish identical observations from identical future behaviour.
+4. Find the minimum retained information.
+5. Investigate what determines an outcome before that outcome becomes observable.
+6. Generalise across mathematical representations.
+7. Account for the cost of discovering structure.
+
+- **Hidden Zero:** `D = P - N`, `S = P + N`. Equal observable `D` does not guarantee equal future behaviour under weighted projection `D_w = ((w_P + w_N)/2) D + ((w_P - w_N)/2) S`.
+- **Fact Pentagon Discipline:** Every claim is evaluated on `{Claim, Evidence, Method, Challenge, Scope}` with status `+1` (supported), `0` (unresolved), or `-1` (refuted).
+
+---
+
+## 2. Historical Mathematical Dependencies Reconnected
+
+| Version | Mathematical Concept | Role in Ophiuchus |
+|---|---|---|
+| `V247–260` | SAT & algebraic constraints | Baseline constraint encodings |
+| `V286` | Contragradient duality | Dual cycle/cut spaces |
+| `V293` | Holonomy centralizers | Global sign-flip symmetry `1^m` |
+| `V294` | Multiple fixed-point intersections | `C_5` / `C_6` overlapping domain propagation |
+| `V298` | Separator interaction rank | Rank/Hankel frontier compression |
+| `V303–305` | Recursive response compression, Hankel minimality, composition costs | Accounting for discovery & reuse costs |
+| `V306–309` | Conflicting pathway reconstruction, moving-core factorisation | Odd-core & forbidden-mask (`F`) backbones |
+| `V310–315` | Opposing states, nonlinear observability, ternary equivalence classes | Hidden-zero pre-structure & `{-1, 0, +1}` increments |
+| `V329–332` | Complementary reconstruction | Three-way engine complementarity |
+| `V336–337` | Mixed-prime kernel maths & ordered cycle traces / holonomy | `GF(2)` parity vs `GF(3)` winding projection theorem |
+| `V338` | Odd-core antitone bridge (`src/xova_v338_odd_core_antitone.py`) | Zero-LLM stdlib bridge verified on AOOSTAR |
+
+---
+
+## 3. Verified Commit History
+
+| Commit | Milestone | Key Files |
+|---|---|---|
+| `c4dc441` | Untouched original archive (`4/4` SHA-256 verified) + Dec 16 continuation | `original/*`, `src/verify_original.py`, `docs/CONTINUATION_RECORD_2026_12_16.md` |
+| `0b49d59` | Zero-LLM stdlib bridge plugin for Xova/Jarvis | `src/xova_v338_odd_core_antitone.py` |
+| `4a94d9a` | MIT License (Adam Snellman / wizardaax) & public visibility | `LICENSE` |
+| `d304d18` | Hidden-zero polynomial probes (`P0/P1/P2`), GPT `n=8` pair, 20 Grötzsch blind spots | `src/hidden_zero_prestructure_lab.py` |
+| `5228dfa` | `P2-FIXPOINT` (`0/6144` misses on Grötzsch-e), Triangle-Free Blindness Theorem, `SG(6,2)` counterexample | `src/p2_fixpoint_counterexample_hunt.py` |
+| `e9eac76` | `P3-FIXPOINT`, GPT 14v `M*(C_7)` witness (`38->0`), `M*(C_5..C_13)` constant depth 3, `SG(6,2)` triangle correction, `SG(10,4)` & `SG(12,5)` P3 breakers | `src/p3_fixpoint_and_mycielski_hierarchy.py`, `src/hunt_p3_breaker.py` |
+| `9246cfb` | Global `C_4` `GF(2)` parity certificates (`10/10` `SG(4,1)..SG(22,10)`), 35v `SG(12,5)-{1}` P3 breaker, `Brinkmann` (`n=21`, girth 5) combined breaker | `src/global_c4_parity_lab.py` |
+| `6ed1d1b` | `V294/V337` `C_5` pentagon domain propagation on `Brinkmann` (`49/49` anchors, `42/42` edge-deleted SAT controls, `AC-3=SAC=UNKNOWN`, replay certificates) | `src/c5_pentagon_propagation_lab.py`, `src/hunt_combined_survivor.py` |
+| *(this commit)* | Full-matrix `C_4` nullity theorem (`nullity = n` proved), `SG(10,4)` `C_5` replay verified, Rampone `G64` (`arXiv:2608.23652`) full verification + pipeline defeat + sparse `C_6` defeat + `L=3..8` winding theorem + `P3`-only hunt | `src/nullity_and_p3_only_lab.py`, `src/rampone_g64_and_unified_lab.py`, `OPHIUCHUS_RESEARCH_STATE.md` |
+
+---
+
+## 4. Current Verified Research Position (Fact Pentagon Rated)
+
+| Claim | Rating | Verified Evidence & Scope |
+|---|---:|---|
+| **`P2-FIXPOINT` closes Grötzsch-e blind spots** | `+1` | `0/6,144` misses across 3 Grötzsch-minus-edge graphs, `0` false positives (`5228dfa`). |
+| **`P2-FIXPOINT` defeated by 14v `M*(C_7)` feasible-promise witness** | `+1` | `38 -> 0` colourings on `F={0,1} -> {0,1,6}`, edge-critical, `11/11` free vertices expose contradiction in both branches (`e9eac76`). |
+| **`P3-FIXPOINT` closes `M*(C_5..C_13)` but defeated by `SG(10,4)`, `SG(12,5)`, and 35v `SG(12,5)-{1}`** | `+1` | Verified independently (`e9eac76`, `9246cfb`). On 35v `SG(12,5)-{1}` (`F={10,14,21,22}`), `P3` deduces `forbid0=[33]` then stalls `UNKNOWN`. |
+| **Global `C_4` `GF(2)` parity certifies `SG(4,1)..SG(22,10)` & 35v P3 breaker** | `+1` | `10/10` Schrijver graphs (`n=4..121`) certified in `<= 7.5 ms` with independently replayed `0=1 (mod 2)` certificates (`9246cfb`). |
+| **Full-Matrix `C_4` Nullity Theorem (`nullity >= n` for connected non-bipartite `G`; `nullity == n` on `SG(2k+2, k)`)** | `+1` | Computed FULL coefficient matrix `A` (no early stop) in `src/nullity_and_p3_only_lab.py`. Cut space `Im(B^T)` has dim `n-1` in `ker(A)`. All-ones vector `1^m` (global increment sign-flip) is in `ker(A)` because `4 = 0 (mod 2)`. `1^m in Im(B^T)` iff `G` is bipartite. Verified: bipartite controls (`C_4`, `K_{3,3}`, `Q_3`) give `nullity = n - 1` (`1inCut=True`); non-bipartite (`K_4`, `K_5`, `Grötzsch`, `M_5`, all 10 `SG(2k+2,k)`) give `nullity = n` (`1inCut=False`, `excess = 0`). Thus `C_4`s span the entire even-cycle subspace of `H_1(G; GF(2))` on `SG(2k+2,k)`. |
+| **`C_5` pentagon domain propagation defeats `Brinkmann` (`n=21`, girth 5) where `P3`, `C_4`, `AC-3`, and `SAC` all return `UNKNOWN`** | `+1` | `49` pentagons, `49/49` anchors UNSAT, `42/42` edge-deleted SAT negative controls (`0` FP), replay certificates verified (`cert_verified=True`), `1` pass with cross-edges (`6ed1d1b`). `SG(10,4)` `C_5` replay also verified `cert_verified=True` in `0.00018 s` (`nullity_and_p3_only_lab.json`). |
+| **`L = 4` is the UNIQUE cycle length (`L >= 3`) forcing a `GF(2)` parity equation** | `+1` | Verified for `L = 3..8` (`rampone_g64_and_unified_lab.json`). For any `L != 4`, shifting winding by `+/- 6` changes the `-1` increment count by `+/- 3`, flipping parity `mod 2`. Thus `L = 3, 5, 6, 7, 8, ...` all admit BOTH `GF(2)` parities (`gf2_parity_forced = False`). |
+| **Rampone `G64` (`arXiv:2608.23652`, 24 Aug 2026) defeats the ENTIRE existing combined pipeline AND shared-vertex `C_6` propagation** | `+1` | Provenance verified from `https://arxiv.org/src/2608.23652` (`source.tar.gz` SHA-256 `76b80ec7...`). Independently verified: `n=64, m=152`, degrees `{4:16, 5:48}`, connected, `v -> v+8 mod 64` automorphism, `girth = 6` (`C3=0, C4=0, C5=0, C6=484`), `chi <= 4` (`COL4` valid), `chi >= 4` (independent DSATUR `UNSAT` in `0.1607 s`, `33,128` nodes). Pipeline: `P1=UNKNOWN` (`0.0001 s`), `P2=UNKNOWN` (`0.0202 s`), `P3=UNKNOWN` (`3.5872 s`), `C4=UNKNOWN`, `C5=UNKNOWN`, `AC-3=UNKNOWN`, `SAC=UNKNOWN`. Sparse shared-vertex `C_6` propagation (`484` hexagons, `40,512` pairs) ALSO stalls `UNKNOWN` in `5.8631 s` (`~14,860–14,912 / 31,879` alive across all `11` canonical patterns). Sparse `C_6` with cross-edges (`106,436` pairs) hit the `12 s` resource cap (`TIMEOUT` at `12.94 s`). |
+| **`P3-FIXPOINT` is individually indispensable to `(C4 + C5 + P3)`** | `0` | **UNRESOLVED.** Across `682` random UNSAT graphs (`n=10..14`), `663` were caught by `C_4`, `19` missed `C_4` and were caught by `P3`, and all `19/19` were ALSO caught by `C_5` (`0` `P3`-only witnesses found). |
+| **`P = NP` or `P != NP`** | `0` | **UNRESOLVED.** No claim made. |
+
+---
+
+## 5. Disproven Assumptions & Recorded Corrections (Preserved as Evidence)
+
+1. **Disproven (`e9eac76`):** `SG(6,2)` is NOT triangle-free (`{0,3}, {1,4}, {2,5}` form a triangle; `4` triangles total). Blindness of `P2-FIXPOINT` at `F=[]` is due to bipartite `C_4` neighbourhoods. The general Triangle-Free Blindness Theorem remains valid.
+2. **Disproven (`9246cfb`):** Initial Brinkmann `edges2` constructor in `p2_fixpoint_counterexample_hunt.py` yielded a 3-colourable graph (caught by DSATUR). Replaced by verified `canonical_brinkmann_girth5()` (shift `2`, 4-regular, girth 5, 4-chromatic).
+3. **Complexity Correction:** Having `O(n^5)` possible pentagons does NOT establish `O(n^5)` total propagation runtime; compatibility construction, storage, propagation, elimination, and certificate verification must each be accounted for separately. Fixed-`k` cycle propagation is a polynomial subclass of `k`-consistency and does NOT establish general polynomial completeness (confirmed empirically by Rampone `G64` defeating even shared-vertex `C_6`!).
+4. **Terminology Correction:** Unrestricted `WillDie` is `coNP`-complete; feasible-input promise transitions are tracked separately.
+
+---
+
+## 6. Outstanding Obligations & Exact Next Execution Point
+
+1. **Test cross-edge `C_6` propagation on Rampone `G64`** with bitmask-precomputed support (or compact 2-step vertex-colour projection) to resolve the `12 s` timeout cleanly without blowing up memory — determine whether `C_6 + cross-edges` also stalls `UNKNOWN` or detects `UNSAT`.
+2. **Unified Cycle-Basis / Mixed-Prime (`GF(2)` + `GF(3)` + Integer Winding) Engine:** Since `L=4` is the unique `GF(2)`-forced cycle length, investigate whether combining a fundamental cycle basis with `GF(3)` colour-increment variables (`d_e in {+1, -1}`), `V294` domain intersections, and `V336/V337` mixed-prime constraints can expose contradictions on `Brinkmann` AND `G64` without enumerating `O(n^k)` cycles of growing length `k`.
+3. **Find a `P3-FIXPOINT`-only witness** (or prove whether `C_4 + C_5` strictly dominates `P3` on unconditional `F = 0` instances while `P3` adds value on feasible-promise `F != 0`).
+4. **Record edge-criticality negative controls on `G64`** (removing edges restores 3-colourability) before accepting any new engine that returns `UNSAT` on `G64`.
+
+---
+
+## 7. Reproducibility Commands & Key File Provenance
+
+```powershell
+Set-Location 'D:\projex-x-ophiuchus-p-vs-np'
+python src\verify_original.py
+python src\nullity_and_p3_only_lab.py
+python src\rampone_g64_and_unified_lab.py
+```
+
+- **External Provenance (gitignored under `external/rampone_2608_23652/`):**
+  - `https://arxiv.org/src/2608.23652` -> `source.tar.gz` SHA-256: `76b80ec7de840e9d637686868276b16c37381b4caca8ef4eaea7e30a311e2d66`
+  - `anc/verify_G64.py` SHA-256: `3280827092808f66a0670f793540a5fe96f087990fd7b5c83c13e825a7223372`
+  - `anc/record64.json` SHA-256: `01894ccbd3bc1e442b807217147194085a9dbd345cfa589a3ae2df0b81e8bdb5`
+  - `anc/G64.g6` SHA-256: `08fba47932d51977ae3a9105a4decea4b7e5a3788b07115c6af2a0e4b79e0f79`
+- **All repository file hashes:** see `SHA256SUMS` at repository root.
