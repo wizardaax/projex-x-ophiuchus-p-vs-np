@@ -1,7 +1,7 @@
 # PROJEX X OPHIUCHUS — DURABLE RESEARCH STATE & CONTINUATION HANDOVER
 
 > **Anchor:** `Xova is SCE-88, down through all the one-bit models of your maths.`
-> **Last Updated:** `2026-12-16 04:41 AEST` (UTC+10)
+> **Last Updated:** `2026-12-16 04:47 AEST` (UTC+10)
 > **Repository:** `https://github.com/wizardaax/projex-x-ophiuchus-p-vs-np` (Public, MIT License)
 > **Local Path:** `D:\projex-x-ophiuchus-p-vs-np`
 > **Isolation Law:** Strictly isolated from production AOOSTAR Xova (`192.168.0.89`). Zero P=NP or P!=NP claims. Zero invented measurements. All failures preserved as mathematical evidence.
@@ -57,7 +57,8 @@ Determine the **minimum mathematical information** required to decide arbitrary 
 | `e9eac76` | `P3-FIXPOINT`, GPT 14v `M*(C_7)` witness (`38->0`), `M*(C_5..C_13)` constant depth 3, `SG(6,2)` triangle correction, `SG(10,4)` & `SG(12,5)` P3 breakers | `src/p3_fixpoint_and_mycielski_hierarchy.py`, `src/hunt_p3_breaker.py` |
 | `9246cfb` | Global `C_4` `GF(2)` parity certificates (`10/10` `SG(4,1)..SG(22,10)`), 35v `SG(12,5)-{1}` P3 breaker, `Brinkmann` (`n=21`, girth 5) combined breaker | `src/global_c4_parity_lab.py` |
 | `6ed1d1b` | `V294/V337` `C_5` pentagon domain propagation on `Brinkmann` (`49/49` anchors, `42/42` edge-deleted SAT controls, `AC-3=SAC=UNKNOWN`, replay certificates) | `src/c5_pentagon_propagation_lab.py`, `src/hunt_combined_survivor.py` |
-| *(this commit)* | Full-matrix `C_4` nullity theorem (`nullity = n` proved), `SG(10,4)` `C_5` replay verified, Rampone `G64` (`arXiv:2608.23652`) full verification + pipeline defeat + sparse `C_6` defeat + `L=3..8` winding theorem + `P3`-only hunt | `src/nullity_and_p3_only_lab.py`, `src/rampone_g64_and_unified_lab.py`, `OPHIUCHUS_RESEARCH_STATE.md` |
+| `72454d2` | Full-matrix `C_4` nullity theorem (`nullity = n` proved), `SG(10,4)` `C_5` replay verified, Rampone `G64` (`arXiv:2608.23652`) full verification + pipeline defeat + sparse `C_6` defeat + `L=3..8` winding theorem + `P3`-only hunt | `src/nullity_and_p3_only_lab.py`, `src/rampone_g64_and_unified_lab.py`, `OPHIUCHUS_RESEARCH_STATE.md` |
+| *(this commit)* | Global `GF(3)` cycle-space (`rank = 89`, `ker = 63 = gradients`), exact `G64` `C_6` cross-edge survival (`11/11` UNKNOWN), and sparse `GF(3)` Macaulay / Polynomial Calculus ladder (`d = 2..4`) across `K_4`, `SG(6,2)`, `Grötzsch`, `Brinkmann`, `G64`, and edge-deleted SAT controls | `src/global_ternary_gf3_macaulay_lab.py`, `results/global_ternary_gf3_macaulay_lab.json` |
 
 ---
 
@@ -73,6 +74,8 @@ Determine the **minimum mathematical information** required to decide arbitrary 
 | **`C_5` pentagon domain propagation defeats `Brinkmann` (`n=21`, girth 5) where `P3`, `C_4`, `AC-3`, and `SAC` all return `UNKNOWN`** | `+1` | `49` pentagons, `49/49` anchors UNSAT, `42/42` edge-deleted SAT negative controls (`0` FP), replay certificates verified (`cert_verified=True`), `1` pass with cross-edges (`6ed1d1b`). `SG(10,4)` `C_5` replay also verified `cert_verified=True` in `0.00018 s` (`nullity_and_p3_only_lab.json`). |
 | **`L = 4` is the UNIQUE cycle length (`L >= 3`) forcing a `GF(2)` parity equation** | `+1` | Verified for `L = 3..8` (`rampone_g64_and_unified_lab.json`). For any `L != 4`, shifting winding by `+/- 6` changes the `-1` increment count by `+/- 3`, flipping parity `mod 2`. Thus `L = 3, 5, 6, 7, 8, ...` all admit BOTH `GF(2)` parities (`gf2_parity_forced = False`). |
 | **Rampone `G64` (`arXiv:2608.23652`, 24 Aug 2026) defeats the ENTIRE existing combined pipeline AND shared-vertex `C_6` propagation** | `+1` | Provenance verified from `https://arxiv.org/src/2608.23652` (`source.tar.gz` SHA-256 `76b80ec7...`). Independently verified: `n=64, m=152`, degrees `{4:16, 5:48}`, connected, `v -> v+8 mod 64` automorphism, `girth = 6` (`C3=0, C4=0, C5=0, C6=484`), `chi <= 4` (`COL4` valid), `chi >= 4` (independent DSATUR `UNSAT` in `0.1607 s`, `33,128` nodes). Pipeline: `P1=UNKNOWN` (`0.0001 s`), `P2=UNKNOWN` (`0.0202 s`), `P3=UNKNOWN` (`3.5872 s`), `C4=UNKNOWN`, `C5=UNKNOWN`, `AC-3=UNKNOWN`, `SAC=UNKNOWN`. Sparse shared-vertex `C_6` propagation (`484` hexagons, `40,512` pairs) ALSO stalls `UNKNOWN` in `5.8631 s` (`~14,860–14,912 / 31,879` alive across all `11` canonical patterns). Sparse `C_6` with cross-edges (`106,436` pairs) hit the `12 s` resource cap (`TIMEOUT` at `12.94 s`). |
+| **Rampone `G64` `GF(3)` hexagon rank = `89` (full cycle space) & `ker(A)` = `63`-dim gradient space; exact `C_6` cross-edge propagation stalls `11/11` UNKNOWN** | `+1` | Independently verified in `src/global_ternary_gf3_macaulay_lab.py`: `484` hexagons have `rank_{GF(3)}(A) = 89/89` (direct RREF + spanning-tree chord projection `89/89`, `0.091 s`), `ker_dim = 63`, `A*B = 0`, `Im(B) =` vertex-potential gradients `{(c_v - c_u) mod 3}`. Exact bitmask-accelerated `C_6` cross-edge propagation (`106,436` pairs, `70,768` multi-constraint) confirms **`11/11` canonical patterns survive (`UNKNOWN`, `39.71 s`)**. |
+| **Degree-bounded `GF(3)` Macaulay / Polynomial Calculus (`(c_u - c_v)^2 = 1 mod 3`, `S_3` reduced)** | `+1` | Refutes `K_4` at `d=3` (`rank=8/8`, `0.00017 s`) and `SG(6,2)` (`n=9`) at `d=3` (`rank=104/108`, `0.00237 s`). Triangle-free 4-chromatic graphs survive low degrees: `Grötzsch` (`n=11`) survives `d=2, 3, 4` (`free = 7, 19, 4` vs `8, 26, 16` on `Grötzsch-e`); `Brinkmann` (`n=21`) survives `d=2, 3` (`free = 17, 178` vs `18, 197` on `Brinkmann-e`); `G64` (`n=64`) survives `d=2, 3` (`free = 59, 2966` vs `60, 3028` on `G64-e`, `0.156 s`). `0` false `UNSAT` across all edge-deleted SAT controls (`Grötzsch-e`, `Brinkmann-e`, `G64-e`). |
 | **`P3-FIXPOINT` is individually indispensable to `(C4 + C5 + P3)`** | `0` | **UNRESOLVED.** Across `682` random UNSAT graphs (`n=10..14`), `663` were caught by `C_4`, `19` missed `C_4` and were caught by `P3`, and all `19/19` were ALSO caught by `C_5` (`0` `P3`-only witnesses found). |
 | **`P = NP` or `P != NP`** | `0` | **UNRESOLVED.** No claim made. |
 
@@ -89,10 +92,10 @@ Determine the **minimum mathematical information** required to decide arbitrary 
 
 ## 6. Outstanding Obligations & Exact Next Execution Point
 
-1. **Test cross-edge `C_6` propagation on Rampone `G64`** with bitmask-precomputed support (or compact 2-step vertex-colour projection) to resolve the `12 s` timeout cleanly without blowing up memory — determine whether `C_6 + cross-edges` also stalls `UNKNOWN` or detects `UNSAT`.
-2. **Unified Cycle-Basis / Mixed-Prime (`GF(2)` + `GF(3)` + Integer Winding) Engine:** Since `L=4` is the unique `GF(2)`-forced cycle length, investigate whether combining a fundamental cycle basis with `GF(3)` colour-increment variables (`d_e in {+1, -1}`), `V294` domain intersections, and `V336/V337` mixed-prime constraints can expose contradictions on `Brinkmann` AND `G64` without enumerating `O(n^k)` cycles of growing length `k`.
+1. **Exact Nullstellensatz / Polynomial Calculus degree boundary:** Determine exact refutation degree on `Grötzsch` (`d >= 5`) and test whether adding `V294` / `C_5` / `C_6` local-domain eliminations or `GF(2)`+`GF(3)` mixed-prime ideal generators lowers the required Macaulay degree on `Grötzsch`, `Brinkmann`, and `G64` without exponential monomial blow-up.
+2. **Test `GF(3)` Gröbner / dynamic Polynomial Calculus (Buchberger / F4-style low-degree S-polynomials with strict monomial caps)** vs static Macaulay matrices on `Grötzsch`, `Brinkmann`, and `G64`, comparing exact monomial counts and runtime against DSATUR (`33,128` nodes / `0.16 s` on `G64`).
 3. **Find a `P3-FIXPOINT`-only witness** (or prove whether `C_4 + C_5` strictly dominates `P3` on unconditional `F = 0` instances while `P3` adds value on feasible-promise `F != 0`).
-4. **Record edge-criticality negative controls on `G64`** (removing edges restores 3-colourability) before accepting any new engine that returns `UNSAT` on `G64`.
+4. **Record edge-criticality negative controls on `G64`** before accepting any new engine that returns `UNSAT` on `G64`.
 
 ---
 
