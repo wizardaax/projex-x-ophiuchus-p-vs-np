@@ -1,0 +1,111 @@
+{
+  "schema_version": "xova-math-execution-evidence-1.0",
+  "generated_at_aest": "2026-12-16 05:14 AEST",
+  "mode": "READ_ONLY_LEDGER_TAIL_AUDIT_EXPLICIT_AVAILABILITY",
+  "ledgers": [
+    {
+      "ledger": "autonomous_work_ledger.jsonl",
+      "exists": true,
+      "readable": true,
+      "total_bytes": 31495908,
+      "bytes_inspected": 3000000,
+      "first_ts_inspected_aest": "2026-12-14 04:16:56 AEST",
+      "last_ts_inspected_aest": "2026-12-16 05:13:45 AEST",
+      "lines_inspected": 2735,
+      "sanitised_term_hits": {}
+    },
+    {
+      "ledger": "sce88_outcome_learning.jsonl",
+      "exists": true,
+      "readable": true,
+      "total_bytes": 6983476,
+      "bytes_inspected": 3000000,
+      "first_ts_inspected_aest": "2026-12-09 16:23:29 AEST",
+      "last_ts_inspected_aest": "2026-12-16 05:14:38 AEST",
+      "lines_inspected": 9287,
+      "sanitised_term_hits": {
+        "moving_core": 1
+      }
+    },
+    {
+      "ledger": "worker_math_gate_outcomes.jsonl",
+      "exists": true,
+      "readable": true,
+      "total_bytes": 18924179,
+      "bytes_inspected": 3000000,
+      "first_ts_inspected_aest": "2026-12-13 15:00:18 AEST",
+      "last_ts_inspected_aest": "2026-12-16 05:13:58 AEST",
+      "lines_inspected": 4313,
+      "sanitised_term_hits": {}
+    },
+    {
+      "ledger": "verb_router.jsonl",
+      "exists": true,
+      "readable": true,
+      "total_bytes": 37051413,
+      "bytes_inspected": 3000000,
+      "first_ts_inspected_aest": "2026-12-11 17:27:34 AEST",
+      "last_ts_inspected_aest": "2026-12-16 05:14:06 AEST",
+      "lines_inspected": 628,
+      "sanitised_term_hits": {}
+    },
+    {
+      "ledger": "action_trace.jsonl",
+      "exists": true,
+      "readable": true,
+      "total_bytes": 36877175,
+      "bytes_inspected": 3000000,
+      "first_ts_inspected_aest": "2026-12-14 00:53:38 AEST",
+      "last_ts_inspected_aest": "2026-12-16 05:14:40 AEST",
+      "lines_inspected": 18412,
+      "sanitised_term_hits": {}
+    },
+    {
+      "ledger": "sce88_decision_chain.jsonl",
+      "exists": true,
+      "readable": true,
+      "total_bytes": 375627039,
+      "bytes_inspected": 3000000,
+      "first_ts_inspected_aest": "2026-12-14 23:32:10 AEST",
+      "last_ts_inspected_aest": "2026-12-16 05:14:38 AEST",
+      "lines_inspected": 1090,
+      "sanitised_term_hits": {
+        "v337": 430,
+        "v336": 1
+      }
+    },
+    {
+      "ledger": "xova_pursue_memory.jsonl",
+      "exists": true,
+      "readable": true,
+      "total_bytes": 5737430,
+      "bytes_inspected": 3000000,
+      "first_ts_inspected_aest": "2026-12-06 09:47:30 AEST",
+      "last_ts_inspected_aest": "2026-12-16 05:14:22 AEST",
+      "lines_inspected": 8978,
+      "sanitised_term_hits": {}
+    },
+    {
+      "ledger": "xova_pursue_spine.jsonl",
+      "exists": true,
+      "readable": true,
+      "total_bytes": 6235109,
+      "bytes_inspected": 3000000,
+      "first_ts_inspected_aest": "2026-12-06 12:31:02 AEST",
+      "last_ts_inspected_aest": "2026-12-16 05:14:22 AEST",
+      "lines_inspected": 8742,
+      "sanitised_term_hits": {}
+    },
+    {
+      "ledger": "sce88_collective_cognition.jsonl",
+      "exists": true,
+      "readable": true,
+      "total_bytes": 8970,
+      "bytes_inspected": 8970,
+      "first_ts_inspected_aest": "2026-12-05 12:26:41 AEST",
+      "last_ts_inspected_aest": "2026-12-05 12:30:10 AEST",
+      "lines_inspected": 18,
+      "sanitised_term_hits": {}
+    }
+  ]
+}

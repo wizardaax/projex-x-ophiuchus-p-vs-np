@@ -1,0 +1,1766 @@
+{
+  "schema_version": "xova-embedded-math-inventory-1.0",
+  "generated_at_aest": "2026-12-16 05:14 AEST",
+  "mode": "READ_ONLY_STATIC_AST_ZERO_EXECUTION",
+  "taxonomy_note": "SYNTAX_VALID = ast.parse ok; TEST_AVAILABLE = test/verify fn present; REFERENCED = static/string ref; UNCONFIRMED = no execution evidence.",
+  "audit_seconds": 15.476,
+  "xova_research_math_engine": {
+    "filename": "xova_research_math_engine.py",
+    "exists": true,
+    "bytes": 651750,
+    "line_count": 13354,
+    "raw_bytes_sha256": "29f638a6b1b4c4b6b643291e73484d109c627b185f6cc9bb4a5b4e4ca3174d97",
+    "lf_normalized_sha256": "cec3d47357c6720746b72e2cc123013c14963370115903177a0f041f3d671b13",
+    "syntax_status": "SYNTAX_VALID",
+    "docstring_preview": "xova_research_math_engine.py \u2014 V260/V261 Integrated SCE-88 Compositional\nMathematical Development, Complexity-Origin Diagnosis & Adversarial Verification\nEngine for Xova (goal-918f0618, G-DEC12-COMPLETION).\n\nDesign Laws:\n- Integrated directly with Xova's live SCE-88 mathematical architecture\n  (xova_math_bridge.live_snell_vern_cognitive_state + execute_sce88_state_transitions_audited)\n  and Dual Viability (xova/azmuth_way/azmuth_persist.py, WI=0.2, WU=1.0).\n- 100% Python stdlib, 0 LLM calls, Azmuth (/home/adam/azmuth) untouched.\n- Uses ONLY Adam's original mathematical principles:\n  Balanced Ternary {-1,0,+1}, 0-ponder band (WI=0.2, WU=1.0), SNELLMAN contraction\n  asin(sin(x)/phi), Lucas 4-7-11 (149/308), 32.8% self-stabilizing asymmetry,",
+    "top_level_function_count": 153,
+    "top_level_functions": [
+      {
+        "name": "_read_ledger",
+        "lineno": 46,
+        "args": []
+      },
+      {
+        "name": "_append_ledger",
+        "lineno": 61,
+        "args": [
+          "rec"
+        ]
+      },
+      {
+        "name": "_make_planted_3sat",
+        "lineno": 70,
+        "args": [
+          "n_vars",
+          "ratio",
+          "seed"
+        ]
+      },
+      {
+        "name": "_make_unsat_3sat",
+        "lineno": 91,
+        "args": [
+          "n_vars",
+          "seed",
+          "core_size"
+        ]
+      },
+      {
+        "name": "_make_pigeonhole_cnf",
+        "lineno": 117,
+        "args": [
+          "m_pigeons",
+          "seed"
+        ]
+      },
+      {
+        "name": "_make_hidden_decomposable_3sat",
+        "lineno": 142,
+        "args": [
+          "n_components",
+          "comp_vars",
+          "seed",
+          "sat"
+        ]
+      },
+      {
+        "name": "_make_f3_system",
+        "lineno": 165,
+        "args": [
+          "n_vars",
+          "sat",
+          "seed"
+        ]
+      },
+      {
+        "name": "verify_3sat_assignment",
+        "lineno": 200,
+        "args": [
+          "clauses",
+          "assign"
+        ]
+      },
+      {
+        "name": "verify_3sat_unsat_cert",
+        "lineno": 218,
+        "args": [
+          "clauses",
+          "cert"
+        ]
+      },
+      {
+        "name": "verify_f3_sat",
+        "lineno": 328,
+        "args": [
+          "A",
+          "b",
+          "x"
+        ]
+      },
+      {
+        "name": "verify_f3_unsat_cert",
+        "lineno": 334,
+        "args": [
+          "A",
+          "b",
+          "y"
+        ]
+      },
+      {
+        "name": "_synthesize_solver_code",
+        "lineno": 348,
+        "args": [
+          "gen",
+          "sig",
+          "pipeline",
+          "params",
+          "parent_module",
+          "gaps"
+        ]
+      },
+      {
+        "name": "_benchmark_candidate_in_sandbox",
+        "lineno": 835,
+        "args": [
+          "cand_code",
+          "gen"
+        ]
+      },
+      {
+        "name": "_propose_hypotheses_for_generation",
+        "lineno": 1001,
+        "args": [
+          "gen",
+          "ledger"
+        ]
+      },
+      {
+        "name": "develop_research_mathematics",
+        "lineno": 1034,
+        "args": [
+          "domain",
+          "gaps",
+          "broker"
+        ]
+      },
+      {
+        "name": "_v288_mod3",
+        "lineno": 1219,
+        "args": [
+          "v"
+        ]
+      },
+      {
+        "name": "_v288_e_add",
+        "lineno": 1224,
+        "args": [
+          "z1",
+          "z2"
+        ]
+      },
+      {
+        "name": "_v288_e_mul",
+        "lineno": 1228,
+        "args": [
+          "z1",
+          "z2"
+        ]
+      },
+      {
+        "name": "_v288_contract_exact",
+        "lineno": 1234,
+        "args": [
+          "factors",
+          "all_vars",
+          "domain_size",
+          "ring"
+        ]
+      },
+      {
+        "name": "sce88_unified_math_reason",
+        "lineno": 1308,
+        "args": [
+          "problem"
+        ]
+      },
+      {
+        "name": "_v289_discover_structure",
+        "lineno": 1558,
+        "args": [
+          "domain_size",
+          "n_vars",
+          "raw_factors"
+        ]
+      },
+      {
+        "name": "sce88_discover_and_compose",
+        "lineno": 1666,
+        "args": [
+          "domain_size",
+          "n_vars",
+          "raw_factors",
+          "force_trial_strategy"
+        ]
+      },
+      {
+        "name": "sce88_discover_new_relationship",
+        "lineno": 1991,
+        "args": []
+      },
+      {
+        "name": "sce88_handle_natural_math_request",
+        "lineno": 2078,
+        "args": [
+          "raw_text"
+        ]
+      },
+      {
+        "name": "_v291_bfs_group_closure",
+        "lineno": 2787,
+        "args": [
+          "seed_ops",
+          "test_points"
+        ]
+      },
+      {
+        "name": "sce88_explore_symmetry_closure",
+        "lineno": 2849,
+        "args": []
+      },
+      {
+        "name": "sce88_holonomy_centralizer_flow",
+        "lineno": 2998,
+        "args": []
+      },
+      {
+        "name": "sce88_recursive_stabilizer_and_intersection",
+        "lineno": 3161,
+        "args": []
+      },
+      {
+        "name": "_v295_generate_canonical_reps_recursive",
+        "lineno": 3317,
+        "args": [
+          "domain",
+          "k",
+          "G_list"
+        ]
+      },
+      {
+        "name": "sce88_recursive_canonical_breathing_flow",
+        "lineno": 3349,
+        "args": []
+      },
+      {
+        "name": "_v297_fraction_free_basis",
+        "lineno": 3510,
+        "args": [
+          "rows"
+        ]
+      },
+      {
+        "name": "sce88_coupled_orthogonality_certificate_flow",
+        "lineno": 3540,
+        "args": []
+      },
+      {
+        "name": "_v298_hadamard_cert_for_perm",
+        "lineno": 3718,
+        "args": [
+          "branches",
+          "kernel_K",
+          "perm"
+        ]
+      },
+      {
+        "name": "_v298_dense_oracle_group_order",
+        "lineno": 3768,
+        "args": [
+          "branches",
+          "kernel_K"
+        ]
+      },
+      {
+        "name": "_v298_eval_system",
+        "lineno": 3796,
+        "args": [
+          "branches",
+          "kernel_K"
+        ]
+      },
+      {
+        "name": "sce88_multi_separator_hadamard_cert_flow",
+        "lineno": 3819,
+        "args": []
+      },
+      {
+        "name": "_v299_quotient_transfer_weights",
+        "lineno": 3916,
+        "args": [
+          "local_weights",
+          "coeffs",
+          "mod_q"
+        ]
+      },
+      {
+        "name": "sce88_non_enumerative_projective_quotient_flow",
+        "lineno": 3937,
+        "args": []
+      },
+      {
+        "name": "_v300_rank_f3",
+        "lineno": 4094,
+        "args": [
+          "rows"
+        ]
+      },
+      {
+        "name": "_v300_cut_connectivity_profile",
+        "lineno": 4123,
+        "args": [
+          "M",
+          "base_local_count"
+        ]
+      },
+      {
+        "name": "_v300_transfer_60trit_band2",
+        "lineno": 4145,
+        "args": [
+          "n_trits",
+          "form_weights",
+          "order_indices"
+        ]
+      },
+      {
+        "name": "sce88_active_rank_cut_interface_flow",
+        "lineno": 4199,
+        "args": []
+      },
+      {
+        "name": "_v301_eisenstein_norm",
+        "lineno": 4323,
+        "args": [
+          "w"
+        ]
+      },
+      {
+        "name": "_v301_circulant_det",
+        "lineno": 4329,
+        "args": [
+          "w"
+        ]
+      },
+      {
+        "name": "_v301_cyclic_conv",
+        "lineno": 4335,
+        "args": [
+          "w1",
+          "w2"
+        ]
+      },
+      {
+        "name": "sce88_eisenstein_harmonic_functional_compression_flow",
+        "lineno": 4344,
+        "args": []
+      },
+      {
+        "name": "_v302_zw_add",
+        "lineno": 4474,
+        "args": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "name": "_v302_zw_mul",
+        "lineno": 4478,
+        "args": [
+          "x",
+          "y"
+        ]
+      },
+      {
+        "name": "_v302_profile_zw_fft",
+        "lineno": 4487,
+        "args": [
+          "p"
+        ]
+      },
+      {
+        "name": "_v302_recursive_zw_fourier_support",
+        "lineno": 4497,
+        "args": [
+          "directions",
+          "profiles",
+          "dim"
+        ]
+      },
+      {
+        "name": "_v302_exact_rational_response_rank_and_stab",
+        "lineno": 4527,
+        "args": [
+          "directions",
+          "profiles",
+          "dim"
+        ]
+      },
+      {
+        "name": "sce88_non_symmetry_harmonic_zero_flow",
+        "lineno": 4551,
+        "args": []
+      },
+      {
+        "name": "sce88_harmonic_reappearance_and_fullrank_compress_flow",
+        "lineno": 4638,
+        "args": []
+      },
+      {
+        "name": "_v304_mat_mul",
+        "lineno": 4755,
+        "args": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "name": "_v304_vec_mat",
+        "lineno": 4762,
+        "args": [
+          "v",
+          "M"
+        ]
+      },
+      {
+        "name": "_v304_mat_vec",
+        "lineno": 4766,
+        "args": [
+          "M",
+          "v"
+        ]
+      },
+      {
+        "name": "_v304_rat_rref_independent_indices",
+        "lineno": 4770,
+        "args": [
+          "rows"
+        ]
+      },
+      {
+        "name": "_v304_blind_hankel_compress",
+        "lineno": 4793,
+        "args": [
+          "alpha",
+          "ops",
+          "beta"
+        ]
+      },
+      {
+        "name": "_v304_blind_repair_grammar",
+        "lineno": 4865,
+        "args": [
+          "seq",
+          "max_rules"
+        ]
+      },
+      {
+        "name": "_v304_eval_grammar_product",
+        "lineno": 4906,
+        "args": [
+          "rules",
+          "top_seq",
+          "base_ops"
+        ]
+      },
+      {
+        "name": "sce88_blind_hankel_and_recursive_grammar_flow",
+        "lineno": 4923,
+        "args": []
+      },
+      {
+        "name": "sce88_az_delta_possibility_map_flow",
+        "lineno": 5812,
+        "args": []
+      },
+      {
+        "name": "_v316_d4_single",
+        "lineno": 6517,
+        "args": [
+          "grid",
+          "idx"
+        ]
+      },
+      {
+        "name": "_v316_d4_transforms",
+        "lineno": 6537,
+        "args": [
+          "grid"
+        ]
+      },
+      {
+        "name": "_v316_crop_zero_nullspace",
+        "lineno": 6541,
+        "args": [
+          "grid",
+          "bg"
+        ]
+      },
+      {
+        "name": "_v316_try_color_map",
+        "lineno": 6554,
+        "args": [
+          "src_grids",
+          "dst_grids"
+        ]
+      },
+      {
+        "name": "_v316_apply_color_map",
+        "lineno": 6574,
+        "args": [
+          "grid",
+          "cmap"
+        ]
+      },
+      {
+        "name": "_v318_extract_objects_4conn",
+        "lineno": 6578,
+        "args": [
+          "grid",
+          "bg"
+        ]
+      },
+      {
+        "name": "_v318_compose_ctq_search",
+        "lineno": 6608,
+        "args": [
+          "train_in",
+          "train_out",
+          "test_inputs"
+        ]
+      },
+      {
+        "name": "_v319_multi_object_canvas_search",
+        "lineno": 6788,
+        "args": [
+          "train_in",
+          "train_out",
+          "test_inputs"
+        ]
+      },
+      {
+        "name": "sce88_arc_induce_and_predict",
+        "lineno": 7031,
+        "args": [
+          "train_pairs",
+          "test_inputs"
+        ]
+      },
+      {
+        "name": "sce88_arc_agi_native_selfcheck_flow",
+        "lineno": 7335,
+        "args": []
+      },
+      {
+        "name": "_v320_omega",
+        "lineno": 7539,
+        "args": [
+          "q",
+          "x",
+          "m"
+        ]
+      },
+      {
+        "name": "_v320_trit",
+        "lineno": 7544,
+        "args": [
+          "val"
+        ]
+      },
+      {
+        "name": "_v320_qxm_ternary_canvas_search",
+        "lineno": 7553,
+        "args": [
+          "train_in",
+          "train_out",
+          "test_inputs"
+        ]
+      },
+      {
+        "name": "sce88_qxm_ternary_geometry_flow",
+        "lineno": 7893,
+        "args": []
+      },
+      {
+        "name": "_v321_grid_to_key",
+        "lineno": 8112,
+        "args": [
+          "g"
+        ]
+      },
+      {
+        "name": "_v321_apply_note",
+        "lineno": 8116,
+        "args": [
+          "g",
+          "note"
+        ]
+      },
+      {
+        "name": "_v321_fit_color_bijection",
+        "lineno": 8267,
+        "args": [
+          "pred_trains",
+          "target_trains"
+        ]
+      },
+      {
+        "name": "_v321_apply_color_map",
+        "lineno": 8284,
+        "args": [
+          "g",
+          "cmap"
+        ]
+      },
+      {
+        "name": "_v321_ordered_flow_compose_search",
+        "lineno": 8296,
+        "args": [
+          "train_in",
+          "train_out",
+          "test_inputs",
+          "max_depth"
+        ]
+      },
+      {
+        "name": "sce88_ordered_flow_composition_flow",
+        "lineno": 8416,
+        "args": []
+      },
+      {
+        "name": "_v323_extract_objects",
+        "lineno": 8621,
+        "args": [
+          "g"
+        ]
+      },
+      {
+        "name": "_v323_select_Q",
+        "lineno": 8697,
+        "args": [
+          "objs",
+          "q_name"
+        ]
+      },
+      {
+        "name": "_v323_apply_selective_flow",
+        "lineno": 8747,
+        "args": [
+          "g",
+          "bg",
+          "objs",
+          "sel_idx",
+          "m_name",
+          "x_name"
+        ]
+      },
+      {
+        "name": "_v323_selective_xq_flow_search",
+        "lineno": 8858,
+        "args": [
+          "train_in",
+          "train_out",
+          "test_inputs"
+        ]
+      },
+      {
+        "name": "sce88_selective_xq_flow_proof",
+        "lineno": 8972,
+        "args": []
+      },
+      {
+        "name": "_v324_det_float",
+        "lineno": 9103,
+        "args": [
+          "M"
+        ]
+      },
+      {
+        "name": "_v324_fib_mul",
+        "lineno": 9125,
+        "args": [
+          "p",
+          "q"
+        ]
+      },
+      {
+        "name": "_v324_fib_pow",
+        "lineno": 9132,
+        "args": [
+          "p",
+          "exp"
+        ]
+      },
+      {
+        "name": "_v324_exhaustive_holant_d2",
+        "lineno": 9144,
+        "args": [
+          "n_verts",
+          "edges",
+          "vertex_weights"
+        ]
+      },
+      {
+        "name": "_v324_frobenius_holant_general",
+        "lineno": 9161,
+        "args": [
+          "n_verts",
+          "edges",
+          "d",
+          "mul_table",
+          "tau_vec",
+          "g_inv",
+          "w_verts"
+        ]
+      },
+      {
+        "name": "_v324_exhaustive_frobenius_general",
+        "lineno": 9199,
+        "args": [
+          "n_verts",
+          "edges",
+          "d",
+          "mul_table",
+          "tau_vec",
+          "g_inv",
+          "w_verts"
+        ]
+      },
+      {
+        "name": "sce88_cross_domain_unification_flow",
+        "lineno": 9258,
+        "args": []
+      },
+      {
+        "name": "_v325_mat_mul_int",
+        "lineno": 9522,
+        "args": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "name": "_v325_mat_comm_int",
+        "lineno": 9527,
+        "args": [
+          "A",
+          "F"
+        ]
+      },
+      {
+        "name": "_v325_is_zero_int",
+        "lineno": 9534,
+        "args": [
+          "M"
+        ]
+      },
+      {
+        "name": "_v325_det_and_adj_int",
+        "lineno": 9538,
+        "args": [
+          "A"
+        ]
+      },
+      {
+        "name": "_v325_blind_discover_restoring_bridge",
+        "lineno": 9583,
+        "args": [
+          "Q",
+          "M",
+          "F"
+        ]
+      },
+      {
+        "name": "_v325_defect_spectral_contract",
+        "lineno": 9683,
+        "args": [
+          "n_verts",
+          "edges",
+          "defect_verts",
+          "lucas_w",
+          "defect_gate_fn"
+        ]
+      },
+      {
+        "name": "sce88_emergent_closure_discovery_flow",
+        "lineno": 9772,
+        "args": []
+      },
+      {
+        "name": "sce88_msc2020_universal_meta_flow",
+        "lineno": 9955,
+        "args": []
+      },
+      {
+        "name": "_v327_rmul_int",
+        "lineno": 10230,
+        "args": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "name": "_v327_radd_int",
+        "lineno": 10236,
+        "args": [
+          "A",
+          "B",
+          "s"
+        ]
+      },
+      {
+        "name": "_v327_rdelta_int",
+        "lineno": 10241,
+        "args": [
+          "M",
+          "F_out",
+          "F_in"
+        ]
+      },
+      {
+        "name": "_v327_ris_zero",
+        "lineno": 10246,
+        "args": [
+          "M"
+        ]
+      },
+      {
+        "name": "_v327_blind_discover_rect_bridge",
+        "lineno": 10250,
+        "args": [
+          "C",
+          "A",
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ]
+      },
+      {
+        "name": "sce88_heterogeneous_intertwining_flow",
+        "lineno": 10364,
+        "args": []
+      },
+      {
+        "name": "_v328_frac_det",
+        "lineno": 10635,
+        "args": [
+          "M"
+        ]
+      },
+      {
+        "name": "_v328_frac_mul",
+        "lineno": 10661,
+        "args": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "name": "_v328_frac_rank",
+        "lineno": 10667,
+        "args": [
+          "M"
+        ]
+      },
+      {
+        "name": "sce88_opposing_flow_spectral_normality_flow",
+        "lineno": 10693,
+        "args": []
+      },
+      {
+        "name": "sce88_residual_mathematics_system_flow",
+        "lineno": 10966,
+        "args": []
+      },
+      {
+        "name": "_v330_poly_trim",
+        "lineno": 11136,
+        "args": [
+          "p"
+        ]
+      },
+      {
+        "name": "_v330_poly_monic",
+        "lineno": 11145,
+        "args": [
+          "p"
+        ]
+      },
+      {
+        "name": "_v330_poly_divmod",
+        "lineno": 11153,
+        "args": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "name": "_v330_poly_gcd",
+        "lineno": 11174,
+        "args": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "name": "_v330_poly_mul",
+        "lineno": 11183,
+        "args": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "name": "_v330_apply_poly_shift",
+        "lineno": 11194,
+        "args": [
+          "p",
+          "seq"
+        ]
+      },
+      {
+        "name": "_v330_minimal_poly_from_seq",
+        "lineno": 11201,
+        "args": [
+          "seq",
+          "max_deg"
+        ]
+      },
+      {
+        "name": "sce88_residual_annihilator_law_flow",
+        "lineno": 11249,
+        "args": []
+      },
+      {
+        "name": "_v331_f3_trim",
+        "lineno": 11456,
+        "args": [
+          "p"
+        ]
+      },
+      {
+        "name": "_v331_f3_monic",
+        "lineno": 11463,
+        "args": [
+          "p"
+        ]
+      },
+      {
+        "name": "_v331_f3_add",
+        "lineno": 11471,
+        "args": [
+          "a",
+          "b",
+          "s"
+        ]
+      },
+      {
+        "name": "_v331_f3_mul",
+        "lineno": 11477,
+        "args": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "name": "_v331_f3_divmod",
+        "lineno": 11487,
+        "args": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "name": "_v331_f3_xgcd",
+        "lineno": 11505,
+        "args": [
+          "a",
+          "b"
+        ]
+      },
+      {
+        "name": "_v331_f3_eval_seq",
+        "lineno": 11522,
+        "args": [
+          "m_f",
+          "init_state",
+          "length"
+        ]
+      },
+      {
+        "name": "_v331_f3_apply",
+        "lineno": 11532,
+        "args": [
+          "p",
+          "seq"
+        ]
+      },
+      {
+        "name": "_v331_rank_mod_p",
+        "lineno": 11537,
+        "args": [
+          "rows",
+          "mod"
+        ]
+      },
+      {
+        "name": "sce88_complementary_residual_and_hodge_flow",
+        "lineno": 11564,
+        "args": []
+      },
+      {
+        "name": "_v332_snf_invariants_int",
+        "lineno": 11806,
+        "args": [
+          "M"
+        ]
+      },
+      {
+        "name": "_v332_kernel_size_mod_m_from_snf",
+        "lineno": 11888,
+        "args": [
+          "invs",
+          "dim",
+          "m"
+        ]
+      },
+      {
+        "name": "sce88_torsion_modular_depth_and_f3_hodge_flow",
+        "lineno": 11899,
+        "args": []
+      },
+      {
+        "name": "_v333_centered_mod",
+        "lineno": 12119,
+        "args": [
+          "v",
+          "m"
+        ]
+      },
+      {
+        "name": "sce88_dynamic_modular_depth_and_complementary_selectors_flow",
+        "lineno": 12127,
+        "args": []
+      },
+      {
+        "name": "_v334_shortest_linf_kernel_2d",
+        "lineno": 12295,
+        "args": [
+          "Q",
+          "m",
+          "search_cap"
+        ]
+      },
+      {
+        "name": "_v334_distinct_2d",
+        "lineno": 12313,
+        "args": [
+          "Q_list",
+          "m_list",
+          "B"
+        ]
+      },
+      {
+        "name": "_v334_joint_collision_exists_2d",
+        "lineno": 12326,
+        "args": [
+          "Q_list",
+          "m_list",
+          "two_B"
+        ]
+      },
+      {
+        "name": "sce88_modular_kernel_lattice_svp_flow",
+        "lineno": 12342,
+        "args": []
+      },
+      {
+        "name": "_v335_maximin_depths",
+        "lineno": 12513,
+        "args": [
+          "n_vars",
+          "edges_with_depth"
+        ]
+      },
+      {
+        "name": "_v335_reconstruct_tree_mod",
+        "lineno": 12556,
+        "args": [
+          "n_vars",
+          "edges_with_obs",
+          "p",
+          "req_depth",
+          "B"
+        ]
+      },
+      {
+        "name": "sce88_graph_path_cut_lattice_flow",
+        "lineno": 12584,
+        "args": []
+      },
+      {
+        "name": "_v336_prime_factors",
+        "lineno": 12796,
+        "args": [
+          "n"
+        ]
+      },
+      {
+        "name": "_v336_mixed_prime_kernel_formula",
+        "lineno": 12810,
+        "args": [
+          "n_vars",
+          "edges_mod"
+        ]
+      },
+      {
+        "name": "_v336_ac3_difference_propagate",
+        "lineno": 12863,
+        "args": [
+          "n_vars",
+          "edges_mod",
+          "two_B"
+        ]
+      },
+      {
+        "name": "sce88_mixed_prime_kernel_and_propagation_flow",
+        "lineno": 12888,
+        "args": []
+      },
+      {
+        "name": "_v337_mat_mul_int",
+        "lineno": 13091,
+        "args": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "name": "_v337_mat_pow_int",
+        "lineno": 13096,
+        "args": [
+          "M",
+          "exp"
+        ]
+      },
+      {
+        "name": "_v337_ac_cycle_survives",
+        "lineno": 13109,
+        "args": [
+          "d",
+          "mats"
+        ]
+      },
+      {
+        "name": "_v337_perm_comp",
+        "lineno": 13130,
+        "args": [
+          "p",
+          "q"
+        ]
+      },
+      {
+        "name": "_v337_perm_inv",
+        "lineno": 13135,
+        "args": [
+          "p"
+        ]
+      },
+      {
+        "name": "sce88_cycle_trace_holonomy_and_k4_boundary_flow",
+        "lineno": 13142,
+        "args": []
+      }
+    ],
+    "top_level_classes": [],
+    "top_level_constants": [
+      {
+        "name": "MEM_DIR",
+        "lineno": 33
+      },
+      {
+        "name": "EVOLVED_DIR",
+        "lineno": 34
+      },
+      {
+        "name": "LEDGER_PATH",
+        "lineno": 35
+      },
+      {
+        "name": "PHI",
+        "lineno": 37
+      },
+      {
+        "name": "GOLDEN_ANGLE_RAD",
+        "lineno": 38
+      },
+      {
+        "name": "LUCAS_BANDS",
+        "lineno": 39
+      },
+      {
+        "name": "LUCAS_149_308",
+        "lineno": 40
+      },
+      {
+        "name": "ASYMMETRY_328",
+        "lineno": 41
+      },
+      {
+        "name": "WI",
+        "lineno": 42
+      },
+      {
+        "name": "WU",
+        "lineno": 43
+      },
+      {
+        "name": "_V316_D4_NAMES",
+        "lineno": 6531
+      }
+    ],
+    "imports": [
+      "__future__",
+      "argparse",
+      "azmuth_persist",
+      "cmath",
+      "collections",
+      "fractions",
+      "functools",
+      "hashlib",
+      "heapq",
+      "itertools",
+      "json",
+      "math",
+      "memory_graph_builder",
+      "os",
+      "random",
+      "re",
+      "subprocess",
+      "sys",
+      "time",
+      "typing",
+      "xova_find",
+      "xova_math_bridge"
+    ],
+    "v293_v337_identifiers_found": [
+      "v293",
+      "v293_holonomy_centralizer_p_eq_h_p_hinv_20261208",
+      "v294",
+      "v294_multi_cycle_intersection_and_recursive_stabilizer_20261208",
+      "v295",
+      "v295_recursive_canonical_generation_and_symmetry_restoration_20261208",
+      "v296",
+      "v297",
+      "v297_coupled_pre_construction_orthogonality_cert_20261208",
+      "v298",
+      "v298_multi_separator_hadamard_algebra_cert_20261208",
+      "v299",
+      "v299_non_enumerative_projective_quotient_derivation_20261208",
+      "v300",
+      "v300_active_rank_cut_interface_connectivity_20261208",
+      "v301",
+      "v301_eisenstein_harmonic_functional_compression_20261208",
+      "v302",
+      "v302_non_symmetry_harmonic_zero_recursive_zw_20261208",
+      "v303",
+      "v303_harmonic_reappearance_and_fullrank_compress_20261208",
+      "v304",
+      "v304_blind_hankel_minimality_and_recursive_grammar_20261208",
+      "v305",
+      "v306",
+      "v306_ops",
+      "v306_variable_length_retained_and_critical_pair",
+      "v307",
+      "v307_ops",
+      "v307_recursive_critical_pair_closure",
+      "v308",
+      "v308_xq_qx_finite_generator",
+      "v309",
+      "v309_recursive_moving_core_cij_uv",
+      "v310",
+      "v310_grounded_az_delta_and_possibility_map_20261208",
+      "v311",
+      "v311_exploratory_26_upper_tri_f3_closure",
+      "v311_original_math_sa_closure",
+      "v312",
+      "v312_ok",
+      "v312_preconstruction_invisible_subspace",
+      "v313",
+      "v313_multi_observable_quotient_hierarchy",
+      "v313_ok",
+      "v314",
+      "v314_independent_trace_audit_and_nonlinear_rank",
+      "v314_ok",
+      "v315",
+      "v315_additive_multiplicative_and_affine_histogram",
+      "v315_ok",
+      "v316_arc_agi_native_sce88_induction_20261208",
+      "v317",
+      "v318",
+      "v319",
+      "v320",
+      "v320_qxm_ternary_geometry_verified",
+      "v321",
+      "v321_ordered_flow_composition_verified",
+      "v323",
+      "v323_selective_xq_flow_verified",
+      "v324",
+      "v324_cross_domain_frobenius_ihara_tripi_verified",
+      "v325",
+      "v325_emergent_closure_and_blind_qxm_discovery_verified",
+      "v326",
+      "v326_msc2020_8family_meta_unification_verified",
+      "v327",
+      "v327_heterogeneous_intertwining_240_and_6bridges_verified",
+      "v328",
+      "v328_opposing_stationary_flow_normality_verified",
+      "v329",
+      "v329_broken_fib_4_7_12_recovered_mf",
+      "v329_correction_checks",
+      "v329_recovered_poly",
+      "v329_residual_mathematics_system_verified",
+      "v330",
+      "v330_residual_annihilator_law_verified",
+      "v331",
+      "v331_complementary_residual_and_hodge_global_blindness_verified"
+    ],
+    "v293_v337_unique_versions": [
+      "V293",
+      "V294",
+      "V295",
+      "V296",
+      "V297",
+      "V298",
+      "V299",
+      "V300",
+      "V301",
+      "V302",
+      "V303",
+      "V304",
+      "V305",
+      "V306",
+      "V307",
+      "V308",
+      "V309",
+      "V310",
+      "V311",
+      "V312",
+      "V313",
+      "V314",
+      "V315",
+      "V317",
+      "V318",
+      "V319",
+      "V320",
+      "V321",
+      "V323",
+      "V324",
+      "V325",
+      "V326",
+      "V327",
+      "V328",
+      "V329",
+      "V330",
+      "V331",
+      "V332",
+      "V333",
+      "V334",
+      "V335",
+      "V336",
+      "V337"
+    ],
+    "search_term_hit_counts": {
+      "sce88_cycle_trace_holonomy": 2,
+      "v337_cycle_trace_holonomy_and_k4_boundary_verified": 1,
+      "centralizer": 20,
+      "stabilizer": 37,
+      "holonomy": 34,
+      "mixed_prime": 10,
+      "moving_core": 4,
+      "delta_state": 3
+    }
+  },
+  "xova_v271_adam_methodology_flow": {
+    "filename": "xova_v271_adam_methodology_flow.py",
+    "exists": true,
+    "bytes": 7853,
+    "line_count": 162,
+    "raw_bytes_sha256": "64a6d2ae4481bca8a26b4f1134dc7563a97a53f532c213d270a5b2aed282f632",
+    "lf_normalized_sha256": "64a6d2ae4481bca8a26b4f1134dc7563a97a53f532c213d270a5b2aed282f632",
+    "syntax_status": "SYNTAX_VALID",
+    "docstring_preview": "xova_v271_adam_methodology_flow.py \u2014 V271 Unified 4-Atom Continuous Flow Engine\nDerived by Applying Adam Snellman's 25 Nov 2025 Methodology:\n  \"Its simple find all formulas that make everything work break em to basics\n   them merge together and you get my formula\" \u2014 reverse-engineered for flow.\n\nONE CONTINUOUS 4-ATOM FLOW (No bolted-on solver stacks):\n  ATOM 1 (ANNIHILATE): Exact opposing cancellation (tautology, unit, subsumption,\n                       self-subsuming Z-FUSE, empty-clause zero annihilation)\n  ATOM 2 (QUOTIENT):   Exact conservation collapse (integer counting cancellation\n                       PHP(m,m-1), native F_3 mod-3 affine quotient, F_2 parity)\n  ATOM 3 (SPLIT):      Exact topological component separation (#F = prod #F_i)\n  ATOM 4 (CONTRACT):   Exact recursive min-width tensor contraction (tie-broken",
+    "top_level_function_count": 3,
+    "top_level_functions": [
+      {
+        "name": "_atom2_counting_contradiction",
+        "lineno": 35,
+        "args": [
+          "clauses"
+        ]
+      },
+      {
+        "name": "unified_4atom_flow_cnf",
+        "lineno": 69,
+        "args": [
+          "n_vars",
+          "clauses",
+          "max_tensor_vars"
+        ]
+      },
+      {
+        "name": "run_unified_flow_suite",
+        "lineno": 122,
+        "args": []
+      }
+    ],
+    "top_level_classes": [],
+    "top_level_constants": [],
+    "imports": [
+      "__future__",
+      "json",
+      "sys",
+      "time",
+      "typing",
+      "xova_research_math_engine",
+      "xova_v263_tensor_crossing_engine",
+      "xova_v268_direct_lucas_and_topology",
+      "xova_v269_preconstruction_cancellation",
+      "xova_v270_quotient_and_openai_s56"
+    ],
+    "v293_v337_identifiers_found": [],
+    "v293_v337_unique_versions": [],
+    "search_term_hit_counts": {}
+  },
+  "all_plugins_embedded_scan": {
+    "total_py_plugins_scanned": 990,
+    "xova_research_math_engine_callers": [
+      {
+        "file": "agent_evolve.py",
+        "static_import": true
+      },
+      {
+        "file": "sce88_88station_telemetry.py",
+        "static_import": false
+      },
+      {
+        "file": "xova_converse.py",
+        "static_import": true
+      },
+      {
+        "file": "xova_v268_direct_lucas_and_topology.py",
+        "static_import": true
+      },
+      {
+        "file": "xova_v269_preconstruction_cancellation.py",
+        "static_import": true
+      },
+      {
+        "file": "xova_v271_adam_methodology_flow.py",
+        "static_import": true
+      }
+    ],
+    "v271_callers": [],
+    "search_term_matches": {
+      "ADAMS_2025_DERIVATION_METHODOLOGY": [
+        {
+          "file": "memory_graph_builder.py",
+          "count": 4
+        },
+        {
+          "file": "sce88_88station_telemetry.py",
+          "count": 1
+        }
+      ],
+      "centralizer": [
+        {
+          "file": "xova_research_math_engine.py",
+          "count": 20
+        }
+      ],
+      "contragradient": [
+        {
+          "file": "xova_v286_contragradient_duality_and_hub_flow.py",
+          "count": 7
+        },
+        {
+          "file": "memory_graph_builder.py",
+          "count": 2
+        }
+      ],
+      "delta_state": [
+        {
+          "file": "xova_research_math_engine.py",
+          "count": 3
+        }
+      ],
+      "holonomy": [
+        {
+          "file": "xova_research_math_engine.py",
+          "count": 34
+        },
+        {
+          "file": "xova_cognitive_join.py",
+          "count": 2
+        },
+        {
+          "file": "memory_graph_builder.py",
+          "count": 1
+        }
+      ],
+      "mixed_prime": [
+        {
+          "file": "xova_research_math_engine.py",
+          "count": 10
+        },
+        {
+          "file": "memory_graph_builder.py",
+          "count": 2
+        }
+      ],
+      "moving_core": [
+        {
+          "file": "xova_research_math_engine.py",
+          "count": 4
+        }
+      ],
+      "sce88_cycle_trace_holonomy": [
+        {
+          "file": "xova_research_math_engine.py",
+          "count": 2
+        }
+      ],
+      "stabilizer": [
+        {
+          "file": "xova_research_math_engine.py",
+          "count": 37
+        }
+      ],
+      "v337_cycle_trace_holonomy_and_k4_boundary_verified": [
+        {
+          "file": "xova_research_math_engine.py",
+          "count": 1
+        }
+      ]
+    },
+    "v293_to_v337_source_mentions": {
+      "V293": [
+        "xova_research_math_engine.py"
+      ],
+      "V294": [
+        "xova_research_math_engine.py"
+      ],
+      "V295": [
+        "xova_research_math_engine.py"
+      ],
+      "V296": [
+        "xova_cognitive_join.py",
+        "xova_find.py",
+        "xova_human_memory_v2.py",
+        "xova_research_math_engine.py"
+      ],
+      "V297": [
+        "xova_research_math_engine.py"
+      ],
+      "V298": [
+        "xova_research_math_engine.py"
+      ],
+      "V299": [
+        "xova_research_math_engine.py"
+      ],
+      "V300": [
+        "xova_research_math_engine.py"
+      ],
+      "V301": [
+        "xova_research_math_engine.py"
+      ],
+      "V302": [
+        "xova_research_math_engine.py"
+      ],
+      "V303": [
+        "xova_research_math_engine.py"
+      ],
+      "V304": [
+        "xova_research_math_engine.py"
+      ],
+      "V305": [
+        "xova_research_math_engine.py"
+      ],
+      "V306": [
+        "xova_research_math_engine.py"
+      ],
+      "V307": [
+        "xova_research_math_engine.py"
+      ],
+      "V308": [
+        "xova_research_math_engine.py"
+      ],
+      "V309": [
+        "xova_converse.py",
+        "xova_research_math_engine.py"
+      ],
+      "V310": [
+        "xova_research_math_engine.py"
+      ],
+      "V311": [
+        "xova_research_math_engine.py"
+      ],
+      "V312": [
+        "xova_research_math_engine.py"
+      ],
+      "V313": [
+        "xova_research_math_engine.py"
+      ],
+      "V314": [
+        "xova_research_math_engine.py"
+      ],
+      "V315": [
+        "xova_research_math_engine.py"
+      ],
+      "V317": [
+        "xova_research_math_engine.py"
+      ],
+      "V318": [
+        "xova_research_math_engine.py"
+      ],
+      "V319": [
+        "xova_research_math_engine.py"
+      ],
+      "V320": [
+        "xova_research_math_engine.py"
+      ],
+      "V321": [
+        "xova_cognitive_join.py",
+        "xova_find.py",
+        "xova_research_math_engine.py"
+      ],
+      "V323": [
+        "xova_cognitive_join.py",
+        "xova_find.py",
+        "xova_research_math_engine.py"
+      ],
+      "V324": [
+        "xova_research_math_engine.py"
+      ],
+      "V325": [
+        "xova_research_math_engine.py"
+      ],
+      "V326": [
+        "xova_research_math_engine.py"
+      ],
+      "V327": [
+        "xova_research_math_engine.py"
+      ],
+      "V328": [
+        "xova_research_math_engine.py"
+      ],
+      "V329": [
+        "xova_research_math_engine.py"
+      ],
+      "V330": [
+        "xova_research_math_engine.py"
+      ],
+      "V331": [
+        "xova_find.py",
+        "xova_research_math_engine.py"
+      ],
+      "V332": [
+        "memory_graph_builder.py",
+        "sce88_88station_telemetry.py",
+        "xova_converse.py",
+        "xova_research_math_engine.py"
+      ],
+      "V333": [
+        "xova_research_math_engine.py"
+      ],
+      "V334": [
+        "xova_research_math_engine.py"
+      ],
+      "V335": [
+        "xova_converse.py",
+        "xova_research_math_engine.py"
+      ],
+      "V336": [
+        "memory_graph_builder.py",
+        "sce88_88station_telemetry.py",
+        "xova_converse.py",
+        "xova_research_math_engine.py"
+      ],
+      "V337": [
+        "memory_graph_builder.py",
+        "sce88_88station_telemetry.py",
+        "xova_cognitive_join.py",
+        "xova_converse.py",
+        "xova_math_bridge.py",
+        "xova_research_math_engine.py"
+      ]
+    },
+    "core_dispatcher_loader_summary": [
+      {
+        "file": "agent_evolve.py",
+        "uses_importlib_or_dyn_import": true,
+        "uses_subprocess": true,
+        "references_run_plugin": false,
+        "references_xova_research_math_engine": true
+      },
+      {
+        "file": "agent_runtime_linux.py",
+        "uses_importlib_or_dyn_import": false,
+        "uses_subprocess": true,
+        "references_run_plugin": true,
+        "references_xova_research_math_engine": false
+      },
+      {
+        "file": "sce88_collective_cognition.py",
+        "uses_importlib_or_dyn_import": false,
+        "uses_subprocess": false,
+        "references_run_plugin": false,
+        "references_xova_research_math_engine": false
+      },
+      {
+        "file": "verb_router.py",
+        "uses_importlib_or_dyn_import": false,
+        "uses_subprocess": true,
+        "references_run_plugin": false,
+        "references_xova_research_math_engine": false
+      },
+      {
+        "file": "xova_continuous_worker.py",
+        "uses_importlib_or_dyn_import": true,
+        "uses_subprocess": true,
+        "references_run_plugin": true,
+        "references_xova_research_math_engine": false
+      },
+      {
+        "file": "xova_math_bridge.py",
+        "uses_importlib_or_dyn_import": true,
+        "uses_subprocess": true,
+        "references_run_plugin": false,
+        "references_xova_research_math_engine": false
+      },
+      {
+        "file": "xova_pursue.py",
+        "uses_importlib_or_dyn_import": true,
+        "uses_subprocess": true,
+        "references_run_plugin": false,
+        "references_xova_research_math_engine": false
+      },
+      {
+        "file": "xova_worker_math_gate.py",
+        "uses_importlib_or_dyn_import": true,
+        "uses_subprocess": true,
+        "references_run_plugin": true,
+        "references_xova_research_math_engine": false
+      }
+    ]
+  }
+}
