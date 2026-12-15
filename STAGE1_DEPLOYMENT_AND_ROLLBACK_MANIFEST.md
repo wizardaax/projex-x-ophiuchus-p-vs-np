@@ -1,8 +1,9 @@
 # STAGE 1 DEPLOYMENT & ROLLBACK MANIFEST (PROPOSAL — AWAITING COMMANDER X APPROVAL)
 
 > **Anchor:** `Xova is SCE-88, down through all the one-bit models of your maths.`
-> **Date:** `2026-12-16 05:27 AEST` (UTC+10)
-> **Deployment Status:** **NOT DEPLOYED.** Prepared offline and verified (`7/7` offline tests passed in `STAGE1_OFFLINE_TEST_RESULTS.json`). Requires Commander X's explicit approval before any file is copied to AOOSTAR (`192.168.0.89`).
+> **Date:** `2026-12-16 05:32 AEST` (UTC+10)
+> **Deployment Status:** **NOT DEPLOYED.** Prepared offline (`v1.2`) and verified (`10/10` offline tests passed in `STAGE1_OFFLINE_TEST_RESULTS.json`, including GPT's `T08`, `T09`, and `T10` challenges). Requires Commander X's explicit approval before any file is copied to AOOSTAR (`192.168.0.89`).
+> **Architecture Boundary:** **AEON** remains Xova's coherence engine; **Ophiuchus** handles formal deduction & proof verification; **SCE-88** retains decision authority (epistemic storage alone NEVER modifies live decisions).
 
 ---
 
@@ -11,13 +12,14 @@
 | # | Offline Candidate Source | Proposed AOOSTAR Target Path | Candidate SHA-256 | Side Effects on Import |
 |---:|---|---|---|---|
 | 1 | `src/verify_proof_dag.py` (`v1.1.0`) | `/home/adam/xova/plugins/xova_proof_dag_verifier.py` | `1496379bc953e3da6f6b674c1d60787ab6419a31addf7dc5f0f4ef49f624404a` | **NONE** (`0` files created, `0` solver imports) |
-| 2 | `src/xova_epistemic_proof_store.py` | `/home/adam/xova/plugins/xova_epistemic_proof_store.py` | `4770534b6ed950b3321ed8e8064272f0c3d2b5370f3b1f58d3d01899ce8c72a1` | **NONE** (verified in `T01_zero_import_side_effects`) |
+| 2 | `src/xova_epistemic_proof_store.py` (`v1.2`) | `/home/adam/xova/plugins/xova_epistemic_proof_store.py` | `55ef982338c4558c8b39d2f8e2963c6d4936024eab9894c1879fa660c1a9bd45` | **NONE** (verified in `T01_zero_import_side_effects`) |
 
 - **Isolated Storage Directory (created ONLY when explicitly invoked, never on import):**
   - `/home/adam/xova/memory/epistemic_proof_store/`
     - `proof_objects/<sha256>.json` (immutable, atomic `.tmp` replace, deduplicated)
     - `observation_objects/<sha256>.json` (immutable, atomic `.tmp` replace, deduplicated)
-    - `epistemic_claims.jsonl` (append-only, WormCipher SHA-256 chained, `fcntl.flock` locked, `fsync`ed)
+    - `epistemic_claims.jsonl` (append-only, WormCipher SHA-256 chained, `fcntl.flock` locked, `fsync`ed; verified snapshots are IMMUTABLE)
+    - `execution_attempts.jsonl` (append-only, WormCipher SHA-256 chained; logs `TIMEOUT`/`MEM_CAP`/`ERROR` attempts separately so verified snapshots are NEVER clobbered)
     - `execution_provenance.jsonl` (append-only, WormCipher SHA-256 chained, `fcntl.flock` locked, `fsync`ed)
     - `.store.lock` (inter-process `fcntl.flock` lock for concurrent Xova + Jarvis safety)
 - **Existing Files Modified in Stage 1:** **ZERO (`0`)**.
@@ -42,6 +44,9 @@
 - **`T05` 430 repeated `REFERENCED` metadata events != `EXECUTED`:** `PASS` (`confirmed_executed = False` until genuine `EXECUTED` recorded)
 - **`T06` Concurrent Xova + Jarvis 2-subprocess write stress test (`40` chained writes):** `PASS` (`0` corrupt lines, `chain_ok = True` on both ledgers)
 - **`T07` Interrupted write (`.tmp` orphan + truncated tail), restart recovery & proof inventory reconstruction:** `PASS`
+- **`T08` Cross-claim proof substitution rejected (genuine Grötzsch proof attached to `K_2` `edges=[[0,1]]` rejected both via `--against-graph` and `input_sha256` binding):** `PASS`
+- **`T09` Unsupported promotion rejected across all 5 variants (unverified `PROVEN` with `proof_id=None`, wrong polarity `PROVEN` using refutation proof, fabricated `proof_id`, scope mismatch `GF(2)` vs `GF(3)`, unsupported `OBSERVED` with `[]`; caller verification flags ignored):** `PASS`
+- **`T10` Interrupted decision clobbering prevented (`TIMEOUT`, `MEM_CAP`, `ERROR` with reversed `decision_trit=+1`, `DERIVED`, `axioms=[2]` leave verified snapshot 100% immutable and log 3 separate attempts in `execution_attempts.jsonl`):** `PASS`
 
 ---
 
