@@ -1,0 +1,123 @@
+[
+  {
+    "name": "Bridge_2tri_n6",
+    "n": 6,
+    "core_size": 6,
+    "total_feasible_F_v_pairs": 166,
+    "true_hidden_zeros": 44,
+    "false_positives": 0,
+    "p0_caught": 40,
+    "p0_recall_pct": 90.91,
+    "p1_caught": 44,
+    "p1_recall_pct": 100.0,
+    "p2_caught": 44,
+    "p2_recall_pct": 100.0,
+    "blind_spots_remaining_after_p2": 0,
+    "blind_spot_example": null,
+    "gpt_like_pair": null,
+    "seconds": 0.0021
+  },
+  {
+    "name": "N8_Hankel_Witness_n8",
+    "n": 8,
+    "core_size": 8,
+    "total_feasible_F_v_pairs": 765,
+    "true_hidden_zeros": 226,
+    "false_positives": 0,
+    "p0_caught": 181,
+    "p0_recall_pct": 80.09,
+    "p1_caught": 226,
+    "p1_recall_pct": 100.0,
+    "p2_caught": 226,
+    "p2_recall_pct": 100.0,
+    "blind_spots_remaining_after_p2": 0,
+    "blind_spot_example": null,
+    "gpt_like_pair": {
+      "added_v": 5,
+      "state_A_F": [
+        0,
+        1
+      ],
+      "state_A_before_count": 10,
+      "state_A_after_count": 8,
+      "state_B_F": [
+        2,
+        6
+      ],
+      "state_B_before_count": 10,
+      "state_B_after_count": 0,
+      "p0_catches_B_after": true,
+      "p1_catches_B_after": true
+    },
+    "seconds": 0.2156
+  },
+  {
+    "name": "SG_6_2_minus1edge_n9",
+    "n": 9,
+    "core_size": 9,
+    "total_feasible_F_v_pairs": 981,
+    "true_hidden_zeros": 441,
+    "false_positives": 0,
+    "p0_caught": 186,
+    "p0_recall_pct": 42.18,
+    "p1_caught": 416,
+    "p1_recall_pct": 94.33,
+    "p2_caught": 441,
+    "p2_recall_pct": 100.0,
+    "blind_spots_remaining_after_p2": 0,
+    "blind_spot_example": null,
+    "gpt_like_pair": null,
+    "seconds": 0.0301
+  },
+  {
+    "name": "Petersen_n10",
+    "n": 10,
+    "core_size": 10,
+    "total_feasible_F_v_pairs": 4390,
+    "true_hidden_zeros": 870,
+    "false_positives": 0,
+    "p0_caught": 780,
+    "p0_recall_pct": 89.66,
+    "p1_caught": 870,
+    "p1_recall_pct": 100.0,
+    "p2_caught": 870,
+    "p2_recall_pct": 100.0,
+    "blind_spots_remaining_after_p2": 0,
+    "blind_spot_example": null,
+    "gpt_like_pair": null,
+    "seconds": 0.2229
+  },
+  {
+    "name": "Grotzsch_minus1edge_n11",
+    "n": 11,
+    "core_size": 11,
+    "total_feasible_F_v_pairs": 5739,
+    "true_hidden_zeros": 1963,
+    "false_positives": 0,
+    "p0_caught": 600,
+    "p0_recall_pct": 30.57,
+    "p1_caught": 1649,
+    "p1_recall_pct": 84.0,
+    "p2_caught": 1943,
+    "p2_recall_pct": 98.98,
+    "blind_spots_remaining_after_p2": 20,
+    "blind_spot_example": {
+      "F_bits": [
+        0,
+        3
+      ],
+      "added_v": 10,
+      "F_next_bits": [
+        0,
+        3,
+        10
+      ],
+      "p0": false,
+      "p1": false,
+      "p2": false,
+      "true_unsat": true
+    },
+    "gpt_like_pair": null,
+    "seconds": 0.4029
+  }
+]
