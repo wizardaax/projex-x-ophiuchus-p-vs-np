@@ -1,0 +1,597 @@
+{
+  "schema_version": "g64-coupled-c6-v315-1.0",
+  "motif_verts": [
+    0,
+    2,
+    15,
+    27,
+    34,
+    44,
+    49,
+    54
+  ],
+  "motif_overlap": 4,
+  "motif_edges": 9,
+  "orbit_count": 31,
+  "deleted_control_edge": [
+    0,
+    24
+  ],
+  "control_dsatur": {
+    "verdict": "SAT",
+    "nodes": 6567,
+    "seconds": 0.0337,
+    "valid_colouring": true
+  },
+  "g64_orbits_refuted": 0,
+  "g64_global_verdict": "UNKNOWN",
+  "sat_control_orbits_refuted": 0,
+  "sat_control_global_verdict": "UNKNOWN",
+  "false_global_unsat": false,
+  "rank_gap_min": 147,
+  "rank_gap_max": 1972,
+  "rank_gap_positive_count": 31,
+  "g64_orbits": [
+    {
+      "orbit_idx": 0,
+      "pattern": "00102112",
+      "verdict": "UNKNOWN",
+      "final_rank": 12817,
+      "degree_falls": 47,
+      "closure_rounds": 3,
+      "seconds": 0.48584
+    },
+    {
+      "orbit_idx": 1,
+      "pattern": "00102121",
+      "verdict": "UNKNOWN",
+      "final_rank": 11654,
+      "degree_falls": 22,
+      "closure_rounds": 3,
+      "seconds": 0.29835
+    },
+    {
+      "orbit_idx": 2,
+      "pattern": "00112021",
+      "verdict": "UNKNOWN",
+      "final_rank": 14959,
+      "degree_falls": 50,
+      "closure_rounds": 4,
+      "seconds": 0.66618
+    },
+    {
+      "orbit_idx": 3,
+      "pattern": "00122012",
+      "verdict": "UNKNOWN",
+      "final_rank": 15071,
+      "degree_falls": 76,
+      "closure_rounds": 4,
+      "seconds": 0.64593
+    },
+    {
+      "orbit_idx": 4,
+      "pattern": "00122112",
+      "verdict": "UNKNOWN",
+      "final_rank": 9493,
+      "degree_falls": 30,
+      "closure_rounds": 3,
+      "seconds": 0.23747
+    },
+    {
+      "orbit_idx": 5,
+      "pattern": "01100110",
+      "verdict": "UNKNOWN",
+      "final_rank": 10130,
+      "degree_falls": 43,
+      "closure_rounds": 4,
+      "seconds": 0.22756
+    },
+    {
+      "orbit_idx": 6,
+      "pattern": "01100112",
+      "verdict": "UNKNOWN",
+      "final_rank": 11199,
+      "degree_falls": 66,
+      "closure_rounds": 4,
+      "seconds": 0.41531
+    },
+    {
+      "orbit_idx": 7,
+      "pattern": "01100120",
+      "verdict": "UNKNOWN",
+      "final_rank": 11285,
+      "degree_falls": 67,
+      "closure_rounds": 4,
+      "seconds": 0.28607
+    },
+    {
+      "orbit_idx": 8,
+      "pattern": "01100210",
+      "verdict": "UNKNOWN",
+      "final_rank": 11501,
+      "degree_falls": 72,
+      "closure_rounds": 4,
+      "seconds": 0.34559
+    },
+    {
+      "orbit_idx": 9,
+      "pattern": "01100212",
+      "verdict": "UNKNOWN",
+      "final_rank": 11703,
+      "degree_falls": 77,
+      "closure_rounds": 4,
+      "seconds": 0.50029
+    },
+    {
+      "orbit_idx": 10,
+      "pattern": "01100220",
+      "verdict": "UNKNOWN",
+      "final_rank": 11398,
+      "degree_falls": 70,
+      "closure_rounds": 4,
+      "seconds": 0.32912
+    },
+    {
+      "orbit_idx": 11,
+      "pattern": "01102110",
+      "verdict": "UNKNOWN",
+      "final_rank": 10277,
+      "degree_falls": 46,
+      "closure_rounds": 4,
+      "seconds": 0.24033
+    },
+    {
+      "orbit_idx": 12,
+      "pattern": "01102112",
+      "verdict": "UNKNOWN",
+      "final_rank": 11349,
+      "degree_falls": 69,
+      "closure_rounds": 4,
+      "seconds": 0.44032
+    },
+    {
+      "orbit_idx": 13,
+      "pattern": "01102120",
+      "verdict": "UNKNOWN",
+      "final_rank": 10886,
+      "degree_falls": 59,
+      "closure_rounds": 4,
+      "seconds": 0.30042
+    },
+    {
+      "orbit_idx": 14,
+      "pattern": "01110220",
+      "verdict": "UNKNOWN",
+      "final_rank": 15088,
+      "degree_falls": 75,
+      "closure_rounds": 4,
+      "seconds": 0.6186
+    },
+    {
+      "orbit_idx": 15,
+      "pattern": "01112020",
+      "verdict": "UNKNOWN",
+      "final_rank": 18215,
+      "degree_falls": 83,
+      "closure_rounds": 4,
+      "seconds": 1.08694
+    },
+    {
+      "orbit_idx": 16,
+      "pattern": "01120110",
+      "verdict": "UNKNOWN",
+      "final_rank": 10556,
+      "degree_falls": 52,
+      "closure_rounds": 4,
+      "seconds": 0.34522
+    },
+    {
+      "orbit_idx": 17,
+      "pattern": "01120112",
+      "verdict": "UNKNOWN",
+      "final_rank": 10237,
+      "degree_falls": 45,
+      "closure_rounds": 3,
+      "seconds": 0.48346
+    },
+    {
+      "orbit_idx": 18,
+      "pattern": "01122010",
+      "verdict": "UNKNOWN",
+      "final_rank": 15278,
+      "degree_falls": 85,
+      "closure_rounds": 4,
+      "seconds": 0.87808
+    },
+    {
+      "orbit_idx": 19,
+      "pattern": "01122012",
+      "verdict": "UNKNOWN",
+      "final_rank": 16075,
+      "degree_falls": 104,
+      "closure_rounds": 4,
+      "seconds": 0.84793
+    },
+    {
+      "orbit_idx": 20,
+      "pattern": "01122110",
+      "verdict": "UNKNOWN",
+      "final_rank": 10403,
+      "degree_falls": 49,
+      "closure_rounds": 4,
+      "seconds": 0.31671
+    },
+    {
+      "orbit_idx": 21,
+      "pattern": "01122112",
+      "verdict": "UNKNOWN",
+      "final_rank": 10087,
+      "degree_falls": 42,
+      "closure_rounds": 3,
+      "seconds": 0.26922
+    },
+    {
+      "orbit_idx": 22,
+      "pattern": "01200110",
+      "verdict": "UNKNOWN",
+      "final_rank": 12248,
+      "degree_falls": 88,
+      "closure_rounds": 4,
+      "seconds": 0.34257
+    },
+    {
+      "orbit_idx": 23,
+      "pattern": "01200112",
+      "verdict": "UNKNOWN",
+      "final_rank": 10660,
+      "degree_falls": 54,
+      "closure_rounds": 3,
+      "seconds": 0.27063
+    },
+    {
+      "orbit_idx": 24,
+      "pattern": "01200120",
+      "verdict": "UNKNOWN",
+      "final_rank": 12336,
+      "degree_falls": 90,
+      "closure_rounds": 4,
+      "seconds": 0.35289
+    },
+    {
+      "orbit_idx": 25,
+      "pattern": "01200210",
+      "verdict": "UNKNOWN",
+      "final_rank": 11384,
+      "degree_falls": 69,
+      "closure_rounds": 4,
+      "seconds": 0.27431
+    },
+    {
+      "orbit_idx": 26,
+      "pattern": "01200212",
+      "verdict": "UNKNOWN",
+      "final_rank": 10237,
+      "degree_falls": 45,
+      "closure_rounds": 3,
+      "seconds": 0.24431
+    },
+    {
+      "orbit_idx": 27,
+      "pattern": "01200220",
+      "verdict": "UNKNOWN",
+      "final_rank": 10208,
+      "degree_falls": 45,
+      "closure_rounds": 4,
+      "seconds": 0.21967
+    },
+    {
+      "orbit_idx": 28,
+      "pattern": "01210220",
+      "verdict": "UNKNOWN",
+      "final_rank": 13262,
+      "degree_falls": 60,
+      "closure_rounds": 4,
+      "seconds": 0.53833
+    },
+    {
+      "orbit_idx": 29,
+      "pattern": "01220110",
+      "verdict": "UNKNOWN",
+      "final_rank": 12691,
+      "degree_falls": 73,
+      "closure_rounds": 4,
+      "seconds": 0.4252
+    },
+    {
+      "orbit_idx": 30,
+      "pattern": "01220112",
+      "verdict": "UNKNOWN",
+      "final_rank": 11061,
+      "degree_falls": 37,
+      "closure_rounds": 3,
+      "seconds": 0.32628
+    }
+  ],
+  "sat_control_orbits": [
+    {
+      "orbit_idx": 0,
+      "pattern": "00102112",
+      "verdict": "UNKNOWN",
+      "final_rank": 12534,
+      "degree_falls": 42,
+      "closure_rounds": 3,
+      "seconds": 0.46154
+    },
+    {
+      "orbit_idx": 1,
+      "pattern": "00102121",
+      "verdict": "UNKNOWN",
+      "final_rank": 11507,
+      "degree_falls": 20,
+      "closure_rounds": 3,
+      "seconds": 0.29803
+    },
+    {
+      "orbit_idx": 2,
+      "pattern": "00112021",
+      "verdict": "UNKNOWN",
+      "final_rank": 13566,
+      "degree_falls": 45,
+      "closure_rounds": 4,
+      "seconds": 0.54828
+    },
+    {
+      "orbit_idx": 3,
+      "pattern": "00122012",
+      "verdict": "UNKNOWN",
+      "final_rank": 13611,
+      "degree_falls": 70,
+      "closure_rounds": 4,
+      "seconds": 0.53336
+    },
+    {
+      "orbit_idx": 4,
+      "pattern": "00122112",
+      "verdict": "UNKNOWN",
+      "final_rank": 9193,
+      "degree_falls": 25,
+      "closure_rounds": 3,
+      "seconds": 0.22183
+    },
+    {
+      "orbit_idx": 5,
+      "pattern": "01100110",
+      "verdict": "UNKNOWN",
+      "final_rank": 9685,
+      "degree_falls": 35,
+      "closure_rounds": 4,
+      "seconds": 0.2102
+    },
+    {
+      "orbit_idx": 6,
+      "pattern": "01100112",
+      "verdict": "UNKNOWN",
+      "final_rank": 10433,
+      "degree_falls": 51,
+      "closure_rounds": 4,
+      "seconds": 0.36596
+    },
+    {
+      "orbit_idx": 7,
+      "pattern": "01100120",
+      "verdict": "UNKNOWN",
+      "final_rank": 10848,
+      "degree_falls": 59,
+      "closure_rounds": 4,
+      "seconds": 0.27295
+    },
+    {
+      "orbit_idx": 8,
+      "pattern": "01100210",
+      "verdict": "UNKNOWN",
+      "final_rank": 11167,
+      "degree_falls": 66,
+      "closure_rounds": 4,
+      "seconds": 0.3181
+    },
+    {
+      "orbit_idx": 9,
+      "pattern": "01100212",
+      "verdict": "UNKNOWN",
+      "final_rank": 11047,
+      "degree_falls": 64,
+      "closure_rounds": 4,
+      "seconds": 0.43643
+    },
+    {
+      "orbit_idx": 10,
+      "pattern": "01100220",
+      "verdict": "UNKNOWN",
+      "final_rank": 11064,
+      "degree_falls": 64,
+      "closure_rounds": 4,
+      "seconds": 0.3205
+    },
+    {
+      "orbit_idx": 11,
+      "pattern": "01102110",
+      "verdict": "UNKNOWN",
+      "final_rank": 9833,
+      "degree_falls": 38,
+      "closure_rounds": 4,
+      "seconds": 0.22402
+    },
+    {
+      "orbit_idx": 12,
+      "pattern": "01102112",
+      "verdict": "UNKNOWN",
+      "final_rank": 10584,
+      "degree_falls": 54,
+      "closure_rounds": 4,
+      "seconds": 0.46474
+    },
+    {
+      "orbit_idx": 13,
+      "pattern": "01102120",
+      "verdict": "UNKNOWN",
+      "final_rank": 10450,
+      "degree_falls": 51,
+      "closure_rounds": 4,
+      "seconds": 0.26094
+    },
+    {
+      "orbit_idx": 14,
+      "pattern": "01110220",
+      "verdict": "UNKNOWN",
+      "final_rank": 14780,
+      "degree_falls": 68,
+      "closure_rounds": 4,
+      "seconds": 0.64572
+    },
+    {
+      "orbit_idx": 15,
+      "pattern": "01112020",
+      "verdict": "UNKNOWN",
+      "final_rank": 16708,
+      "degree_falls": 69,
+      "closure_rounds": 4,
+      "seconds": 0.81888
+    },
+    {
+      "orbit_idx": 16,
+      "pattern": "01120110",
+      "verdict": "UNKNOWN",
+      "final_rank": 10301,
+      "degree_falls": 48,
+      "closure_rounds": 4,
+      "seconds": 0.39
+    },
+    {
+      "orbit_idx": 17,
+      "pattern": "01120112",
+      "verdict": "UNKNOWN",
+      "final_rank": 9643,
+      "degree_falls": 34,
+      "closure_rounds": 3,
+      "seconds": 0.4247
+    },
+    {
+      "orbit_idx": 18,
+      "pattern": "01122010",
+      "verdict": "UNKNOWN",
+      "final_rank": 13540,
+      "degree_falls": 71,
+      "closure_rounds": 4,
+      "seconds": 0.57871
+    },
+    {
+      "orbit_idx": 19,
+      "pattern": "01122012",
+      "verdict": "UNKNOWN",
+      "final_rank": 14103,
+      "degree_falls": 84,
+      "closure_rounds": 4,
+      "seconds": 0.60788
+    },
+    {
+      "orbit_idx": 20,
+      "pattern": "01122110",
+      "verdict": "UNKNOWN",
+      "final_rank": 10148,
+      "degree_falls": 45,
+      "closure_rounds": 4,
+      "seconds": 0.29981
+    },
+    {
+      "orbit_idx": 21,
+      "pattern": "01122112",
+      "verdict": "UNKNOWN",
+      "final_rank": 9493,
+      "degree_falls": 31,
+      "closure_rounds": 3,
+      "seconds": 0.23166
+    },
+    {
+      "orbit_idx": 22,
+      "pattern": "01200110",
+      "verdict": "UNKNOWN",
+      "final_rank": 11724,
+      "degree_falls": 78,
+      "closure_rounds": 4,
+      "seconds": 0.3233
+    },
+    {
+      "orbit_idx": 23,
+      "pattern": "01200112",
+      "verdict": "UNKNOWN",
+      "final_rank": 10072,
+      "degree_falls": 43,
+      "closure_rounds": 3,
+      "seconds": 0.24079
+    },
+    {
+      "orbit_idx": 24,
+      "pattern": "01200120",
+      "verdict": "UNKNOWN",
+      "final_rank": 11818,
+      "degree_falls": 80,
+      "closure_rounds": 4,
+      "seconds": 0.33859
+    },
+    {
+      "orbit_idx": 25,
+      "pattern": "01200210",
+      "verdict": "UNKNOWN",
+      "final_rank": 10953,
+      "degree_falls": 61,
+      "closure_rounds": 4,
+      "seconds": 0.27555
+    },
+    {
+      "orbit_idx": 26,
+      "pattern": "01200212",
+      "verdict": "UNKNOWN",
+      "final_rank": 9742,
+      "degree_falls": 36,
+      "closure_rounds": 3,
+      "seconds": 0.21817
+    },
+    {
+      "orbit_idx": 27,
+      "pattern": "01200220",
+      "verdict": "UNKNOWN",
+      "final_rank": 9775,
+      "degree_falls": 37,
+      "closure_rounds": 4,
+      "seconds": 0.20813
+    },
+    {
+      "orbit_idx": 28,
+      "pattern": "01210220",
+      "verdict": "UNKNOWN",
+      "final_rank": 12900,
+      "degree_falls": 52,
+      "closure_rounds": 4,
+      "seconds": 0.5018
+    },
+    {
+      "orbit_idx": 29,
+      "pattern": "01220110",
+      "verdict": "UNKNOWN",
+      "final_rank": 12448,
+      "degree_falls": 69,
+      "closure_rounds": 4,
+      "seconds": 0.43592
+    },
+    {
+      "orbit_idx": 30,
+      "pattern": "01220112",
+      "verdict": "UNKNOWN",
+      "final_rank": 10619,
+      "degree_falls": 29,
+      "closure_rounds": 3,
+      "seconds": 0.31712
+    }
+  ],
+  "total_seconds": 25.561
+}
