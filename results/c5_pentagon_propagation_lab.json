@@ -1,0 +1,402 @@
+{
+  "brinkmann_shared_only": {
+    "verdict": "UNSAT",
+    "anchor_cycle": [
+      0,
+      2,
+      4,
+      6,
+      13
+    ],
+    "patterns_tested": 5,
+    "pattern_details": [
+      {
+        "pattern": "01012",
+        "unsat": true,
+        "passes": 2,
+        "elim_steps": 1278
+      },
+      {
+        "pattern": "01021",
+        "unsat": true,
+        "passes": 2,
+        "elim_steps": 1252
+      },
+      {
+        "pattern": "01201",
+        "unsat": true,
+        "passes": 2,
+        "elim_steps": 1245
+      },
+      {
+        "pattern": "01202",
+        "unsat": true,
+        "passes": 2,
+        "elim_steps": 1212
+      },
+      {
+        "pattern": "01212",
+        "unsat": true,
+        "passes": 3,
+        "elim_steps": 1342
+      }
+    ],
+    "cert_verified": true,
+    "storage": {
+      "c5_count": 49,
+      "compatible_pairs": 714,
+      "table_ints": 42840
+    },
+    "timing_s": {
+      "c5_enum": 7e-05,
+      "compat_build": 0.19434,
+      "prop": 0.01768,
+      "verify": 0.00248,
+      "total": 0.21457
+    }
+  },
+  "brinkmann_with_cross_edges": {
+    "verdict": "UNSAT",
+    "anchor_cycle": [
+      0,
+      2,
+      4,
+      6,
+      13
+    ],
+    "patterns_tested": 5,
+    "pattern_details": [
+      {
+        "pattern": "01012",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 1042
+      },
+      {
+        "pattern": "01021",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 1030
+      },
+      {
+        "pattern": "01201",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 894
+      },
+      {
+        "pattern": "01202",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 864
+      },
+      {
+        "pattern": "01212",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 1033
+      }
+    ],
+    "cert_verified": true,
+    "storage": {
+      "c5_count": 49,
+      "compatible_pairs": 1176,
+      "table_ints": 70560
+    },
+    "timing_s": {
+      "c5_enum": 0.00012,
+      "compat_build": 0.33879,
+      "prop": 0.01702,
+      "verify": 0.0014,
+      "total": 0.35733
+    }
+  },
+  "brinkmann_standard_csp": {
+    "ac3": "UNKNOWN",
+    "sac": "UNKNOWN"
+  },
+  "brinkmann_all_49_anchors_unsat": 49,
+  "brinkmann_42_negative_controls": {
+    "sat": 42,
+    "false_unsat": 0,
+    "seconds": 10.6025
+  },
+  "m7_c5_cross": {
+    "verdict": "UNSAT",
+    "anchor_cycle": [
+      0,
+      1,
+      8,
+      13,
+      7
+    ],
+    "patterns_tested": 30,
+    "pattern_details": [
+      {
+        "pattern": "01012",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "01021",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "01201",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "01202",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "01212",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "02012",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "02021",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "02101",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "02102",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "02121",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "10102",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "10120",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "10202",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "10210",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "10212",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "12010",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 320
+      },
+      {
+        "pattern": "12012",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 308
+      },
+      {
+        "pattern": "12020",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 321
+      },
+      {
+        "pattern": "12102",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 224
+      },
+      {
+        "pattern": "12120",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 307
+      },
+      {
+        "pattern": "20101",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "20120",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "20121",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "20201",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "20210",
+        "unsat": true,
+        "passes": 0,
+        "elim_steps": 1
+      },
+      {
+        "pattern": "21010",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 321
+      },
+      {
+        "pattern": "21020",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 320
+      },
+      {
+        "pattern": "21021",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 308
+      },
+      {
+        "pattern": "21201",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 224
+      },
+      {
+        "pattern": "21210",
+        "unsat": true,
+        "passes": 1,
+        "elim_steps": 307
+      }
+    ],
+    "cert_verified": true,
+    "storage": {
+      "c5_count": 20,
+      "compatible_pairs": 190,
+      "table_ints": 11400
+    },
+    "timing_s": {
+      "c5_enum": 4e-05,
+      "compat_build": 0.04298,
+      "prop": 0.01737,
+      "verify": 0.0206,
+      "total": 0.08098
+    }
+  },
+  "sg10_4_c5_cross": {
+    "verdict": "UNSAT",
+    "anchor_cycle": [
+      0,
+      8,
+      21,
+      10,
+      22
+    ],
+    "patterns_tested": 5,
+    "cert_verified": false,
+    "storage": {
+      "c5_count": 6,
+      "compatible_pairs": 15,
+      "table_ints": 900
+    },
+    "timing_s": {
+      "c5_enum": 0.00012,
+      "compat_build": 0.00378,
+      "prop": 0.00031,
+      "verify": 0.0,
+      "total": 0.00421
+    }
+  },
+  "random_c4_misses_under_p3_and_c5": [
+    {
+      "n": 14,
+      "seed": 1401,
+      "edges": 33,
+      "c4": "UNKNOWN",
+      "p3": "UNSAT",
+      "c5": "UNSAT",
+      "c5_count": 79
+    },
+    {
+      "n": 16,
+      "seed": 1600,
+      "edges": 30,
+      "c4": "UNKNOWN",
+      "p3": "UNSAT",
+      "c5": "UNSAT",
+      "c5_count": 35
+    },
+    {
+      "n": 16,
+      "seed": 1612,
+      "edges": 32,
+      "c4": "UNKNOWN",
+      "p3": "UNSAT",
+      "c5": "UNSAT",
+      "c5_count": 43
+    },
+    {
+      "n": 18,
+      "seed": 1803,
+      "edges": 46,
+      "c4": "UNKNOWN",
+      "p3": "UNSAT",
+      "c5": "UNSAT",
+      "c5_count": 174
+    },
+    {
+      "n": 18,
+      "seed": 1807,
+      "edges": 39,
+      "c4": "UNKNOWN",
+      "p3": "UNSAT",
+      "c5": "UNSAT",
+      "c5_count": 68
+    }
+  ],
+  "combined_c4_p3_c5_survivors_in_random": []
+}

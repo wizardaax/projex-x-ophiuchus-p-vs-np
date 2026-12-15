@@ -1,0 +1,20 @@
+[
+  {
+    "graph": "M*(C_9)_n18_F018",
+    "c5_count": 28,
+    "c5_verdict": "UNSAT",
+    "t": 0.14988
+  },
+  {
+    "graph": "SG(12,5)_n36_F0",
+    "c5_count": 0,
+    "c5_verdict": "UNKNOWN",
+    "t": 0.00028
+  },
+  {
+    "graph": "SG(12,5)-{1}_n35_F10_14_21_22",
+    "c5_count": 0,
+    "c5_verdict": "UNKNOWN",
+    "t": 0.00038
+  }
+]
