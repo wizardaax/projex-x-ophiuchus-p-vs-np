@@ -1,0 +1,102 @@
+{
+  "bridge_control": {
+    "forbidden": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "without_bridge": true,
+    "with_bridge": false
+  },
+  "tests": [
+    {
+      "vertices": 1,
+      "graphs": 1,
+      "colourable_without_restrictions": 1,
+      "cases": 2,
+      "yes": 2,
+      "no": 0,
+      "projected_keys": 1,
+      "core_size_histogram": {
+        "0": 1
+      },
+      "mismatches": 0
+    },
+    {
+      "vertices": 2,
+      "graphs": 2,
+      "colourable_without_restrictions": 2,
+      "cases": 8,
+      "yes": 8,
+      "no": 0,
+      "projected_keys": 2,
+      "core_size_histogram": {
+        "0": 2
+      },
+      "mismatches": 0
+    },
+    {
+      "vertices": 3,
+      "graphs": 8,
+      "colourable_without_restrictions": 8,
+      "cases": 64,
+      "yes": 63,
+      "no": 1,
+      "projected_keys": 15,
+      "core_size_histogram": {
+        "0": 7,
+        "3": 1
+      },
+      "mismatches": 0
+    },
+    {
+      "vertices": 4,
+      "graphs": 64,
+      "colourable_without_restrictions": 63,
+      "cases": 1024,
+      "yes": 958,
+      "no": 66,
+      "projected_keys": 281,
+      "core_size_histogram": {
+        "0": 41,
+        "3": 16,
+        "4": 7
+      },
+      "mismatches": 0
+    },
+    {
+      "vertices": 5,
+      "graphs": 1024,
+      "colourable_without_restrictions": 958,
+      "cases": 32768,
+      "yes": 27554,
+      "no": 5214,
+      "projected_keys": 12792,
+      "core_size_histogram": {
+        "0": 376,
+        "3": 230,
+        "4": 175,
+        "5": 243
+      },
+      "mismatches": 0
+    },
+    {
+      "vertices": 6,
+      "graphs": 32768,
+      "colourable_without_restrictions": 27554,
+      "cases": 2097152,
+      "yes": 1457047,
+      "no": 640105,
+      "projected_keys": 1110265,
+      "core_size_histogram": {
+        "0": 5177,
+        "3": 3740,
+        "4": 3570,
+        "5": 8748,
+        "6": 11533
+      },
+      "mismatches": 0
+    }
+  ]
+}

@@ -1,0 +1,2516 @@
+{
+  "counterexample_bridge_drop": {
+    "name": "naive_bridge_drop_counterexample",
+    "forbidden": [
+      1,
+      2,
+      4,
+      5
+    ],
+    "true_with_bridge_sat": false,
+    "naive_dropped_bridge_sat": true,
+    "naive_witness_valid_on_original": false,
+    "failure_confirmed": true
+  },
+  "benchmarks": [
+    {
+      "fixture": "bridge_without_F1245",
+      "n": 6,
+      "edges": 6,
+      "F_init_size": 4,
+      "core_size": 6,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 7,
+        "seconds": 2.3e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 6,
+          "core_size": 6,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 3,
+            "nodes": 3,
+            "queries": 3
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 2,
+            "cut_total_bits": 6,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 2e-05,
+            "search": 6.1e-05,
+            "reconstruct": 7e-06,
+            "verify": 4e-06,
+            "total": 9.2e-05
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 6,
+          "core_size": 6,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 3,
+            "nodes": 3,
+            "queries": 3
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 2,
+            "cut_total_bits": 6,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 1.4e-05,
+            "search": 2.8e-05,
+            "reconstruct": 5e-06,
+            "verify": 3e-06,
+            "total": 5.1e-05
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 6,
+          "core_size": 6,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 3,
+            "nodes": 3,
+            "queries": 3
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 2,
+            "cut_total_bits": 6,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 1.1e-05,
+            "search": 2.4e-05,
+            "reconstruct": 5e-06,
+            "verify": 3e-06,
+            "total": 4.3e-05
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "bridge_with_F1245",
+      "n": 6,
+      "edges": 7,
+      "F_init_size": 4,
+      "core_size": 6,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 11,
+        "seconds": 2.5e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 6,
+          "core_size": 6,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 2,
+            "nodes": 2,
+            "queries": 2,
+            "dead": 1
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 2,
+            "cut_total_bits": 6,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 1.2e-05,
+            "search": 2e-05,
+            "reconstruct": 0.0,
+            "verify": 4e-06,
+            "total": 3.6e-05
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 6,
+          "core_size": 6,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 2,
+            "nodes": 2,
+            "queries": 2,
+            "dead": 1
+          },
+          "storage": {
+            "cache_keys": 2,
+            "cuts_learned": 2,
+            "cut_total_bits": 6,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 1.3e-05,
+            "search": 2.2e-05,
+            "reconstruct": 0.0,
+            "verify": 3e-06,
+            "total": 3.8e-05
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 6,
+          "core_size": 6,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 2,
+            "nodes": 2,
+            "queries": 2,
+            "dead": 1
+          },
+          "storage": {
+            "cache_keys": 2,
+            "cuts_learned": 2,
+            "cut_total_bits": 6,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 1.2e-05,
+            "search": 1.8e-05,
+            "reconstruct": 0.0,
+            "verify": 3e-06,
+            "total": 3.2e-05
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "K4_plus_20_bipartite_tree_UNSAT",
+      "n": 24,
+      "edges": 26,
+      "F_init_size": 0,
+      "core_size": 4,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 10,
+        "seconds": 4.3e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 24,
+          "core_size": 4,
+          "core_ratio": 0.1667,
+          "aut_used": 1,
+          "stats": {
+            "calls": 4,
+            "nodes": 4,
+            "queries": 4,
+            "dead": 3
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 4,
+            "cut_total_bits": 12,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5.5e-05,
+            "search": 4.7e-05,
+            "reconstruct": 0.0,
+            "verify": 4e-06,
+            "total": 0.000105
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 24,
+          "core_size": 4,
+          "core_ratio": 0.1667,
+          "aut_used": 1,
+          "stats": {
+            "calls": 4,
+            "nodes": 4,
+            "queries": 4,
+            "dead": 3
+          },
+          "storage": {
+            "cache_keys": 4,
+            "cuts_learned": 4,
+            "cut_total_bits": 12,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.6e-05,
+            "search": 4.4e-05,
+            "reconstruct": 0.0,
+            "verify": 4e-06,
+            "total": 9.4e-05
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 24,
+          "core_size": 4,
+          "core_ratio": 0.1667,
+          "aut_used": 1,
+          "stats": {
+            "calls": 4,
+            "nodes": 4,
+            "queries": 4,
+            "dead": 3
+          },
+          "storage": {
+            "cache_keys": 4,
+            "cuts_learned": 4,
+            "cut_total_bits": 12,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5.1e-05,
+            "search": 4.4e-05,
+            "reconstruct": 0.0,
+            "verify": 4e-06,
+            "total": 0.0001
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Grotzsch_plus_16_bipartite_tree_UNSAT",
+      "n": 27,
+      "edges": 36,
+      "F_init_size": 0,
+      "core_size": 11,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 136,
+        "seconds": 0.000381
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 27,
+          "core_size": 11,
+          "core_ratio": 0.4074,
+          "aut_used": 1,
+          "stats": {
+            "calls": 42,
+            "nodes": 42,
+            "queries": 22,
+            "dead": 13,
+            "reuse": 6
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 22,
+            "cut_total_bits": 110,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000197,
+            "search": 0.000739,
+            "reconstruct": 0.0,
+            "verify": 5.3e-05,
+            "total": 0.00099
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 27,
+          "core_size": 11,
+          "core_ratio": 0.4074,
+          "aut_used": 1,
+          "stats": {
+            "calls": 42,
+            "nodes": 42,
+            "queries": 22,
+            "dead": 13,
+            "reuse": 6
+          },
+          "storage": {
+            "cache_keys": 35,
+            "cuts_learned": 22,
+            "cut_total_bits": 110,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 9.4e-05,
+            "search": 0.000643,
+            "reconstruct": 0.0,
+            "verify": 2.6e-05,
+            "total": 0.000763
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 27,
+          "core_size": 11,
+          "core_ratio": 0.4074,
+          "aut_used": 1,
+          "stats": {
+            "calls": 42,
+            "nodes": 42,
+            "queries": 22,
+            "dead": 13,
+            "reuse": 6
+          },
+          "storage": {
+            "cache_keys": 30,
+            "cuts_learned": 22,
+            "cut_total_bits": 110,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.3e-05,
+            "search": 0.000367,
+            "reconstruct": 0.0,
+            "verify": 2.5e-05,
+            "total": 0.000435
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "C5_plus_20_bipartite_tree_SAT",
+      "n": 25,
+      "edges": 25,
+      "F_init_size": 0,
+      "core_size": 5,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 26,
+        "seconds": 8e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 25,
+          "core_size": 5,
+          "core_ratio": 0.2,
+          "aut_used": 1,
+          "stats": {
+            "calls": 2,
+            "nodes": 2,
+            "queries": 2
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 1,
+            "cut_total_bits": 5,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5.6e-05,
+            "search": 4.6e-05,
+            "reconstruct": 1.3e-05,
+            "verify": 1.1e-05,
+            "total": 0.000126
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 25,
+          "core_size": 5,
+          "core_ratio": 0.2,
+          "aut_used": 1,
+          "stats": {
+            "calls": 2,
+            "nodes": 2,
+            "queries": 2
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 1,
+            "cut_total_bits": 5,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.7e-05,
+            "search": 3.8e-05,
+            "reconstruct": 1.2e-05,
+            "verify": 1e-05,
+            "total": 9.8e-05
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 25,
+          "core_size": 5,
+          "core_ratio": 0.2,
+          "aut_used": 1,
+          "stats": {
+            "calls": 2,
+            "nodes": 2,
+            "queries": 2
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 1,
+            "cut_total_bits": 5,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 7.5e-05,
+            "search": 5.6e-05,
+            "reconstruct": 1.2e-05,
+            "verify": 1e-05,
+            "total": 0.000154
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Petersen_n10_SAT_core_full",
+      "n": 10,
+      "edges": 15,
+      "F_init_size": 0,
+      "core_size": 10,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 11,
+        "seconds": 3.2e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 10,
+          "core_size": 10,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 4,
+            "nodes": 4,
+            "queries": 4
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 3,
+            "cut_total_bits": 15,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 2.2e-05,
+            "search": 4.5e-05,
+            "reconstruct": 7e-06,
+            "verify": 5e-06,
+            "total": 7.9e-05
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 10,
+          "core_size": 10,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 4,
+            "nodes": 4,
+            "queries": 4
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 3,
+            "cut_total_bits": 15,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 1.4e-05,
+            "search": 3.8e-05,
+            "reconstruct": 6e-06,
+            "verify": 5e-06,
+            "total": 6.3e-05
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 10,
+          "core_size": 10,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 4,
+            "nodes": 4,
+            "queries": 4
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 3,
+            "cut_total_bits": 15,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 1.4e-05,
+            "search": 4e-05,
+            "reconstruct": 6e-06,
+            "verify": 5e-06,
+            "total": 6.5e-05
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Grotzsch_M4_n11_trianglefree_UNSAT",
+      "n": 11,
+      "edges": 20,
+      "F_init_size": 0,
+      "core_size": 11,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 130,
+        "seconds": 0.00026
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 11,
+          "core_size": 11,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 42,
+            "nodes": 42,
+            "queries": 22,
+            "dead": 13,
+            "reuse": 6
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 22,
+            "cut_total_bits": 110,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 2e-05,
+            "search": 0.000245,
+            "reconstruct": 0.0,
+            "verify": 2.7e-05,
+            "total": 0.000292
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 11,
+          "core_size": 11,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 42,
+            "nodes": 42,
+            "queries": 22,
+            "dead": 13,
+            "reuse": 6
+          },
+          "storage": {
+            "cache_keys": 30,
+            "cuts_learned": 22,
+            "cut_total_bits": 110,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 1.8e-05,
+            "search": 0.000249,
+            "reconstruct": 0.0,
+            "verify": 2.5e-05,
+            "total": 0.000292
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 11,
+          "core_size": 11,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 42,
+            "nodes": 42,
+            "queries": 22,
+            "dead": 13,
+            "reuse": 6
+          },
+          "storage": {
+            "cache_keys": 30,
+            "cuts_learned": 22,
+            "cut_total_bits": 110,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 1.7e-05,
+            "search": 0.000261,
+            "reconstruct": 0.0,
+            "verify": 2.5e-05,
+            "total": 0.000304
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Mycielski_M5_n23_trianglefree_UNSAT",
+      "n": 23,
+      "edges": 71,
+      "F_init_size": 0,
+      "core_size": 23,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 166,
+        "seconds": 0.0005
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 23,
+          "core_size": 23,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 67,
+            "nodes": 67,
+            "queries": 33,
+            "dead": 10,
+            "reuse": 16
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 33,
+            "cut_total_bits": 165,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5.3e-05,
+            "search": 0.000592,
+            "reconstruct": 0.0,
+            "verify": 3.6e-05,
+            "total": 0.000682
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 23,
+          "core_size": 23,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 67,
+            "nodes": 67,
+            "queries": 33,
+            "dead": 10,
+            "reuse": 16
+          },
+          "storage": {
+            "cache_keys": 53,
+            "cuts_learned": 33,
+            "cut_total_bits": 165,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.9e-05,
+            "search": 0.000619,
+            "reconstruct": 0.0,
+            "verify": 3.7e-05,
+            "total": 0.000706
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 23,
+          "core_size": 23,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 67,
+            "nodes": 67,
+            "queries": 33,
+            "dead": 10,
+            "reuse": 16
+          },
+          "storage": {
+            "cache_keys": 53,
+            "cuts_learned": 33,
+            "cut_total_bits": 165,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.7e-05,
+            "search": 0.001431,
+            "reconstruct": 0.0,
+            "verify": 7.5e-05,
+            "total": 0.001553
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Bridged_4_triangles_F_forced_UNSAT",
+      "n": 12,
+      "edges": 15,
+      "F_init_size": 8,
+      "core_size": 12,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 11,
+        "seconds": 4.9e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 12,
+          "core_size": 12,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 2,
+            "nodes": 2,
+            "queries": 2,
+            "dead": 1
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 2,
+            "cut_total_bits": 6,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.1e-05,
+            "search": 3.8e-05,
+            "reconstruct": 0.0,
+            "verify": 5e-06,
+            "total": 8.4e-05
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 12,
+          "core_size": 12,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 2,
+            "nodes": 2,
+            "queries": 2,
+            "dead": 1
+          },
+          "storage": {
+            "cache_keys": 2,
+            "cuts_learned": 2,
+            "cut_total_bits": 6,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.5e-05,
+            "search": 3.6e-05,
+            "reconstruct": 0.0,
+            "verify": 4e-06,
+            "total": 7.5e-05
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 12,
+          "core_size": 12,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 2,
+            "nodes": 2,
+            "queries": 2,
+            "dead": 1
+          },
+          "storage": {
+            "cache_keys": 2,
+            "cuts_learned": 2,
+            "cut_total_bits": 6,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.5e-05,
+            "search": 3e-05,
+            "reconstruct": 0.0,
+            "verify": 3e-06,
+            "total": 6.8e-05
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Bridged_4_triangles_unrestricted_SAT",
+      "n": 12,
+      "edges": 15,
+      "F_init_size": 0,
+      "core_size": 12,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 13,
+        "seconds": 4.3e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 12,
+          "core_size": 12,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 5,
+            "nodes": 5,
+            "queries": 5
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 4,
+            "cut_total_bits": 12,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.6e-05,
+            "search": 8.2e-05,
+            "reconstruct": 1.3e-05,
+            "verify": 1.1e-05,
+            "total": 0.000143
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 12,
+          "core_size": 12,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 5,
+            "nodes": 5,
+            "queries": 5
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 4,
+            "cut_total_bits": 12,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.5e-05,
+            "search": 8.1e-05,
+            "reconstruct": 1.9e-05,
+            "verify": 1.1e-05,
+            "total": 0.000146
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 12,
+          "core_size": 12,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 5,
+            "nodes": 5,
+            "queries": 5
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 4,
+            "cut_total_bits": 12,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.7e-05,
+            "search": 7.9e-05,
+            "reconstruct": 1.2e-05,
+            "verify": 1.1e-05,
+            "total": 0.00014
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_6_2_n9_UNSAT",
+      "n": 9,
+      "edges": 18,
+      "F_init_size": 0,
+      "core_size": 9,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 58,
+        "seconds": 0.000466
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 9,
+          "core_size": 9,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 16,
+            "nodes": 16,
+            "queries": 10,
+            "dead": 6
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 10,
+            "cut_total_bits": 42,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000162,
+            "search": 0.000186,
+            "reconstruct": 0.0,
+            "verify": 2.3e-05,
+            "total": 0.000371
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 9,
+          "core_size": 9,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 16,
+            "nodes": 16,
+            "queries": 10,
+            "dead": 6
+          },
+          "storage": {
+            "cache_keys": 10,
+            "cuts_learned": 10,
+            "cut_total_bits": 42,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.8e-05,
+            "search": 0.000204,
+            "reconstruct": 0.0,
+            "verify": 1.9e-05,
+            "total": 0.000262
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 9,
+          "core_size": 9,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 16,
+            "nodes": 16,
+            "queries": 10,
+            "dead": 6
+          },
+          "storage": {
+            "cache_keys": 10,
+            "cuts_learned": 10,
+            "cut_total_bits": 42,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.4e-05,
+            "search": 0.000179,
+            "reconstruct": 0.0,
+            "verify": 1.9e-05,
+            "total": 0.000233
+          },
+          "witness_verified": true
+        },
+        "projected-sym": {
+          "mode": "projected-sym",
+          "sat": false,
+          "n": 9,
+          "core_size": 9,
+          "core_ratio": 1.0,
+          "aut_used": 12,
+          "stats": {
+            "calls": 10,
+            "nodes": 6,
+            "queries": 3,
+            "dead": 2,
+            "hits": 4
+          },
+          "storage": {
+            "cache_keys": 6,
+            "cuts_learned": 10,
+            "cut_total_bits": 42,
+            "perm_table_entries": 3096
+          },
+          "timing_s": {
+            "preprocess": 0.005652,
+            "search": 0.000326,
+            "reconstruct": 0.0,
+            "verify": 2.2e-05,
+            "total": 0.006
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_6_2_minus1edge_SAT",
+      "n": 9,
+      "edges": 17,
+      "F_init_size": 0,
+      "core_size": 9,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 10,
+        "seconds": 5e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 9,
+          "core_size": 9,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 4,
+            "nodes": 4,
+            "queries": 4
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 3,
+            "cut_total_bits": 9,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.3e-05,
+            "search": 5.8e-05,
+            "reconstruct": 1.1e-05,
+            "verify": 1.1e-05,
+            "total": 0.000114
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 9,
+          "core_size": 9,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 4,
+            "nodes": 4,
+            "queries": 4
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 3,
+            "cut_total_bits": 9,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 2.9e-05,
+            "search": 5.3e-05,
+            "reconstruct": 1e-05,
+            "verify": 1.1e-05,
+            "total": 0.000103
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 9,
+          "core_size": 9,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 4,
+            "nodes": 4,
+            "queries": 4
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 3,
+            "cut_total_bits": 9,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 2.7e-05,
+            "search": 5.3e-05,
+            "reconstruct": 1e-05,
+            "verify": 1.1e-05,
+            "total": 0.000101
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_8_3_n16_UNSAT",
+      "n": 16,
+      "edges": 36,
+      "F_init_size": 0,
+      "core_size": 16,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 1078,
+        "seconds": 0.003006
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 16,
+          "core_size": 16,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 109,
+            "nodes": 109,
+            "queries": 37,
+            "dead": 20,
+            "reuse": 24
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 37,
+            "cut_total_bits": 207,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.6e-05,
+            "search": 0.000763,
+            "reconstruct": 0.0,
+            "verify": 6.5e-05,
+            "total": 0.000875
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 16,
+          "core_size": 16,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 109,
+            "nodes": 109,
+            "queries": 37,
+            "dead": 20,
+            "reuse": 24
+          },
+          "storage": {
+            "cache_keys": 78,
+            "cuts_learned": 37,
+            "cut_total_bits": 207,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.5e-05,
+            "search": 0.001125,
+            "reconstruct": 0.0,
+            "verify": 6.4e-05,
+            "total": 0.001234
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 16,
+          "core_size": 16,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 109,
+            "nodes": 109,
+            "queries": 37,
+            "dead": 20,
+            "reuse": 24
+          },
+          "storage": {
+            "cache_keys": 78,
+            "cuts_learned": 37,
+            "cut_total_bits": 207,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.1e-05,
+            "search": 0.000777,
+            "reconstruct": 0.0,
+            "verify": 6.1e-05,
+            "total": 0.00088
+          },
+          "witness_verified": true
+        },
+        "projected-sym": {
+          "mode": "projected-sym",
+          "sat": false,
+          "n": 16,
+          "core_size": 16,
+          "core_ratio": 1.0,
+          "aut_used": 16,
+          "stats": {
+            "calls": 35,
+            "nodes": 27,
+            "queries": 5,
+            "dead": 2,
+            "hits": 8,
+            "reuse": 6
+          },
+          "storage": {
+            "cache_keys": 22,
+            "cuts_learned": 56,
+            "cut_total_bits": 312,
+            "perm_table_entries": 8192
+          },
+          "timing_s": {
+            "preprocess": 0.008898,
+            "search": 0.000733,
+            "reconstruct": 0.0,
+            "verify": 0.000179,
+            "total": 0.00981
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_8_3_minus1edge_SAT",
+      "n": 16,
+      "edges": 35,
+      "F_init_size": 0,
+      "core_size": 16,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 17,
+        "seconds": 4.7e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 16,
+          "core_size": 16,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 7,
+            "nodes": 7,
+            "queries": 7
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 6,
+            "cut_total_bits": 30,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5.1e-05,
+            "search": 0.00012,
+            "reconstruct": 1.1e-05,
+            "verify": 1.2e-05,
+            "total": 0.000193
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 16,
+          "core_size": 16,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 7,
+            "nodes": 7,
+            "queries": 7
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 6,
+            "cut_total_bits": 30,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.1e-05,
+            "search": 8.9e-05,
+            "reconstruct": 1e-05,
+            "verify": 1.2e-05,
+            "total": 0.000142
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 16,
+          "core_size": 16,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 7,
+            "nodes": 7,
+            "queries": 7
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 6,
+            "cut_total_bits": 30,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3e-05,
+            "search": 9.2e-05,
+            "reconstruct": 1e-05,
+            "verify": 1.1e-05,
+            "total": 0.000144
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_10_4_n25_UNSAT",
+      "n": 25,
+      "edges": 60,
+      "F_init_size": 0,
+      "core_size": 25,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 12286,
+        "seconds": 0.030445
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 25,
+          "core_size": 25,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 726,
+            "nodes": 726,
+            "queries": 112,
+            "dead": 60,
+            "reuse": 221
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 112,
+            "cut_total_bits": 826,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 6.4e-05,
+            "search": 0.005371,
+            "reconstruct": 0.0,
+            "verify": 0.000255,
+            "total": 0.005691
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 25,
+          "core_size": 25,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 726,
+            "nodes": 726,
+            "queries": 112,
+            "dead": 60,
+            "reuse": 221
+          },
+          "storage": {
+            "cache_keys": 581,
+            "cuts_learned": 112,
+            "cut_total_bits": 826,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5.8e-05,
+            "search": 0.005531,
+            "reconstruct": 0.0,
+            "verify": 0.000272,
+            "total": 0.005862
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 25,
+          "core_size": 25,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 726,
+            "nodes": 726,
+            "queries": 112,
+            "dead": 60,
+            "reuse": 221
+          },
+          "storage": {
+            "cache_keys": 581,
+            "cuts_learned": 112,
+            "cut_total_bits": 826,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5.7e-05,
+            "search": 0.007477,
+            "reconstruct": 0.0,
+            "verify": 0.000516,
+            "total": 0.00805
+          },
+          "witness_verified": true
+        },
+        "projected-sym": {
+          "mode": "projected-sym",
+          "sat": false,
+          "n": 25,
+          "core_size": 25,
+          "core_ratio": 1.0,
+          "aut_used": 20,
+          "stats": {
+            "calls": 322,
+            "nodes": 268,
+            "queries": 11,
+            "dead": 5,
+            "reuse": 66,
+            "hits": 54
+          },
+          "storage": {
+            "cache_keys": 230,
+            "cuts_learned": 136,
+            "cut_total_bits": 960,
+            "perm_table_entries": 15400
+          },
+          "timing_s": {
+            "preprocess": 0.016912,
+            "search": 0.007481,
+            "reconstruct": 0.0,
+            "verify": 0.000276,
+            "total": 0.02467
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_10_4_minus1edge_SAT",
+      "n": 25,
+      "edges": 59,
+      "F_init_size": 0,
+      "core_size": 25,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 239,
+        "seconds": 0.000653
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 25,
+          "core_size": 25,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 10,
+            "nodes": 10,
+            "queries": 10
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 9,
+            "cut_total_bits": 53,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 6.1e-05,
+            "search": 0.000188,
+            "reconstruct": 1.6e-05,
+            "verify": 1.9e-05,
+            "total": 0.000284
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 25,
+          "core_size": 25,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 10,
+            "nodes": 10,
+            "queries": 10
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 9,
+            "cut_total_bits": 53,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.6e-05,
+            "search": 0.000203,
+            "reconstruct": 1.8e-05,
+            "verify": 2.1e-05,
+            "total": 0.000288
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 25,
+          "core_size": 25,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 10,
+            "nodes": 10,
+            "queries": 10
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 9,
+            "cut_total_bits": 53,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5.2e-05,
+            "search": 0.000202,
+            "reconstruct": 1.8e-05,
+            "verify": 2.1e-05,
+            "total": 0.000293
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_12_5_n36_UNSAT",
+      "n": 36,
+      "edges": 90,
+      "F_init_size": 0,
+      "core_size": 36,
+      "sat": false,
+      "independent_dsatur": {
+        "note": "known 4-chromatic Schrijver SG(14,6), verified by 23720 MIS check"
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 36,
+          "core_size": 36,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 8242,
+            "nodes": 8242,
+            "queries": 395,
+            "dead": 207,
+            "reuse": 2812
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 395,
+            "cut_total_bits": 3673,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000117,
+            "search": 0.080227,
+            "reconstruct": 0.0,
+            "verify": 0.001346,
+            "total": 0.08169
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 36,
+          "core_size": 36,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 8242,
+            "nodes": 8242,
+            "queries": 395,
+            "dead": 207,
+            "reuse": 2812
+          },
+          "storage": {
+            "cache_keys": 7186,
+            "cuts_learned": 395,
+            "cut_total_bits": 3673,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 9.2e-05,
+            "search": 0.085883,
+            "reconstruct": 0.0,
+            "verify": 0.00163,
+            "total": 0.087606
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 36,
+          "core_size": 36,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 8242,
+            "nodes": 8242,
+            "queries": 395,
+            "dead": 207,
+            "reuse": 2812
+          },
+          "storage": {
+            "cache_keys": 7186,
+            "cuts_learned": 395,
+            "cut_total_bits": 3673,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000103,
+            "search": 0.082356,
+            "reconstruct": 0.0,
+            "verify": 0.001921,
+            "total": 0.084381
+          },
+          "witness_verified": true
+        },
+        "projected-sym": {
+          "mode": "projected-sym",
+          "sat": false,
+          "n": 36,
+          "core_size": 36,
+          "core_ratio": 1.0,
+          "aut_used": 24,
+          "stats": {
+            "calls": 3236,
+            "nodes": 2934,
+            "queries": 22,
+            "dead": 10,
+            "reuse": 851,
+            "hits": 302
+          },
+          "storage": {
+            "cache_keys": 2687,
+            "cuts_learned": 448,
+            "cut_total_bits": 4056,
+            "perm_table_entries": 24960
+          },
+          "timing_s": {
+            "preprocess": 0.025597,
+            "search": 0.118499,
+            "reconstruct": 0.0,
+            "verify": 0.001811,
+            "total": 0.145907
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_12_5_minus1edge_SAT",
+      "n": 36,
+      "edges": 89,
+      "F_init_size": 0,
+      "core_size": 36,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 2359,
+        "seconds": 0.010658
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 36,
+          "core_size": 36,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 14,
+            "nodes": 14,
+            "queries": 14
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 13,
+            "cut_total_bits": 99,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000236,
+            "search": 0.000842,
+            "reconstruct": 5.6e-05,
+            "verify": 6.5e-05,
+            "total": 0.0012
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 36,
+          "core_size": 36,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 14,
+            "nodes": 14,
+            "queries": 14
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 13,
+            "cut_total_bits": 99,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000142,
+            "search": 0.000979,
+            "reconstruct": 4.5e-05,
+            "verify": 5.2e-05,
+            "total": 0.001218
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 36,
+          "core_size": 36,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 14,
+            "nodes": 14,
+            "queries": 14
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 13,
+            "cut_total_bits": 99,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000138,
+            "search": 0.00054,
+            "reconstruct": 2.7e-05,
+            "verify": 3.3e-05,
+            "total": 0.000737
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Random_G22_p4.7_n_seed301",
+      "n": 22,
+      "edges": 51,
+      "F_init_size": 0,
+      "core_size": 21,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 46,
+        "seconds": 0.000213
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 22,
+          "core_size": 21,
+          "core_ratio": 0.9545,
+          "aut_used": 1,
+          "stats": {
+            "calls": 21,
+            "nodes": 21,
+            "queries": 14,
+            "dead": 5,
+            "reuse": 2
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 14,
+            "cut_total_bits": 46,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5e-05,
+            "search": 0.00022,
+            "reconstruct": 0.0,
+            "verify": 1.8e-05,
+            "total": 0.000288
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 22,
+          "core_size": 21,
+          "core_ratio": 0.9545,
+          "aut_used": 1,
+          "stats": {
+            "calls": 21,
+            "nodes": 21,
+            "queries": 14,
+            "dead": 5,
+            "reuse": 2
+          },
+          "storage": {
+            "cache_keys": 20,
+            "cuts_learned": 14,
+            "cut_total_bits": 46,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.6e-05,
+            "search": 0.000216,
+            "reconstruct": 0.0,
+            "verify": 1.6e-05,
+            "total": 0.000278
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 22,
+          "core_size": 21,
+          "core_ratio": 0.9545,
+          "aut_used": 1,
+          "stats": {
+            "calls": 21,
+            "nodes": 21,
+            "queries": 14,
+            "dead": 5,
+            "reuse": 2
+          },
+          "storage": {
+            "cache_keys": 20,
+            "cuts_learned": 14,
+            "cut_total_bits": 46,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.6e-05,
+            "search": 0.0002,
+            "reconstruct": 0.0,
+            "verify": 1.4e-05,
+            "total": 0.00026
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Random_G22_p4.7_n_seed302",
+      "n": 22,
+      "edges": 39,
+      "F_init_size": 0,
+      "core_size": 21,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 23,
+        "seconds": 6.3e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 22,
+          "core_size": 21,
+          "core_ratio": 0.9545,
+          "aut_used": 1,
+          "stats": {
+            "calls": 12,
+            "nodes": 12,
+            "queries": 7,
+            "dead": 1,
+            "reuse": 3
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 6,
+            "cut_total_bits": 24,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.5e-05,
+            "search": 0.000118,
+            "reconstruct": 1.4e-05,
+            "verify": 1.4e-05,
+            "total": 0.000192
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 22,
+          "core_size": 21,
+          "core_ratio": 0.9545,
+          "aut_used": 1,
+          "stats": {
+            "calls": 12,
+            "nodes": 12,
+            "queries": 7,
+            "dead": 1,
+            "reuse": 3
+          },
+          "storage": {
+            "cache_keys": 5,
+            "cuts_learned": 6,
+            "cut_total_bits": 24,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.1e-05,
+            "search": 0.000122,
+            "reconstruct": 1.5e-05,
+            "verify": 1.6e-05,
+            "total": 0.000193
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 22,
+          "core_size": 21,
+          "core_ratio": 0.9545,
+          "aut_used": 1,
+          "stats": {
+            "calls": 12,
+            "nodes": 12,
+            "queries": 7,
+            "dead": 1,
+            "reuse": 3
+          },
+          "storage": {
+            "cache_keys": 5,
+            "cuts_learned": 6,
+            "cut_total_bits": 24,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 3.9e-05,
+            "search": 0.000132,
+            "reconstruct": 1.5e-05,
+            "verify": 1.8e-05,
+            "total": 0.000203
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Random_G22_p4.7_n_seed303",
+      "n": 22,
+      "edges": 48,
+      "F_init_size": 0,
+      "core_size": 22,
+      "sat": false,
+      "independent_dsatur": {
+        "nodes": 10,
+        "seconds": 6.6e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 22,
+          "core_size": 22,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 37,
+            "nodes": 37,
+            "queries": 15,
+            "dead": 4,
+            "reuse": 13
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 15,
+            "cut_total_bits": 63,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 5e-05,
+            "search": 0.000315,
+            "reconstruct": 0.0,
+            "verify": 2.1e-05,
+            "total": 0.000386
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 22,
+          "core_size": 22,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 37,
+            "nodes": 37,
+            "queries": 15,
+            "dead": 4,
+            "reuse": 13
+          },
+          "storage": {
+            "cache_keys": 34,
+            "cuts_learned": 15,
+            "cut_total_bits": 63,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.9e-05,
+            "search": 0.000315,
+            "reconstruct": 0.0,
+            "verify": 1.8e-05,
+            "total": 0.000383
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 22,
+          "core_size": 22,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 37,
+            "nodes": 37,
+            "queries": 15,
+            "dead": 4,
+            "reuse": 13
+          },
+          "storage": {
+            "cache_keys": 34,
+            "cuts_learned": 15,
+            "cut_total_bits": 63,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.002211,
+            "search": 0.000323,
+            "reconstruct": 0.0,
+            "verify": 2.3e-05,
+            "total": 0.002557
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "Random_G22_p4.7_n_seed304",
+      "n": 22,
+      "edges": 54,
+      "F_init_size": 0,
+      "core_size": 22,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 23,
+        "seconds": 8.2e-05
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 22,
+          "core_size": 22,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 9,
+            "nodes": 9,
+            "queries": 9
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 8,
+            "cut_total_bits": 38,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 7.2e-05,
+            "search": 0.000248,
+            "reconstruct": 2.3e-05,
+            "verify": 2.8e-05,
+            "total": 0.000371
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 22,
+          "core_size": 22,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 9,
+            "nodes": 9,
+            "queries": 9
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 8,
+            "cut_total_bits": 38,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 7.2e-05,
+            "search": 0.000139,
+            "reconstruct": 1.8e-05,
+            "verify": 2e-05,
+            "total": 0.000248
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 22,
+          "core_size": 22,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 9,
+            "nodes": 9,
+            "queries": 9
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 8,
+            "cut_total_bits": 38,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 4.6e-05,
+            "search": 0.000141,
+            "reconstruct": 1.6e-05,
+            "verify": 1.9e-05,
+            "total": 0.000224
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_14_6_n56_UNSAT",
+      "n": 49,
+      "edges": 126,
+      "F_init_size": 0,
+      "core_size": 49,
+      "sat": false,
+      "independent_dsatur": {
+        "note": "known 4-chromatic Schrijver SG(14,6), verified by 23720 MIS check"
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": false,
+          "n": 49,
+          "core_size": 49,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 152537,
+            "nodes": 152537,
+            "queries": 1791,
+            "dead": 875,
+            "reuse": 51657
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 1791,
+            "cut_total_bits": 21823,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000178,
+            "search": 2.130239,
+            "reconstruct": 1e-06,
+            "verify": 0.010321,
+            "total": 2.140739
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": false,
+          "n": 49,
+          "core_size": 49,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 152537,
+            "nodes": 152537,
+            "queries": 1791,
+            "dead": 875,
+            "reuse": 51657
+          },
+          "storage": {
+            "cache_keys": 139397,
+            "cuts_learned": 1791,
+            "cut_total_bits": 21823,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000169,
+            "search": 2.264307,
+            "reconstruct": 0.0,
+            "verify": 0.013639,
+            "total": 2.278115
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": false,
+          "n": 49,
+          "core_size": 49,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 152537,
+            "nodes": 152537,
+            "queries": 1791,
+            "dead": 875,
+            "reuse": 51657
+          },
+          "storage": {
+            "cache_keys": 139397,
+            "cuts_learned": 1791,
+            "cut_total_bits": 21823,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000174,
+            "search": 2.398265,
+            "reconstruct": 0.0,
+            "verify": 0.011213,
+            "total": 2.409652
+          },
+          "witness_verified": true
+        },
+        "projected-sym": {
+          "mode": "projected-sym",
+          "sat": false,
+          "n": 49,
+          "core_size": 49,
+          "core_ratio": 1.0,
+          "aut_used": 28,
+          "stats": {
+            "calls": 90376,
+            "nodes": 84416,
+            "queries": 84,
+            "dead": 36,
+            "reuse": 24753,
+            "hits": 5960
+          },
+          "storage": {
+            "cache_keys": 77963,
+            "cuts_learned": 2094,
+            "cut_total_bits": 25382,
+            "perm_table_entries": 43064
+          },
+          "timing_s": {
+            "preprocess": 0.051845,
+            "search": 5.078558,
+            "reconstruct": 0.0,
+            "verify": 0.011313,
+            "total": 5.141717
+          },
+          "witness_verified": true
+        }
+      }
+    },
+    {
+      "fixture": "SG_14_6_minus1edge_SAT",
+      "n": 49,
+      "edges": 125,
+      "F_init_size": 0,
+      "core_size": 49,
+      "sat": true,
+      "independent_dsatur": {
+        "nodes": 59698,
+        "seconds": 0.202891
+      },
+      "modes": {
+        "baseline": {
+          "mode": "baseline",
+          "sat": true,
+          "n": 49,
+          "core_size": 49,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 17,
+            "nodes": 17,
+            "queries": 17
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 16,
+            "cut_total_bits": 138,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000206,
+            "search": 0.001089,
+            "reconstruct": 5.8e-05,
+            "verify": 7.2e-05,
+            "total": 0.001425
+          },
+          "witness_verified": true
+        },
+        "exact": {
+          "mode": "exact",
+          "sat": true,
+          "n": 49,
+          "core_size": 49,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 17,
+            "nodes": 17,
+            "queries": 17
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 16,
+            "cut_total_bits": 138,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000156,
+            "search": 0.000861,
+            "reconstruct": 3.9e-05,
+            "verify": 5.4e-05,
+            "total": 0.001111
+          },
+          "witness_verified": true
+        },
+        "projected": {
+          "mode": "projected",
+          "sat": true,
+          "n": 49,
+          "core_size": 49,
+          "core_ratio": 1.0,
+          "aut_used": 1,
+          "stats": {
+            "calls": 17,
+            "nodes": 17,
+            "queries": 17
+          },
+          "storage": {
+            "cache_keys": 0,
+            "cuts_learned": 16,
+            "cut_total_bits": 138,
+            "perm_table_entries": 0
+          },
+          "timing_s": {
+            "preprocess": 0.000117,
+            "search": 0.000789,
+            "reconstruct": 3.8e-05,
+            "verify": 4.9e-05,
+            "total": 0.000992
+          },
+          "witness_verified": true
+        }
+      }
+    }
+  ]
+}

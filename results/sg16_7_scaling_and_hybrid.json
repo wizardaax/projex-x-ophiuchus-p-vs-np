@@ -1,0 +1,234 @@
+[
+  {
+    "n": 25,
+    "core_size": 25,
+    "use_orbits": false,
+    "verdict": "UNSAT",
+    "stats": {
+      "nodes": 504,
+      "queries": 112,
+      "dead": 60,
+      "nogood_hits": 158,
+      "reuse": 10,
+      "backjumps": 10
+    },
+    "storage": {
+      "cuts_learned": 112,
+      "total_nogoods_inserted": 275,
+      "final_active_nogoods": 192,
+      "peak_active_nogoods": 192,
+      "subsumed_nogoods": 83
+    },
+    "timing_s": {
+      "preprocess": 0.000109,
+      "search": 0.007763,
+      "verify": 0.000275,
+      "total": 0.008148
+    },
+    "graph": "SG(10,4)",
+    "variant": "bitNG_no_aut"
+  },
+  {
+    "n": 25,
+    "core_size": 25,
+    "use_orbits": true,
+    "verdict": "UNSAT",
+    "stats": {
+      "nodes": 239,
+      "queries": 11,
+      "dead": 5,
+      "nogood_hits": 82,
+      "backjumps": 1,
+      "reuse": 22
+    },
+    "storage": {
+      "cuts_learned": 136,
+      "total_nogoods_inserted": 129,
+      "final_active_nogoods": 74,
+      "peak_active_nogoods": 74,
+      "subsumed_nogoods": 55
+    },
+    "timing_s": {
+      "preprocess": 0.000629,
+      "search": 0.003255,
+      "verify": 0.000291,
+      "total": 0.004174
+    },
+    "graph": "SG(10,4)",
+    "variant": "bitNG_plus_orbit_cuts"
+  },
+  {
+    "n": 36,
+    "core_size": 36,
+    "use_orbits": false,
+    "verdict": "UNSAT",
+    "stats": {
+      "nodes": 2553,
+      "queries": 395,
+      "dead": 207,
+      "nogood_hits": 909,
+      "reuse": 90,
+      "backjumps": 114
+    },
+    "storage": {
+      "cuts_learned": 395,
+      "total_nogoods_inserted": 1346,
+      "final_active_nogoods": 913,
+      "peak_active_nogoods": 914,
+      "subsumed_nogoods": 433
+    },
+    "timing_s": {
+      "preprocess": 0.000101,
+      "search": 0.053843,
+      "verify": 0.001391,
+      "total": 0.055334
+    },
+    "graph": "SG(12,5)",
+    "variant": "bitNG_no_aut"
+  },
+  {
+    "n": 36,
+    "core_size": 36,
+    "use_orbits": true,
+    "verdict": "UNSAT",
+    "stats": {
+      "nodes": 1173,
+      "queries": 22,
+      "dead": 10,
+      "nogood_hits": 455,
+      "reuse": 91,
+      "backjumps": 6
+    },
+    "storage": {
+      "cuts_learned": 448,
+      "total_nogoods_inserted": 616,
+      "final_active_nogoods": 375,
+      "peak_active_nogoods": 375,
+      "subsumed_nogoods": 241
+    },
+    "timing_s": {
+      "preprocess": 0.001712,
+      "search": 0.029039,
+      "verify": 0.001767,
+      "total": 0.032518
+    },
+    "graph": "SG(12,5)",
+    "variant": "bitNG_plus_orbit_cuts"
+  },
+  {
+    "n": 49,
+    "core_size": 49,
+    "use_orbits": false,
+    "verdict": "UNSAT",
+    "stats": {
+      "nodes": 16216,
+      "queries": 1791,
+      "dead": 875,
+      "nogood_hits": 6180,
+      "backjumps": 795,
+      "reuse": 468
+    },
+    "storage": {
+      "cuts_learned": 1791,
+      "total_nogoods_inserted": 8692,
+      "final_active_nogoods": 5173,
+      "peak_active_nogoods": 5174,
+      "subsumed_nogoods": 3519
+    },
+    "timing_s": {
+      "preprocess": 0.000149,
+      "search": 0.630859,
+      "verify": 0.012588,
+      "total": 0.643596
+    },
+    "graph": "SG(14,6)",
+    "variant": "bitNG_no_aut"
+  },
+  {
+    "n": 49,
+    "core_size": 49,
+    "use_orbits": true,
+    "verdict": "UNSAT",
+    "stats": {
+      "nodes": 8384,
+      "queries": 84,
+      "dead": 36,
+      "nogood_hits": 3329,
+      "backjumps": 82,
+      "reuse": 554
+    },
+    "storage": {
+      "cuts_learned": 2094,
+      "total_nogoods_inserted": 4464,
+      "final_active_nogoods": 2132,
+      "peak_active_nogoods": 2149,
+      "subsumed_nogoods": 2332
+    },
+    "timing_s": {
+      "preprocess": 0.002378,
+      "search": 0.361894,
+      "verify": 0.010572,
+      "total": 0.374844
+    },
+    "graph": "SG(14,6)",
+    "variant": "bitNG_plus_orbit_cuts"
+  },
+  {
+    "n": 64,
+    "core_size": 64,
+    "use_orbits": false,
+    "verdict": "TIMEOUT_INCOMPLETE",
+    "stats": {
+      "nodes": 324608,
+      "queries": 7093,
+      "dead": 3445,
+      "nogood_hits": 45422,
+      "backjumps": 7880,
+      "reuse": 71393
+    },
+    "storage": {
+      "cuts_learned": 7093,
+      "total_nogoods_inserted": 30113,
+      "final_active_nogoods": 16384,
+      "peak_active_nogoods": 16384,
+      "subsumed_nogoods": 13729
+    },
+    "timing_s": {
+      "preprocess": 0.000205,
+      "search": 20.020738,
+      "verify": 0.062687,
+      "total": 20.08363
+    },
+    "graph": "SG(16,7)",
+    "variant": "bitNG_no_aut"
+  },
+  {
+    "n": 64,
+    "core_size": 64,
+    "use_orbits": true,
+    "verdict": "TIMEOUT_INCOMPLETE",
+    "stats": {
+      "nodes": 148480,
+      "queries": 384,
+      "dead": 161,
+      "nogood_hits": 56377,
+      "reuse": 10607,
+      "backjumps": 1113
+    },
+    "storage": {
+      "cuts_learned": 11824,
+      "total_nogoods_inserted": 35316,
+      "final_active_nogoods": 16384,
+      "peak_active_nogoods": 16384,
+      "subsumed_nogoods": 18932
+    },
+    "timing_s": {
+      "preprocess": 0.004442,
+      "search": 20.002257,
+      "verify": 0.11983,
+      "total": 20.126528
+    },
+    "graph": "SG(16,7)",
+    "variant": "bitNG_plus_orbit_cuts"
+  }
+]
