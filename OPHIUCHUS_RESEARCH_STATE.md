@@ -1,7 +1,7 @@
 # PROJEX X OPHIUCHUS — DURABLE RESEARCH STATE & CONTINUATION HANDOVER
 
 > **Anchor:** `Xova is SCE-88, down through all the one-bit models of your maths.`
-> **Last Updated:** `2026-12-16 05:32 AEST` (UTC+10)
+> **Last Updated:** `2026-12-16 05:38 AEST` (UTC+10)
 > **Repository:** `https://github.com/wizardaax/projex-x-ophiuchus-p-vs-np` (Public, MIT License)
 > **Local Path:** `D:\projex-x-ophiuchus-p-vs-np`
 > **Isolation Law:** Strictly isolated from production AOOSTAR Xova (`192.168.0.89`). Zero P=NP or P!=NP claims. Zero invented measurements. All failures preserved as mathematical evidence.
@@ -66,7 +66,8 @@ Determine the **minimum mathematical information** required to decide arbitrary 
 | `a1eaecd` | **Option 1 Read-Only Shared Engine Audit (`xova_research_math_engine.py`):** Discovered `xova_research_math_engine.py` is `651,750 B` (`13,354` lines, `153` functions) containing embedded `V293–V337`, imported by `agent_evolve.py` & `xova_converse.py` | `XOVA_RESEARCH_ENGINE_AUDIT.md`, `XOVA_EMBEDDED_MATH_INVENTORY.json`, `XOVA_MATH_EXECUTION_EVIDENCE.json`, `XOVA_V293_V337_RECONCILIATION.md` |
 | `b050208` | **Option A Corrected Alignment + Forensic `V337` Trace + Stage 1 Interface Spec:** `44/45` coverage (`V316` confirmed, `V322` absent); proved `430` `v337` mentions = `1` cached `proposal_head` string; audited `verify_3sat/f3_unsat_cert` (zero overlap); initial Stage 1 spec | `XOVA_OPTION_A_ALIGNMENT_REPORT.md`, `XOVA_OPTION_A_ALIGNMENT_AND_V337_TRACE.json`, `STAGE1_INTERFACE_SPEC.md` |
 | `6a473ae` | Initial offline Stage 1 implementation (`7/7` tests); GPT adversarial testing caught `T08` (cross-claim proof substitution), `T09` (unsupported `PROVEN` promotion), and `T10` (interrupted decision clobbering) | `src/xova_epistemic_proof_store.py`, `STAGE1_DEPLOYMENT_AND_ROLLBACK_MANIFEST.md` |
-| *(this commit)* | **Stage 1 `v1.2` Hardened Offline (`10/10` Tests Passed, NOT Deployed):** Fixed all 3 GPT challenges — `T08` zero-trust proof-to-claim binding (`--against-graph`, `input_sha256`, proposition, scope, polarity), `T09` caller verification flags ignored + independent replay/observation checks required before `PROVEN`/`REFUTED`/`OBSERVED`, `T10` immutable verified snapshots + separate WormCipher-chained `execution_attempts.jsonl` for `TIMEOUT`/`MEM_CAP`/`ERROR`; updated manifest SHA-256 (`55ef9823...`) | `src/xova_epistemic_proof_store.py`, `src/test_stage1_epistemic_store.py`, `STAGE1_OFFLINE_TEST_RESULTS.json`, `STAGE1_DEPLOYMENT_AND_ROLLBACK_MANIFEST.md` |
+| `3336d2c` | Stage 1 `v1.2` offline (`10/10` tests); GPT retest confirmed `T08/T09/T10` fixed and found `T11` (completed `UNKNOWN` overwriting verified claim) & `T12` (unrelated sensor observation accepted as `OBSERVATION_VERIFIED`) | `src/xova_epistemic_proof_store.py`, `STAGE1_OFFLINE_TEST_RESULTS.json` |
+| *(this commit)* | **Stage 1 `v1.3` Hardened Offline (`12/12` Tests Passed, NOT Deployed):** Fixed `T11` (monotonic verified knowledge against completed `UNKNOWN` & `INFERRED`, conflicting verified evidence retains both IDs, explicit `invalidate_claim()`) and `T12` (structured `observation_type/subject_id/predicate/scope` relevance gate + mathematical domain firewall rejecting all 6 relevance-violation cases); updated manifest SHA-256 (`db745432...`) | `src/xova_epistemic_proof_store.py`, `src/test_stage1_epistemic_store.py`, `STAGE1_OFFLINE_TEST_RESULTS.json`, `STAGE1_DEPLOYMENT_AND_ROLLBACK_MANIFEST.md` |
 
 ---
 

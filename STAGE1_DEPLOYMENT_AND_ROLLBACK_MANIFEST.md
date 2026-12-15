@@ -1,8 +1,8 @@
 # STAGE 1 DEPLOYMENT & ROLLBACK MANIFEST (PROPOSAL — AWAITING COMMANDER X APPROVAL)
 
 > **Anchor:** `Xova is SCE-88, down through all the one-bit models of your maths.`
-> **Date:** `2026-12-16 05:32 AEST` (UTC+10)
-> **Deployment Status:** **NOT DEPLOYED.** Prepared offline (`v1.2`) and verified (`10/10` offline tests passed in `STAGE1_OFFLINE_TEST_RESULTS.json`, including GPT's `T08`, `T09`, and `T10` challenges). Requires Commander X's explicit approval before any file is copied to AOOSTAR (`192.168.0.89`).
+> **Date:** `2026-12-16 05:38 AEST` (UTC+10)
+> **Deployment Status:** **NOT DEPLOYED.** Prepared offline (`v1.3`) and verified (`12/12` offline tests passed in `STAGE1_OFFLINE_TEST_RESULTS.json`, including GPT's `T08`–`T12` challenges). Requires Commander X's explicit approval before any file is copied to AOOSTAR (`192.168.0.89`).
 > **Architecture Boundary:** **AEON** remains Xova's coherence engine; **Ophiuchus** handles formal deduction & proof verification; **SCE-88** retains decision authority (epistemic storage alone NEVER modifies live decisions).
 
 ---
@@ -12,7 +12,7 @@
 | # | Offline Candidate Source | Proposed AOOSTAR Target Path | Candidate SHA-256 | Side Effects on Import |
 |---:|---|---|---|---|
 | 1 | `src/verify_proof_dag.py` (`v1.1.0`) | `/home/adam/xova/plugins/xova_proof_dag_verifier.py` | `1496379bc953e3da6f6b674c1d60787ab6419a31addf7dc5f0f4ef49f624404a` | **NONE** (`0` files created, `0` solver imports) |
-| 2 | `src/xova_epistemic_proof_store.py` (`v1.2`) | `/home/adam/xova/plugins/xova_epistemic_proof_store.py` | `55ef982338c4558c8b39d2f8e2963c6d4936024eab9894c1879fa660c1a9bd45` | **NONE** (verified in `T01_zero_import_side_effects`) |
+| 2 | `src/xova_epistemic_proof_store.py` (`v1.3`) | `/home/adam/xova/plugins/xova_epistemic_proof_store.py` | `db745432d4a44a5d98273d16cb5a4dd496bea294215f08691e5d9c0e12b37caa` | **NONE** (verified in `T01_zero_import_side_effects`) |
 
 - **Isolated Storage Directory (created ONLY when explicitly invoked, never on import):**
   - `/home/adam/xova/memory/epistemic_proof_store/`
@@ -47,6 +47,8 @@
 - **`T08` Cross-claim proof substitution rejected (genuine Grötzsch proof attached to `K_2` `edges=[[0,1]]` rejected both via `--against-graph` and `input_sha256` binding):** `PASS`
 - **`T09` Unsupported promotion rejected across all 5 variants (unverified `PROVEN` with `proof_id=None`, wrong polarity `PROVEN` using refutation proof, fabricated `proof_id`, scope mismatch `GF(2)` vs `GF(3)`, unsupported `OBSERVED` with `[]`; caller verification flags ignored):** `PASS`
 - **`T10` Interrupted decision clobbering prevented (`TIMEOUT`, `MEM_CAP`, `ERROR` with reversed `decision_trit=+1`, `DERIVED`, `axioms=[2]` leave verified snapshot 100% immutable and log 3 separate attempts in `execution_attempts.jsonl`):** `PASS`
+- **`T11` Completed `UNKNOWN` & `INFERRED` knowledge preservation + conflicting verified evidence retention (`P=1, N=1, D=0, S=2`) + explicit sanctioned `invalidate_claim()`:** `PASS`
+- **`T12` Observation relevance & domain firewall (`6/6` rejected: genuine `temp=22` on Grötzsch, wrong subject, wrong predicate, wrong environment/scope, `UNCLASSIFIED` promotion, and proof attached to unrelated proposition):** `PASS`
 
 ---
 

@@ -1,29 +1,18 @@
 #!/usr/bin/env python3
 """
-xova_epistemic_proof_store.py — Stage 1 Add-Only Epistemic & Proof DAG Store (v1.2, Offline Candidate)
+xova_epistemic_proof_store.py — Stage 1 Add-Only Epistemic & Proof DAG Store (v1.3, Offline Candidate)
 ======================================================================================================
-Fixes T08 (cross-claim proof substitution), T09 (unsupported PROVEN/OBSERVED promotion & caller-flag
-distrust), and T10 (immutable verified snapshots + separate execution_attempts.jsonl ledger):
+Separates all four epistemic properties cleanly:
+  1. Authenticity (content-addressed SHA-256 object integrity)
+  2. Relevance    (structured observation subject/predicate/scope + mathematical domain firewall — T12)
+  3. Validity     (standalone zero-trust verify_proof_dag.py replay + canonical input/scope/polarity — T08/T09)
+  4. Persistence  (immutable verified snapshots: TIMEOUT/MEM_CAP/ERROR/UNKNOWN/INFERRED NEVER erase an
+                   established verified conclusion; logged separately in execution_attempts.jsonl — T10/T11)
 
+Constitutional & Architectural Boundaries:
   - 100% Python 3.10+ stdlib only, ZERO LLM calls (DEC-12), ZERO import-time side effects!
-  - Preserves AEON as coherence engine, Ophiuchus as formal deduction/verification, and SCE-88
-    decision authority (epistemic storage alone NEVER modifies live decisions).
-  - Strictly separates 5 orthogonal fields:
-      * claim_status        in {PROVEN, OBSERVED, INFERRED, UNKNOWN, REFUTED} (NO TIMEOUT!)
-      * evidence_origin     in {INDEPENDENTLY_VERIFIED, LOCALLY_OBSERVED, HISTORICALLY_REPORTED, DERIVED}
-      * execution_status    in {COMPLETED, COMPLETED_FIXED_POINT, TIMEOUT, MEM_CAP, ERROR}
-      * verification_status in {VALID_REFUTATION, VALID_WITNESS, OBSERVATION_VERIFIED,
-                                UNVERIFIED, INTEGRITY_FAILURE, LOGICAL_VERIFICATION_FAILURE}
-      * decision_trit       in {-1, 0, +1}
-  - ZERO TRUST IN CALLER FLAGS: record_claim() independently verifies proofs (via standalone
-    verify_proof_dag.py fresh subprocess with --against-graph when canonical_input is supplied)
-    and observation objects BEFORE allowing PROVEN, REFUTED, or OBSERVED promotion!
-  - BINDING CHECKS (T08): Requires canonical input_sha256, formal proposition_kind, scope
-    (field/max_deg), and conclusion polarity to match the verified proof object.
-  - IMMUTABLE VERIFIED SNAPSHOTS (T10): Interrupted runs (TIMEOUT, MEM_CAP, ERROR) are logged
-    separately in execution_attempts.jsonl (linked by claim_id + execution_id) and NEVER mutate
-    or overwrite an existing verified snapshot's claim_status, decision_trit, evidence_origin,
-    hidden_zero, or axiom lists!
+  - AEON remains Xova's coherence engine; Ophiuchus handles formal deduction & proof verification;
+    SCE-88 retains decision authority (epistemic storage alone NEVER modifies live decisions).
   - Concurrent Xova + Jarvis write safety via cross-platform file locking + atomic .tmp replace
     + fsynced WormCipher SHA-256 hash chains. NEVER unlinks persistent ledgers.
 """
@@ -45,7 +34,7 @@ if os.name == "nt":
 else:
     import fcntl
 
-STORE_SCHEMA_VERSION = "xova-epistemic-proof-store-1.2"
+STORE_SCHEMA_VERSION = "xova-epistemic-proof-store-1.3"
 GENESIS_HASH = "0" * 64
 
 VALID_CLAIM_STATUSES = frozenset({"PROVEN", "OBSERVED", "INFERRED", "UNKNOWN", "REFUTED"})
@@ -76,11 +65,20 @@ VALID_PROVENANCE_STAGES = frozenset({
 })
 VERIFIED_CLAIM_STATUSES = frozenset({"PROVEN", "REFUTED", "OBSERVED"})
 INTERRUPTED_EXEC_STATUSES = frozenset({"TIMEOUT", "MEM_CAP", "ERROR"})
+INCONCLUSIVE_CLAIM_STATUSES = frozenset({"UNKNOWN", "INFERRED"})
 
-# Which proof_kind can REFUTE which formal proposition_kind
+VALID_OBSERVATION_TYPES = frozenset({"SENSOR_READING", "SYSTEM_TELEMETRY", "DIRECT_FILE_CHECK", "UNCLASSIFIED"})
+MATHEMATICAL_PROPOSITION_KINDS = frozenset({"GRAPH_3COLOURABLE", "SAT_CNF", "F3_LINEAR_SYSTEM"})
+EMPIRICAL_PROPOSITION_KINDS = frozenset({"SENSOR_OBSERVATION", "SYSTEM_OBSERVATION"})
+
 REFUTATION_PROOF_KINDS = {
     "GRAPH_3COLOURABLE": frozenset({"DYNAMIC_PC_GF3", "GLOBAL_C4_GF2_PARITY"}),
 }
+VALID_INVALIDATION_REASONS = frozenset({
+    "VERIFIED_COUNTEREVIDENCE",
+    "ASSUMPTIONS_CHANGED",
+    "PRIOR_EVIDENCE_VERIFICATION_FAILED",
+})
 
 
 def canonical_json_bytes(obj: Any) -> bytes:
@@ -97,7 +95,6 @@ def compute_claim_id(
     scope_assumptions: dict[str, Any],
     proposition_kind: str = "GENERAL",
 ) -> str:
-    """Full 64-hex SHA-256 claim identifier bound to canonical claim + input + scope + proposition."""
     return sha256_canonical({
         "claim_statement": claim_statement,
         "input_sha256": input_sha256,
@@ -108,7 +105,6 @@ def compute_claim_id(
 
 @contextmanager
 def _interprocess_lock(lock_path: Path, timeout_s: float = 10.0) -> Iterator[None]:
-    """Cross-platform inter-process file lock for concurrent Xova + Jarvis writes."""
     lock_path.parent.mkdir(parents=True, exist_ok=True)
     fd = os.open(str(lock_path), os.O_CREAT | os.O_RDWR)
     deadline = time.perf_counter() + timeout_s
@@ -142,11 +138,8 @@ def _interprocess_lock(lock_path: Path, timeout_s: float = 10.0) -> Iterator[Non
 
 
 class EpistemicProofStore:
-    """
-    Append-only, content-addressed epistemic claim, observation, proof-DAG,
-    interrupted-attempt, and execution-provenance store.
-    Instantiating this class performs ZERO writes.
-    """
+    """Append-only, content-addressed epistemic claim, observation, proof-DAG,
+    execution-attempt, and provenance store. Zero side effects on init or import."""
 
     def __init__(self, store_root: Path | str, verifier_script: Path | str) -> None:
         self.root = Path(store_root)
@@ -206,7 +199,7 @@ class EpistemicProofStore:
         return {"path": str(target), "bytes": len(raw), "deduplicated": False}
 
     # ------------------------------------------------------------------
-    # Standalone Zero-Trust Subprocess Proof Replay (Amendment 2 + T08)
+    # Standalone Zero-Trust Proof Replay & Structured Observation Checks
     # ------------------------------------------------------------------
     def replay_proof_object(self, proof_path: Path, against_graph_path: Path | None = None) -> dict[str, Any]:
         cmd = [sys.executable, str(self.verifier_script), str(proof_path)]
@@ -225,6 +218,7 @@ class EpistemicProofStore:
         return res
 
     def _verify_observation_object(self, ev_id: str) -> tuple[bool, dict[str, Any]]:
+        """Authenticity check ONLY (does NOT establish relevance — checked separately in T12!)."""
         o_path = self.obs_objects_dir / f"{ev_id}.json"
         if not o_path.is_file():
             return False, {"evidence_id": ev_id, "integrity_ok": False, "reason": "observation object missing"}
@@ -232,10 +226,13 @@ class EpistemicProofStore:
             obj = json.loads(o_path.read_text(encoding="utf-8"))
             body = {k: v for k, v in obj.items() if k != "evidence_id"}
             id_ok = (sha256_canonical(body) == ev_id)
-            content_ok = (sha256_canonical(obj.get("observed_payload")) == obj.get("content_sha256"))
+            content_ok = (sha256_canonical(obj.get("measurement")) == obj.get("content_sha256"))
             ok = id_ok and content_ok
             return ok, {
                 "evidence_id": ev_id,
+                "observation_type": obj.get("observation_type"),
+                "subject_id": obj.get("subject_id"),
+                "predicate": obj.get("predicate"),
                 "source_identity": obj.get("source_identity"),
                 "observed_ts": obj.get("observed_ts"),
                 "verification_method": obj.get("verification_method"),
@@ -244,6 +241,47 @@ class EpistemicProofStore:
             }
         except Exception as exc:
             return False, {"evidence_id": ev_id, "integrity_ok": False, "reason": str(exc)}
+
+    def _verify_observation_relevance(
+        self,
+        obs_info: dict[str, Any],
+        proposition_kind: str,
+        claim_subject_id: str | None,
+        claim_predicate: str | None,
+        scope_assumptions: dict[str, Any],
+    ) -> None:
+        """T12 Relevance Gate: strictly separates object authenticity from evidential relevance."""
+        if proposition_kind in MATHEMATICAL_PROPOSITION_KINDS:
+            raise ValueError(
+                f"OBSERVATION_RELEVANCE_FAILURE: mathematical proposition {proposition_kind!r} "
+                "cannot be verified by empirical sensor/system observations"
+            )
+        if proposition_kind not in EMPIRICAL_PROPOSITION_KINDS:
+            raise ValueError(
+                f"OBSERVATION_RELEVANCE_FAILURE: OBSERVED claims require empirical proposition_kind "
+                f"in {sorted(EMPIRICAL_PROPOSITION_KINDS)}, got {proposition_kind!r}"
+            )
+        if obs_info.get("observation_type") == "UNCLASSIFIED":
+            raise ValueError(
+                "OBSERVATION_RELEVANCE_FAILURE: UNCLASSIFIED observation can be stored for logging "
+                "but cannot promote a claim to OBSERVED"
+            )
+        if not claim_subject_id or obs_info.get("subject_id") != claim_subject_id:
+            raise ValueError(
+                f"OBSERVATION_RELEVANCE_FAILURE: subject mismatch "
+                f"(obs={obs_info.get('subject_id')!r} != claim={claim_subject_id!r})"
+            )
+        if not claim_predicate or obs_info.get("predicate") != claim_predicate:
+            raise ValueError(
+                f"OBSERVATION_RELEVANCE_FAILURE: predicate mismatch "
+                f"(obs={obs_info.get('predicate')!r} != claim={claim_predicate!r})"
+            )
+        obs_scope = obs_info.get("scope") or {}
+        if obs_scope != scope_assumptions:
+            raise ValueError(
+                f"OBSERVATION_RELEVANCE_FAILURE: environment/scope mismatch "
+                f"(obs={obs_scope!r} != claim={scope_assumptions!r})"
+            )
 
     def _verify_proof_binding_for_claim(
         self,
@@ -254,24 +292,19 @@ class EpistemicProofStore:
         requested_claim_status: str,
         scope_assumptions: dict[str, Any],
     ) -> dict[str, Any]:
-        """Zero-trust check (T08 + T09): independently replay proof_id and verify input,
-        proposition, scope, and conclusion polarity match."""
+        """T08 + T09 + T12 Mathematical Proof Binding Gate."""
         if not isinstance(proof_id, str) or len(proof_id) != 64 or any(c not in "0123456789abcdef" for c in proof_id):
             raise ValueError("PROVEN/REFUTED requires a valid 64-hex SHA-256 proof_id")
         p_path = self.proof_objects_dir / f"{proof_id}.json"
         if not p_path.is_file():
             raise ValueError(f"Proof object {proof_id} does not exist in proof_objects store")
 
-        # Only refutation proofs exist in Stage 0/1 verifier; PROVEN cannot use a VALID_REFUTATION proof!
         if requested_claim_status == "PROVEN":
             raise ValueError("PROVEN requires an independently verified witness/positive proof; refutation proofs cannot promote PROVEN")
 
-        if requested_claim_status == "REFUTED":
-            allowed_kinds = REFUTATION_PROOF_KINDS.get(proposition_kind)
-            if not allowed_kinds:
-                raise ValueError(f"Unsupported refutable proposition_kind {proposition_kind!r}")
+        if proposition_kind not in REFUTATION_PROOF_KINDS:
+            raise ValueError(f"PROPOSITION_MISMATCH: {proposition_kind!r} is not a supported refutable formal proposition")
 
-        # Verify canonical_input (if supplied) hashes to expected_input_sha256 AND pass --against-graph!
         ag_path: Path | None = None
         tmp_ag: Path | None = None
         try:
@@ -290,20 +323,18 @@ class EpistemicProofStore:
         if not replay_res.get("valid") or replay_res.get("verification_status") != "VALID_REFUTATION":
             raise ValueError(f"Independent proof replay failed: {replay_res.get('verification_status')} ({replay_res.get('reason')})")
 
-        # Bind input_sha256 strictly (even when canonical_input wasn't passed separately!)
         if replay_res.get("input_sha256") != expected_input_sha256:
             raise ValueError(
                 f"CROSS_CLAIM_PROOF_SUBSTITUTION: proof input {replay_res.get('input_sha256', '')[:16]} "
                 f"!= claim input {expected_input_sha256[:16]}"
             )
 
-        # Bind proof_kind & scope assumptions against actual proof object metadata
         p_obj = json.loads(p_path.read_text(encoding="utf-8"))
         p_kind = p_obj.get("proof_kind")
-        if p_kind not in REFUTATION_PROOF_KINDS.get(proposition_kind, frozenset()):
-            raise ValueError(f"Proof kind {p_kind!r} does not establish {requested_claim_status} for {proposition_kind!r}")
+        if p_kind not in REFUTATION_PROOF_KINDS[proposition_kind]:
+            raise ValueError(f"Proof kind {p_kind!r} does not establish REFUTED for {proposition_kind!r}")
         if "field" in scope_assumptions and scope_assumptions["field"] != p_obj.get("field_rules", {}).get("field"):
-            raise ValueError(f"Scope field mismatch: {scope_assumptions['field']!r} != {p_obj.get('field_rules', {}).get('field')!r}")
+            raise ValueError(f"Scope field mismatch: {scope_assumptions['field']!r}")
         if "max_deg" in scope_assumptions and p_kind == "DYNAMIC_PC_GF3":
             if scope_assumptions["max_deg"] != p_obj.get("payload", {}).get("max_deg"):
                 raise ValueError("Scope max_deg mismatch with proof object")
@@ -311,7 +342,7 @@ class EpistemicProofStore:
         return replay_res
 
     # ------------------------------------------------------------------
-    # Store Proof Object / Observation Evidence Object
+    # Store Proof Object / Structured Observation Object
     # ------------------------------------------------------------------
     def store_proof_object(self, proof_obj: dict[str, Any]) -> dict[str, Any]:
         pid = proof_obj.get("proof_id")
@@ -324,21 +355,32 @@ class EpistemicProofStore:
     def store_observation_evidence(
         self,
         source_identity: str,
-        observed_payload: Any,
+        measurement: Any,
         scope: dict[str, Any],
         verification_method: str,
+        observation_type: str = "UNCLASSIFIED",
+        subject_id: str | None = None,
+        predicate: str | None = None,
         observed_ts: float | None = None,
     ) -> dict[str, Any]:
+        """Store structured (or UNCLASSIFIED) observation evidence as an immutable object."""
+        if observation_type not in VALID_OBSERVATION_TYPES:
+            raise ValueError(f"Invalid observation_type {observation_type!r}")
+        if observation_type != "UNCLASSIFIED" and (not subject_id or not predicate):
+            raise ValueError("Classified observations require non-empty subject_id and predicate")
         ts = time.time() if observed_ts is None else float(observed_ts)
-        content_sha = sha256_canonical(observed_payload)
+        content_sha = sha256_canonical(measurement)
         body = {
-            "schema_version": "xova-observation-evidence-1.0",
+            "schema_version": "xova-observation-evidence-1.3",
+            "observation_type": observation_type,
+            "subject_id": subject_id,
+            "predicate": predicate,
             "source_identity": source_identity,
             "observed_ts": ts,
             "content_sha256": content_sha,
             "scope": scope,
             "verification_method": verification_method,
-            "observed_payload": observed_payload,
+            "measurement": measurement,
         }
         ev_id = sha256_canonical(body)
         obj = {"evidence_id": ev_id, **body}
@@ -347,7 +389,7 @@ class EpistemicProofStore:
         return {"evidence_id": ev_id, "content_sha256": content_sha, **info}
 
     # ------------------------------------------------------------------
-    # Record Epistemic Claim (T08 + T09 + T10 Hardened!)
+    # Record Epistemic Claim (T08 + T09 + T10 + T11 + T12 Hardened!)
     # ------------------------------------------------------------------
     def _latest_claim_record_unlocked(self, claim_id: str) -> dict[str, Any] | None:
         if not self.claims_ledger.is_file():
@@ -375,8 +417,10 @@ class EpistemicProofStore:
         execution_status: str,
         decision_trit: int,
         actor: str,
-        verification_status: str = "UNVERIFIED",  # IGNORED for promotion — independently computed!
+        verification_status: str = "UNVERIFIED",  # IGNORED for promotion!
         proposition_kind: str = "GENERAL",
+        claim_subject_id: str | None = None,
+        claim_predicate: str | None = None,
         canonical_input: dict[str, Any] | None = None,
         positive_evidence_ids: list[str] | None = None,
         negative_evidence_ids: list[str] | None = None,
@@ -387,9 +431,9 @@ class EpistemicProofStore:
         contradicts_claim_ids: list[str] | None = None,
         execution_id: str | None = None,
     ) -> dict[str, Any]:
-        # 1. Strict enum validation (Amendment 1)
+        # 1. Strict enum validation
         if claim_status not in VALID_CLAIM_STATUSES:
-            raise ValueError(f"Invalid claim_status {claim_status!r} (allowed: {sorted(VALID_CLAIM_STATUSES)})")
+            raise ValueError(f"Invalid claim_status {claim_status!r}")
         if evidence_origin not in VALID_EVIDENCE_ORIGINS:
             raise ValueError(f"Invalid evidence_origin {evidence_origin!r}")
         if execution_status not in VALID_EXECUTION_STATUSES:
@@ -404,50 +448,61 @@ class EpistemicProofStore:
         pos_ids = sorted(set(positive_evidence_ids or []))
         neg_ids = sorted(set(negative_evidence_ids or []))
 
-        # 2. Interrupted execution (T10): NEVER allowed to promote PROVEN/REFUTED, and NEVER clobbers
-        #    an existing verified snapshot — recorded separately in execution_attempts.jsonl!
-        if execution_status in INTERRUPTED_EXEC_STATUSES:
-            if claim_status in ("PROVEN", "REFUTED"):
-                raise ValueError("Interrupted execution (TIMEOUT/MEM_CAP/ERROR) cannot establish PROVEN or REFUTED")
+        # 2. T10 & T11 Protection: interrupted execution OR inconclusive (UNKNOWN/INFERRED) update
+        #    MUST NEVER overwrite an existing verified snapshot!
+        is_interrupted = execution_status in INTERRUPTED_EXEC_STATUSES
+        is_inconclusive = claim_status in INCONCLUSIVE_CLAIM_STATUSES
+        if is_interrupted and claim_status in ("PROVEN", "REFUTED"):
+            raise ValueError("Interrupted execution (TIMEOUT/MEM_CAP/ERROR) cannot establish PROVEN or REFUTED")
+
+        if is_interrupted or is_inconclusive:
             with _interprocess_lock(self.lock_file):
                 prev = self._latest_claim_record_unlocked(cid)
+                has_verified_prior = (
+                    prev is not None
+                    and prev.get("claim_status") in VERIFIED_CLAIM_STATUSES
+                    and not prev.get("invalidated", False)
+                )
                 attempt_body = {
-                    "schema_version": "xova-exec-attempt-1.0",
+                    "schema_version": "xova-exec-attempt-1.3",
                     "ts": time.time(),
                     "claim_id": cid,
-                    "execution_id": execution_id or f"exe-interrupted-{time.time_ns()}",
+                    "execution_id": execution_id or f"exe-attempt-{time.time_ns()}",
                     "actor": actor,
                     "execution_status": execution_status,
                     "attempted_claim_status": claim_status,
                     "attempted_decision_trit": decision_trit,
                     "attempted_evidence_origin": evidence_origin,
-                    "prior_verified_snapshot_preserved": (
-                        prev is not None and prev.get("claim_status") in VERIFIED_CLAIM_STATUSES
-                    ),
+                    "prior_verified_snapshot_preserved": has_verified_prior,
                 }
                 attempt_rec = self._append_chained_jsonl(self.attempts_ledger, attempt_body)
-                if prev is not None and prev.get("claim_status") in VERIFIED_CLAIM_STATUSES:
-                    # Return the UNMODIFIED immutable verified snapshot + link to the separate attempt!
+                if has_verified_prior:
+                    # Verified snapshot in epistemic_claims.jsonl stays 100% IMMUTABLE!
                     return {
                         **prev,
-                        "last_interrupted_attempt_id": attempt_rec["execution_id"],
-                        "last_interrupted_execution_status": execution_status,
+                        "last_attempt_id": attempt_rec["execution_id"],
+                        "last_attempt_execution_status": execution_status,
+                        "last_attempt_claim_status": claim_status,
                         "preserved_prior_verified_conclusion": True,
                     }
-                # If no prior verified snapshot exists, record UNKNOWN cleanly in claims_ledger too
+                # No verified prior exists -> record UNKNOWN/INFERRED cleanly in claims_ledger
+                eff_status = "UNKNOWN" if is_interrupted else claim_status
                 body = {
                     "schema_version": STORE_SCHEMA_VERSION,
                     "claim_id": cid,
                     "claim_statement": claim_statement,
                     "proposition_kind": proposition_kind,
+                    "claim_subject_id": claim_subject_id,
+                    "claim_predicate": claim_predicate,
                     "input_sha256": input_sha256,
                     "ts": time.time(),
                     "actor": actor,
-                    "claim_status": "UNKNOWN",
+                    "claim_status": eff_status,
                     "evidence_origin": evidence_origin,
                     "execution_status": execution_status,
                     "verification_status": "UNVERIFIED",
-                    "decision_trit": 0,
+                    "decision_trit": 0 if is_interrupted else decision_trit,
+                    "invalidated": False,
                     "hidden_zero": {
                         "P": 0, "N": 0, "D": 0, "S": 0,
                         "positive_evidence_ids": [], "negative_evidence_ids": [],
@@ -460,8 +515,7 @@ class EpistemicProofStore:
                 }
                 return self._append_chained_jsonl(self.claims_ledger, body)
 
-        # 3. Zero-trust independent verification BEFORE promotion (T08 + T09 — NEVER trust caller flags!)
-        computed_verif_status = "UNVERIFIED"
+        # 3. Zero-trust verification & relevance gates BEFORE promotion (T08 + T09 + T12!)
         if claim_status in ("PROVEN", "REFUTED"):
             replay_res = self._verify_proof_binding_for_claim(
                 proof_id=proof_id,
@@ -473,28 +527,42 @@ class EpistemicProofStore:
             )
             computed_verif_status = replay_res["verification_status"]
         elif claim_status == "OBSERVED":
-            if not pos_ids:
-                raise ValueError("OBSERVED requires at least one valid stored observation in positive_evidence_ids")
+            if not pos_ids and not neg_ids:
+                raise ValueError("OBSERVED requires at least one authentic, relevant observation evidence ID")
             for ev_id in pos_ids:
                 ok, info = self._verify_observation_object(ev_id)
                 if not ok:
-                    raise ValueError(f"OBSERVED positive evidence {ev_id} failed integrity check: {info.get('reason')}")
+                    raise ValueError(f"OBSERVED positive evidence {ev_id} failed authenticity: {info.get('reason')}")
+                self._verify_observation_relevance(info, proposition_kind, claim_subject_id, claim_predicate, scope)
             for ev_id in neg_ids:
                 ok, info = self._verify_observation_object(ev_id)
                 if not ok:
-                    raise ValueError(f"OBSERVED negative evidence {ev_id} failed integrity check: {info.get('reason')}")
+                    raise ValueError(f"OBSERVED negative evidence {ev_id} failed authenticity: {info.get('reason')}")
+                self._verify_observation_relevance(info, proposition_kind, claim_subject_id, claim_predicate, scope)
             computed_verif_status = "OBSERVATION_VERIFIED"
         else:
-            # INFERRED or UNKNOWN — never promoted to verified!
             computed_verif_status = "UNVERIFIED"
 
-        P, N = len(pos_ids), len(neg_ids)
+        # 4. Append verified claim — preserving any prior verified evidence IDs (never silently overwrite history!)
         with _interprocess_lock(self.lock_file):
+            prev = self._latest_claim_record_unlocked(cid)
+            merged_pos = set(pos_ids)
+            merged_neg = set(neg_ids)
+            if prev is not None and prev.get("claim_status") in VERIFIED_CLAIM_STATUSES and not prev.get("invalidated", False):
+                prev_hz = prev.get("hidden_zero") or {}
+                merged_pos |= set(prev_hz.get("positive_evidence_ids") or [])
+                merged_neg |= set(prev_hz.get("negative_evidence_ids") or [])
+            final_pos = sorted(merged_pos)
+            final_neg = sorted(merged_neg)
+            P, N = len(final_pos), len(final_neg)
+
             body = {
                 "schema_version": STORE_SCHEMA_VERSION,
                 "claim_id": cid,
                 "claim_statement": claim_statement,
                 "proposition_kind": proposition_kind,
+                "claim_subject_id": claim_subject_id,
+                "claim_predicate": claim_predicate,
                 "input_sha256": input_sha256,
                 "ts": time.time(),
                 "actor": actor,
@@ -503,13 +571,14 @@ class EpistemicProofStore:
                 "execution_status": execution_status,
                 "verification_status": computed_verif_status,
                 "decision_trit": decision_trit,
+                "invalidated": False,
                 "hidden_zero": {
                     "P": P,
                     "N": N,
                     "D": P - N,
                     "S": P + N,
-                    "positive_evidence_ids": pos_ids,
-                    "negative_evidence_ids": neg_ids,
+                    "positive_evidence_ids": final_pos,
+                    "negative_evidence_ids": final_neg,
                 },
                 "proof_id": proof_id if claim_status in ("PROVEN", "REFUTED") else None,
                 "proof_support_axiom_ids": list(proof_support_axiom_ids or []) if claim_status in ("PROVEN", "REFUTED") else [],
@@ -519,8 +588,30 @@ class EpistemicProofStore:
             }
             return self._append_chained_jsonl(self.claims_ledger, body)
 
+    def invalidate_claim(self, claim_id: str, reason: str, evidence_ref: str, actor: str) -> dict[str, Any]:
+        """Explicitly invalidate a prior verified claim ONLY with a sanctioned reason & evidence_ref."""
+        if reason not in VALID_INVALIDATION_REASONS:
+            raise ValueError(f"Invalid invalidation reason {reason!r}")
+        if not evidence_ref:
+            raise ValueError("Explicit invalidation requires positive evidence_ref")
+        with _interprocess_lock(self.lock_file):
+            prev = self._latest_claim_record_unlocked(claim_id)
+            if prev is None:
+                raise ValueError(f"Claim {claim_id} not found")
+            body = {
+                **{k: v for k, v in prev.items() if k not in ("worm_prev_hash", "worm_hash")},
+                "ts": time.time(),
+                "actor": actor,
+                "claim_status": "UNKNOWN",
+                "verification_status": "UNVERIFIED",
+                "invalidated": True,
+                "invalidation_reason": reason,
+                "invalidation_evidence_ref": evidence_ref,
+            }
+            return self._append_chained_jsonl(self.claims_ledger, body)
+
     # ------------------------------------------------------------------
-    # Execution Provenance Lifecycle (Amendment 4)
+    # Execution Provenance Lifecycle
     # ------------------------------------------------------------------
     def record_provenance_event(
         self,
@@ -596,6 +687,8 @@ class EpistemicProofStore:
     def what_do_i_know(self, topic_filter: str | None = None) -> list[dict[str, Any]]:
         out = []
         for rec in self._load_latest_claims().values():
+            if rec.get("invalidated", False):
+                continue
             if rec.get("claim_status") not in VERIFIED_CLAIM_STATUSES:
                 continue
             if rec.get("verification_status") not in ("VALID_REFUTATION", "VALID_WITNESS", "OBSERVATION_VERIFIED"):
@@ -633,7 +726,8 @@ class EpistemicProofStore:
                 "proof_support_axiom_ids": rec.get("proof_support_axiom_ids", []),
             }
 
-        obs_ids = rec.get("hidden_zero", {}).get("positive_evidence_ids", [])
+        hz = rec.get("hidden_zero", {})
+        obs_ids = sorted(set(hz.get("positive_evidence_ids", [])) | set(hz.get("negative_evidence_ids", [])))
         if obs_ids:
             verified_obs = [self._verify_observation_object(ev_id)[1] for ev_id in obs_ids]
             return {
