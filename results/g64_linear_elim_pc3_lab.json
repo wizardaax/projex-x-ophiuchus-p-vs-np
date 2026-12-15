@@ -1,0 +1,613 @@
+{
+  "schema_version": "g64-linear-elim-pc3-1.0",
+  "motif_verts": [
+    0,
+    2,
+    15,
+    27,
+    34,
+    44,
+    49,
+    54
+  ],
+  "orbit_count": 31,
+  "g64_orbits_refuted": 0,
+  "g64_global_verdict": "UNKNOWN",
+  "sat_control_orbits_refuted": 0,
+  "sat_control_global_verdict": "UNKNOWN",
+  "false_global_unsat": false,
+  "max_vars_eliminated_g64": 6,
+  "max_outer_rounds_g64": 2,
+  "elapsed_s": 40.59,
+  "orbits": [
+    {
+      "orbit": "00102112",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 2,
+        "remaining_vars": 54,
+        "total_falls": 91,
+        "final_rank": 9570
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 2,
+        "remaining_vars": 54,
+        "total_falls": 81,
+        "final_rank": 9287
+      }
+    },
+    {
+      "orbit": "00102121",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 2,
+        "remaining_vars": 54,
+        "total_falls": 41,
+        "final_rank": 8407
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 2,
+        "remaining_vars": 54,
+        "total_falls": 37,
+        "final_rank": 8260
+      }
+    },
+    {
+      "orbit": "00112021",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 4,
+        "remaining_vars": 52,
+        "total_falls": 87,
+        "final_rank": 8689
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 3,
+        "remaining_vars": 53,
+        "total_falls": 79,
+        "final_rank": 8780
+      }
+    },
+    {
+      "orbit": "00122012",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 3,
+        "remaining_vars": 53,
+        "total_falls": 142,
+        "final_rank": 10285
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 2,
+        "remaining_vars": 54,
+        "total_falls": 132,
+        "final_rank": 10364
+      }
+    },
+    {
+      "orbit": "00122112",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 30,
+        "final_rank": 9493
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 25,
+        "final_rank": 9193
+      }
+    },
+    {
+      "orbit": "01100110",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 43,
+        "final_rank": 10130
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 35,
+        "final_rank": 9685
+      }
+    },
+    {
+      "orbit": "01100112",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 66,
+        "final_rank": 11199
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 51,
+        "final_rank": 10433
+      }
+    },
+    {
+      "orbit": "01100120",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 67,
+        "final_rank": 11285
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 59,
+        "final_rank": 10848
+      }
+    },
+    {
+      "orbit": "01100210",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 72,
+        "final_rank": 11501
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 66,
+        "final_rank": 11167
+      }
+    },
+    {
+      "orbit": "01100212",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 77,
+        "final_rank": 11703
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 64,
+        "final_rank": 11047
+      }
+    },
+    {
+      "orbit": "01100220",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 70,
+        "final_rank": 11398
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 64,
+        "final_rank": 11064
+      }
+    },
+    {
+      "orbit": "01102110",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 46,
+        "final_rank": 10277
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 38,
+        "final_rank": 9833
+      }
+    },
+    {
+      "orbit": "01102112",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 69,
+        "final_rank": 11349
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 54,
+        "final_rank": 10584
+      }
+    },
+    {
+      "orbit": "01102120",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 59,
+        "final_rank": 10886
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 51,
+        "final_rank": 10450
+      }
+    },
+    {
+      "orbit": "01110220",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 3,
+        "remaining_vars": 53,
+        "total_falls": 142,
+        "final_rank": 10302
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 3,
+        "remaining_vars": 53,
+        "total_falls": 129,
+        "final_rank": 9994
+      }
+    },
+    {
+      "orbit": "01112020",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 6,
+        "remaining_vars": 50,
+        "total_falls": 144,
+        "final_rank": 9138
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 5,
+        "remaining_vars": 51,
+        "total_falls": 121,
+        "final_rank": 9008
+      }
+    },
+    {
+      "orbit": "01120110",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 52,
+        "final_rank": 10556
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 48,
+        "final_rank": 10301
+      }
+    },
+    {
+      "orbit": "01120112",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 45,
+        "final_rank": 10237
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 34,
+        "final_rank": 9643
+      }
+    },
+    {
+      "orbit": "01122010",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 3,
+        "remaining_vars": 53,
+        "total_falls": 156,
+        "final_rank": 10492
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 2,
+        "remaining_vars": 54,
+        "total_falls": 132,
+        "final_rank": 10293
+      }
+    },
+    {
+      "orbit": "01122012",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 3,
+        "remaining_vars": 53,
+        "total_falls": 193,
+        "final_rank": 11289
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 2,
+        "remaining_vars": 54,
+        "total_falls": 157,
+        "final_rank": 10856
+      }
+    },
+    {
+      "orbit": "01122110",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 49,
+        "final_rank": 10403
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 45,
+        "final_rank": 10148
+      }
+    },
+    {
+      "orbit": "01122112",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 42,
+        "final_rank": 10087
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 31,
+        "final_rank": 9493
+      }
+    },
+    {
+      "orbit": "01200110",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 88,
+        "final_rank": 12248
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 78,
+        "final_rank": 11724
+      }
+    },
+    {
+      "orbit": "01200112",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 54,
+        "final_rank": 10660
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 43,
+        "final_rank": 10072
+      }
+    },
+    {
+      "orbit": "01200120",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 90,
+        "final_rank": 12336
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 80,
+        "final_rank": 11818
+      }
+    },
+    {
+      "orbit": "01200210",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 69,
+        "final_rank": 11384
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 61,
+        "final_rank": 10953
+      }
+    },
+    {
+      "orbit": "01200212",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 45,
+        "final_rank": 10237
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 36,
+        "final_rank": 9742
+      }
+    },
+    {
+      "orbit": "01200220",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 45,
+        "final_rank": 10208
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 1,
+        "vars_eliminated": 0,
+        "remaining_vars": 56,
+        "total_falls": 37,
+        "final_rank": 9775
+      }
+    },
+    {
+      "orbit": "01210220",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 2,
+        "remaining_vars": 54,
+        "total_falls": 114,
+        "final_rank": 10015
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 2,
+        "remaining_vars": 54,
+        "total_falls": 99,
+        "final_rank": 9653
+      }
+    },
+    {
+      "orbit": "01220110",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 1,
+        "remaining_vars": 55,
+        "total_falls": 142,
+        "final_rank": 11039
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 1,
+        "remaining_vars": 55,
+        "total_falls": 134,
+        "final_rank": 10796
+      }
+    },
+    {
+      "orbit": "01220112",
+      "g64": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 1,
+        "remaining_vars": 55,
+        "total_falls": 71,
+        "final_rank": 9409
+      },
+      "g64_minus_e": {
+        "verdict": "UNKNOWN",
+        "outer_rounds": 2,
+        "vars_eliminated": 1,
+        "remaining_vars": 55,
+        "total_falls": 55,
+        "final_rank": 8967
+      }
+    }
+  ]
+}
