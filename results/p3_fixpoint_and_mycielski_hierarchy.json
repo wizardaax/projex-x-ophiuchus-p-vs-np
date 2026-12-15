@@ -1,0 +1,188 @@
+{
+  "gpt_14v_reproduction": {
+    "n": 14,
+    "edges": 25,
+    "before_colourings_F_0_1": 38,
+    "after_colourings_F_0_1_6": 0,
+    "p2_fixpoint_verdict": "UNKNOWN",
+    "p3_fixpoint_verdict": "UNSAT",
+    "p3_p2_calls": 3,
+    "edge_critical_all_25": true,
+    "drop_one_F_counts": {
+      "0": 38,
+      "1": 38,
+      "6": 38
+    },
+    "free_vertices_both_p2_unsat": "11/11"
+  },
+  "odd_cycle_generalization_C5_to_C13": [
+    {
+      "L": 5,
+      "n": 10,
+      "edges": 17,
+      "F_init_sat": true,
+      "F_final_sat": false,
+      "p1_unsat": false,
+      "p2_fixpoint": "UNSAT",
+      "p2_probes": 2,
+      "p2_restarts": 0,
+      "p3_fixpoint": "UNSAT",
+      "p3_p2_calls": 1,
+      "p3_restarts": 0,
+      "min_closure_depth": 2,
+      "timing_s": {
+        "oracle": 8e-05,
+        "p1": 3e-05,
+        "p2_fp": 4e-05,
+        "p3_fp": 6e-05
+      }
+    },
+    {
+      "L": 7,
+      "n": 14,
+      "edges": 25,
+      "F_init_sat": true,
+      "F_final_sat": false,
+      "p1_unsat": false,
+      "p2_fixpoint": "UNKNOWN",
+      "p2_probes": 22,
+      "p2_restarts": 0,
+      "p3_fixpoint": "UNSAT",
+      "p3_p2_calls": 3,
+      "p3_restarts": 0,
+      "min_closure_depth": 3,
+      "timing_s": {
+        "oracle": 0.00031,
+        "p1": 4e-05,
+        "p2_fp": 0.00056,
+        "p3_fp": 0.00095
+      }
+    },
+    {
+      "L": 9,
+      "n": 18,
+      "edges": 33,
+      "F_init_sat": true,
+      "F_final_sat": false,
+      "p1_unsat": false,
+      "p2_fixpoint": "UNKNOWN",
+      "p2_probes": 30,
+      "p2_restarts": 0,
+      "p3_fixpoint": "UNSAT",
+      "p3_p2_calls": 9,
+      "p3_restarts": 2,
+      "min_closure_depth": 3,
+      "timing_s": {
+        "oracle": 0.00053,
+        "p1": 3e-05,
+        "p2_fp": 0.00097,
+        "p3_fp": 0.00706
+      }
+    },
+    {
+      "L": 11,
+      "n": 22,
+      "edges": 41,
+      "F_init_sat": true,
+      "F_final_sat": false,
+      "p1_unsat": false,
+      "p2_fixpoint": "UNKNOWN",
+      "p2_probes": 38,
+      "p2_restarts": 0,
+      "p3_fixpoint": "UNSAT",
+      "p3_p2_calls": 15,
+      "p3_restarts": 4,
+      "min_closure_depth": 3,
+      "timing_s": {
+        "oracle": 0.00124,
+        "p1": 3e-05,
+        "p2_fp": 0.00149,
+        "p3_fp": 0.02201
+      }
+    },
+    {
+      "L": 13,
+      "n": 26,
+      "edges": 49,
+      "F_init_sat": true,
+      "F_final_sat": false,
+      "p1_unsat": false,
+      "p2_fixpoint": "UNKNOWN",
+      "p2_probes": 46,
+      "p2_restarts": 0,
+      "p3_fixpoint": "UNSAT",
+      "p3_p2_calls": 31,
+      "p3_restarts": 6,
+      "min_closure_depth": 3,
+      "timing_s": {
+        "oracle": 0.00344,
+        "p1": 4e-05,
+        "p2_fp": 0.00257,
+        "p3_fp": 0.102
+      }
+    }
+  ],
+  "sg62_correction": {
+    "n": 9,
+    "edges": 18,
+    "triangle_count": 4,
+    "sample_triangles": [
+      [
+        0,
+        4,
+        8
+      ],
+      [
+        1,
+        4,
+        7
+      ],
+      [
+        1,
+        5,
+        6
+      ]
+    ],
+    "is_triangle_free": false,
+    "all_neighbourhoods_bipartite": true,
+    "reason_p2_fp_blind_at_F0": "Each neighbourhood N(u) is a 4-cycle C_4 (bipartite), NOT triangle-free; general Triangle-Free Blindness Theorem remains valid for all triangle-free graphs."
+  },
+  "p3_counterexample_hunt": {
+    "unconditional_f0_under_p3": [
+      {
+        "graph": "SG(6,2)_n9",
+        "n": 9,
+        "F": [],
+        "p3_fixpoint": "UNSAT",
+        "p2_calls": 3,
+        "seconds": 0.0004
+      },
+      {
+        "graph": "Grotzsch_n11",
+        "n": 11,
+        "F": [],
+        "p3_fixpoint": "UNSAT",
+        "p2_calls": 6,
+        "seconds": 0.0014
+      },
+      {
+        "graph": "SG(8,3)_n16",
+        "n": 16,
+        "F": [],
+        "p3_fixpoint": "UNSAT",
+        "p2_calls": 9,
+        "seconds": 0.0062
+      },
+      {
+        "graph": "Mycielski_M5_n23",
+        "n": 23,
+        "F": [],
+        "p3_fixpoint": "UNSAT",
+        "p2_calls": 6,
+        "seconds": 0.0065
+      }
+    ],
+    "tested_sg83_feasible_transitions": 835,
+    "feasible_promise_p3_counterexample": null
+  }
+}
