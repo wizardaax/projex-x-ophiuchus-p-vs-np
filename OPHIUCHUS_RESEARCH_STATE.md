@@ -126,3 +126,16 @@ python src\rampone_g64_and_unified_lab.py
   - `anc/record64.json` SHA-256: `01894ccbd3bc1e442b807217147194085a9dbd345cfa589a3ae2df0b81e8bdb5`
   - `anc/G64.g6` SHA-256: `08fba47932d51977ae3a9105a4decea4b7e5a3788b07115c6af2a0e4b79e0f79`
 - **All repository file hashes:** see `SHA256SUMS` at repository root.
+
+---
+
+## 8. 2026-12-16 Follow-On: `G64` Full 11-Orbit `C_6 + PC_3` Sweep & `WormCipher V2/V3` Read-Only Audit
+
+1. **Rampone `G64` Full 11-Orbit `C_6 + Dynamic PC_3` Sweep (`src/g64_deep_attack_lab.py` -> `results/g64_deep_attack_lab.json`, `5.492 s`):**
+   - **All `11 / 11` canonical `C_6` anchor orbits** return **`UNKNOWN`** on both UNSAT `G64` (`ranks = 9,260..11,974`, `degree_falls = 15..42`, `rounds = 2..4`) and SAT edge-deleted control `G64 - (0,24)` (`0` false UNSAT).
+   - **Consistent Strict Positive Rank Gap Across Every Single Orbit:** `G64` strictly exceeds `G64 - (0,24)` in dynamic `PC_3` rank by **`+162 .. +628`** on all `11 / 11` orbits (peak rank `11,974` vs `11,567` on `012102` with `42` vs `35` degree falls; peak gap `+628` on `012121`), proving degree-3 dynamic propagation detects real global excess constraint density on `G64` even though it has not yet reached contradiction (`1 = 0`).
+   - **Edge-Criticality Control Sample:** **`16 / 16`** sampled single-edge deletions of `G64` independently verified **`SAT`** via DSATUR.
+2. **WormCipher V2 / V3 Read-Only Cryptographic & Test-Vector Audit (`src/audit_worm_cipher_v2_v3_readonly.py`):**
+   - Inspected isolated AOOSTAR candidate `worm_cipher_v3.py` (`V80`) strictly read-only using synthetic test passphrases (zero live keys, zero production edits).
+   - **`15 / 15` PASS (`2.34 s`):** verifies exact integer femtoradian golden-angle phase (`< 1e-9 rad` error), empty/short/150KB multi-chunk round-trip, genuine `rounds` mixing (`rounds=1` vs `rounds=7`), V78 AD/CT boundary-shift attack fixed via 64-bit length-framed HMAC-SHA256, 1-bit ciphertext/header/tag/AD/passphrase/truncation tamper rejection, and legacy `WORMC2` backward decryption.
+   - Outputs: `WORMCIPHER_V2_V3_AUDIT_REPORT.md` & `WORMCIPHER_V2_V3_TEST_VECTORS.json` (with honest cryptographic scope vs `AES-256-GCM`, `ChaCha20-Poly1305`, `ML-KEM`, `ML-DSA`).

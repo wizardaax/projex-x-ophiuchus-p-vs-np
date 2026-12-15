@@ -1,0 +1,376 @@
+{
+  "schema_version": "g64-deep-attack-1.0",
+  "anchor_c6": [
+    0,
+    15,
+    34,
+    2,
+    54,
+    49
+  ],
+  "deleted_control_edge": [
+    0,
+    24
+  ],
+  "control_dsatur": {
+    "verdict": "SAT",
+    "nodes": 6567,
+    "seconds": 0.0313,
+    "valid_colouring": true
+  },
+  "unsat_g64_all_11_c6_pc3": [
+    {
+      "pattern": "010101",
+      "verdict": "UNKNOWN",
+      "final_rank": 9260,
+      "residual_dim": 26672,
+      "degree_falls": 15,
+      "closure_rounds": 2,
+      "seconds": 0.19966
+    },
+    {
+      "pattern": "010102",
+      "verdict": "UNKNOWN",
+      "final_rank": 10298,
+      "residual_dim": 25634,
+      "degree_falls": 35,
+      "closure_rounds": 3,
+      "seconds": 0.23288
+    },
+    {
+      "pattern": "010121",
+      "verdict": "UNKNOWN",
+      "final_rank": 9833,
+      "residual_dim": 26099,
+      "degree_falls": 26,
+      "closure_rounds": 3,
+      "seconds": 0.24992
+    },
+    {
+      "pattern": "010201",
+      "verdict": "UNKNOWN",
+      "final_rank": 9982,
+      "residual_dim": 25950,
+      "degree_falls": 29,
+      "closure_rounds": 3,
+      "seconds": 0.21623
+    },
+    {
+      "pattern": "010202",
+      "verdict": "UNKNOWN",
+      "final_rank": 10297,
+      "residual_dim": 25635,
+      "degree_falls": 35,
+      "closure_rounds": 3,
+      "seconds": 0.22479
+    },
+    {
+      "pattern": "010212",
+      "verdict": "UNKNOWN",
+      "final_rank": 9627,
+      "residual_dim": 26305,
+      "degree_falls": 22,
+      "closure_rounds": 3,
+      "seconds": 0.20309
+    },
+    {
+      "pattern": "012012",
+      "verdict": "UNKNOWN",
+      "final_rank": 10995,
+      "residual_dim": 24937,
+      "degree_falls": 23,
+      "closure_rounds": 4,
+      "seconds": 0.2771
+    },
+    {
+      "pattern": "012021",
+      "verdict": "UNKNOWN",
+      "final_rank": 9834,
+      "residual_dim": 26098,
+      "degree_falls": 26,
+      "closure_rounds": 3,
+      "seconds": 0.23303
+    },
+    {
+      "pattern": "012101",
+      "verdict": "UNKNOWN",
+      "final_rank": 9685,
+      "residual_dim": 26247,
+      "degree_falls": 23,
+      "closure_rounds": 3,
+      "seconds": 0.21678
+    },
+    {
+      "pattern": "012102",
+      "verdict": "UNKNOWN",
+      "final_rank": 11974,
+      "residual_dim": 23958,
+      "degree_falls": 42,
+      "closure_rounds": 3,
+      "seconds": 0.35626
+    },
+    {
+      "pattern": "012121",
+      "verdict": "UNKNOWN",
+      "final_rank": 10252,
+      "residual_dim": 25680,
+      "degree_falls": 34,
+      "closure_rounds": 3,
+      "seconds": 0.26841
+    }
+  ],
+  "sat_g64_minus_e_all_11_c6_pc3": [
+    {
+      "pattern": "010101",
+      "verdict": "UNKNOWN",
+      "final_rank": 9098,
+      "residual_dim": 26834,
+      "degree_falls": 13,
+      "closure_rounds": 2,
+      "seconds": 0.19925
+    },
+    {
+      "pattern": "010102",
+      "verdict": "UNKNOWN",
+      "final_rank": 10037,
+      "residual_dim": 25895,
+      "degree_falls": 31,
+      "closure_rounds": 3,
+      "seconds": 0.23727
+    },
+    {
+      "pattern": "010121",
+      "verdict": "UNKNOWN",
+      "final_rank": 9360,
+      "residual_dim": 26572,
+      "degree_falls": 18,
+      "closure_rounds": 3,
+      "seconds": 0.20934
+    },
+    {
+      "pattern": "010201",
+      "verdict": "UNKNOWN",
+      "final_rank": 9670,
+      "residual_dim": 26262,
+      "degree_falls": 24,
+      "closure_rounds": 3,
+      "seconds": 0.22152
+    },
+    {
+      "pattern": "010202",
+      "verdict": "UNKNOWN",
+      "final_rank": 10088,
+      "residual_dim": 25844,
+      "degree_falls": 32,
+      "closure_rounds": 3,
+      "seconds": 0.22461
+    },
+    {
+      "pattern": "010212",
+      "verdict": "UNKNOWN",
+      "final_rank": 9255,
+      "residual_dim": 26677,
+      "degree_falls": 16,
+      "closure_rounds": 3,
+      "seconds": 0.19688
+    },
+    {
+      "pattern": "012012",
+      "verdict": "UNKNOWN",
+      "final_rank": 10688,
+      "residual_dim": 25244,
+      "degree_falls": 18,
+      "closure_rounds": 4,
+      "seconds": 0.27318
+    },
+    {
+      "pattern": "012021",
+      "verdict": "UNKNOWN",
+      "final_rank": 9517,
+      "residual_dim": 26415,
+      "degree_falls": 21,
+      "closure_rounds": 3,
+      "seconds": 0.22512
+    },
+    {
+      "pattern": "012101",
+      "verdict": "UNKNOWN",
+      "final_rank": 9365,
+      "residual_dim": 26567,
+      "degree_falls": 18,
+      "closure_rounds": 3,
+      "seconds": 0.20268
+    },
+    {
+      "pattern": "012102",
+      "verdict": "UNKNOWN",
+      "final_rank": 11567,
+      "residual_dim": 24365,
+      "degree_falls": 35,
+      "closure_rounds": 3,
+      "seconds": 0.33168
+    },
+    {
+      "pattern": "012121",
+      "verdict": "UNKNOWN",
+      "final_rank": 9624,
+      "residual_dim": 26308,
+      "degree_falls": 23,
+      "closure_rounds": 3,
+      "seconds": 0.22409
+    }
+  ],
+  "unsat_refuted_count": 0,
+  "sat_false_unsat_count": 0,
+  "edge_criticality_sample": {
+    "sat": 16,
+    "total": 16,
+    "cases": [
+      {
+        "edge": [
+          0,
+          15
+        ],
+        "verdict": "SAT",
+        "nodes": 6558,
+        "seconds": 0.0264
+      },
+      {
+        "edge": [
+          2,
+          12
+        ],
+        "verdict": "SAT",
+        "nodes": 2532,
+        "seconds": 0.0106
+      },
+      {
+        "edge": [
+          4,
+          51
+        ],
+        "verdict": "SAT",
+        "nodes": 5810,
+        "seconds": 0.0242
+      },
+      {
+        "edge": [
+          6,
+          29
+        ],
+        "verdict": "SAT",
+        "nodes": 154,
+        "seconds": 0.0006
+      },
+      {
+        "edge": [
+          9,
+          14
+        ],
+        "verdict": "SAT",
+        "nodes": 456,
+        "seconds": 0.002
+      },
+      {
+        "edge": [
+          11,
+          33
+        ],
+        "verdict": "SAT",
+        "nodes": 524,
+        "seconds": 0.0022
+      },
+      {
+        "edge": [
+          14,
+          21
+        ],
+        "verdict": "SAT",
+        "nodes": 842,
+        "seconds": 0.0045
+      },
+      {
+        "edge": [
+          17,
+          22
+        ],
+        "verdict": "SAT",
+        "nodes": 140,
+        "seconds": 0.0012
+      },
+      {
+        "edge": [
+          19,
+          51
+        ],
+        "verdict": "SAT",
+        "nodes": 440,
+        "seconds": 0.0025
+      },
+      {
+        "edge": [
+          22,
+          45
+        ],
+        "verdict": "SAT",
+        "nodes": 448,
+        "seconds": 0.0019
+      },
+      {
+        "edge": [
+          26,
+          36
+        ],
+        "verdict": "SAT",
+        "nodes": 454,
+        "seconds": 0.0036
+      },
+      {
+        "edge": [
+          30,
+          42
+        ],
+        "verdict": "SAT",
+        "nodes": 874,
+        "seconds": 0.0063
+      },
+      {
+        "edge": [
+          34,
+          44
+        ],
+        "verdict": "SAT",
+        "nodes": 777,
+        "seconds": 0.0035
+      },
+      {
+        "edge": [
+          39,
+          58
+        ],
+        "verdict": "SAT",
+        "nodes": 319,
+        "seconds": 0.0018
+      },
+      {
+        "edge": [
+          45,
+          46
+        ],
+        "verdict": "SAT",
+        "nodes": 428,
+        "seconds": 0.0022
+      },
+      {
+        "edge": [
+          57,
+          62
+        ],
+        "verdict": "SAT",
+        "nodes": 3036,
+        "seconds": 0.0131
+      }
+    ]
+  },
+  "total_seconds": 5.492
+}

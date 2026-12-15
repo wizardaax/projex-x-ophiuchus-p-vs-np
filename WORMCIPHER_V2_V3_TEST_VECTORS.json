@@ -1,0 +1,121 @@
+{
+  "audit_name": "WORMCIPHER_V2_V3_READONLY_AUDIT",
+  "source_file": "\\\\192.168.0.89\\xova_plugins\\worm_cipher_v3.py",
+  "source_sha256": "620f2ac2742e85c44eb0d40096b20a7854204649f212a44e5cd913333e0d4ec7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.13.4",
+  "production_modified": false,
+  "live_keys_used": false,
+  "tests_passed": 15,
+  "tests_total": 15,
+  "elapsed_s": 2.3409,
+  "tests": [
+    {
+      "test": "T01_golden_angle_femtoradian_accuracy",
+      "passed": true,
+      "detail": "max_phase_err=7.048e-12 rad (< 1e-9 rad across ctr up to 1e6)"
+    },
+    {
+      "test": "T02_v3_roundtrip_empty",
+      "passed": true,
+      "detail": "pt_len=0, blob_len=74, roundtrip_exact=True"
+    },
+    {
+      "test": "T02_v3_roundtrip_short",
+      "passed": true,
+      "detail": "pt_len=52, blob_len=126, roundtrip_exact=True"
+    },
+    {
+      "test": "T02_v3_roundtrip_multichunk_150kb",
+      "passed": true,
+      "detail": "pt_len=154000, blob_len=154074, roundtrip_exact=True"
+    },
+    {
+      "test": "T03_rounds_parameter_genuinely_affects_keystream",
+      "passed": true,
+      "detail": "rounds=7 vs rounds=1 ct_differ=True, header_rounds_honored=True"
+    },
+    {
+      "test": "T04_v78_ad_ct_boundary_shift_fixed_in_v3",
+      "passed": true,
+      "detail": "v2_tag_collision_confirmed=True, v3_length_framed_tags_distinct=True"
+    },
+    {
+      "test": "T05_v3_e2e_ad_ct_boundary_shift_rejected",
+      "passed": true,
+      "detail": "Rejected cleanly: authentication failed (tag mismatch)"
+    },
+    {
+      "test": "T06_v3_ciphertext_1bit_flip_rejected",
+      "passed": true,
+      "detail": "Rejected cleanly: authentication failed (tag mismatch)"
+    },
+    {
+      "test": "T07_v3_header_1bit_flip_rejected",
+      "passed": true,
+      "detail": "Rejected cleanly: authentication failed (tag mismatch)"
+    },
+    {
+      "test": "T08_v3_tag_1bit_flip_rejected",
+      "passed": true,
+      "detail": "Rejected cleanly: authentication failed (tag mismatch)"
+    },
+    {
+      "test": "T09_v3_wrong_ad_rejected",
+      "passed": true,
+      "detail": "Rejected cleanly: authentication failed (tag mismatch)"
+    },
+    {
+      "test": "T10_v3_wrong_passphrase_rejected",
+      "passed": true,
+      "detail": "Rejected cleanly: authentication failed (tag mismatch)"
+    },
+    {
+      "test": "T11_v3_truncated_blob_rejected",
+      "passed": true,
+      "detail": "Rejected cleanly: ciphertext too short"
+    },
+    {
+      "test": "T12_legacy_wormc2_backward_decryption",
+      "passed": true,
+      "detail": "v2_blob_len=111, backward_decrypt_exact=True"
+    },
+    {
+      "test": "T13_64kb_encrypt_decrypt_integrity",
+      "passed": true,
+      "detail": "64KB encrypt+decrypt elapsed=248.7 ms (includes 2x scrypt n=32768)"
+    }
+  ],
+  "vectors": {
+    "golden_phase_frad_samples": {
+      "0": 0,
+      "1": 2399963229728653,
+      "2": 4799926459457306,
+      "7": 4233371993741399,
+      "11": 1266854298296839,
+      "137": 2069326499486989,
+      "10000": 4147609167691066,
+      "1000000": 70686495253924
+    },
+    "deterministic_v3_r7": {
+      "passphrase": "SYNTHETIC-TEST-VECTOR-PASSPHRASE-OPHIUCHUS-2026",
+      "salt_hex": "00112233445566778899aabbccddeeff",
+      "nonce_hex": "ffeeddccbbaa99887766554433221100",
+      "rounds": 7,
+      "info_label": "worm-v3",
+      "ad_utf8": "AD-CTX-01",
+      "plaintext_utf8": "OPHIUCHUS-WORMC3-DETERMINISTIC-VECTOR",
+      "blob_hex": "574f524d433300000300112233445566778899aabbccddeeffffeeddccbbaa9988776655443322110007f319d6cba27f2b0134e8cc16c8299a56d921c561c08bd729223d6ca67e85c1ec1ccd68dcf3ec982c349049acb97723f44f33eff3c8d28eb1febd5793bc563290a82410b464",
+      "blob_sha256": "9eb99b60dbbeb5fb93be01ce082f029fd651cd562050501f01eebf3a65104335"
+    },
+    "deterministic_v3_r1": {
+      "rounds": 1,
+      "blob_hex": "574f524d433300000300112233445566778899aabbccddeeffffeeddccbbaa998877665544332211000190af11047a54fdfe3bc1b47eec5cd15d10199f864ca1a77140abb3ee138e284bbe260a3d308bb9726d4273bf5c0686933857760f1cd3ae30bde5b7d184ecc934a621b5079f",
+      "blob_sha256": "9190c3b782977a6d53c03d6e4ca44b27d42be37a95465d1c9673650b489f6daf"
+    },
+    "deterministic_v2_compat": {
+      "blob_hex": "574f524d433200000200112233445566778899aabbccddeeffffeeddccbbaa99887766554433221100072b0578bc3bed08feb64526fd4040690371a04ec1aa02e27f6f60e13866e44b2d1da888786b06615a0a56275b2b17e3f3e1a6868daf044efc126ab597c87a173899190577be",
+      "blob_sha256": "9bc1a4a9fa9ef1be9e62c08019c0ba70d49e396a1ec21f9afcf6e8b44496115d"
+    }
+  }
+}
