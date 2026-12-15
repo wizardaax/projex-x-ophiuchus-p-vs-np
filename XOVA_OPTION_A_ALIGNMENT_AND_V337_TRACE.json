@@ -1,0 +1,969 @@
+{
+  "schema_version": "xova-option-a-alignment-and-v337-trace-1.0",
+  "generated_at_aest": "2026-12-16 05:19 AEST",
+  "mode": "READ_ONLY_CORRECTED_REGEX_AND_FORENSIC_TRACE",
+  "elapsed_s": 11.426,
+  "rme_corrected_coverage": {
+    "rme_versions_found_count": 44,
+    "rme_versions_total_range": 45,
+    "rme_coverage_pct": 97.78,
+    "rme_versions_found": [
+      "V293",
+      "V294",
+      "V295",
+      "V296",
+      "V297",
+      "V298",
+      "V299",
+      "V300",
+      "V301",
+      "V302",
+      "V303",
+      "V304",
+      "V305",
+      "V306",
+      "V307",
+      "V308",
+      "V309",
+      "V310",
+      "V311",
+      "V312",
+      "V313",
+      "V314",
+      "V315",
+      "V316",
+      "V317",
+      "V318",
+      "V319",
+      "V320",
+      "V321",
+      "V323",
+      "V324",
+      "V325",
+      "V326",
+      "V327",
+      "V328",
+      "V329",
+      "V330",
+      "V331",
+      "V332",
+      "V333",
+      "V334",
+      "V335",
+      "V336",
+      "V337"
+    ],
+    "rme_versions_missing": [
+      "V322"
+    ],
+    "v322_across_all_990_plugins": [],
+    "ast_function_versions_count": 26,
+    "by_category_counts": {
+      "ast_functions": 26,
+      "ast_constants": 1,
+      "dispatch_or_string_keys": 42,
+      "comments_or_docstrings": 34
+    },
+    "v316_functions": [
+      "_v316_d4_single@L6517",
+      "_v316_d4_transforms@L6537",
+      "_v316_crop_zero_nullspace@L6541",
+      "_v316_try_color_map@L6554",
+      "_v316_apply_color_map@L6574"
+    ],
+    "v337_functions": [
+      "_v337_mat_mul_int@L13091",
+      "_v337_mat_pow_int@L13096",
+      "_v337_ac_cycle_survives@L13109",
+      "_v337_perm_comp@L13130",
+      "_v337_perm_inv@L13135"
+    ],
+    "v337_string_keys": [
+      "v337_cycle_trace_holonomy_and_k4_boundary_verified",
+      "sce88_v337_cycle_trace_holonomy_k4",
+      "v337"
+    ],
+    "selected_function_profiles": [
+      {
+        "name": "verify_3sat_assignment",
+        "versions": [],
+        "start_line": 200,
+        "end_line": 215,
+        "args": [
+          "clauses",
+          "assign"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "abs",
+          "any",
+          "int",
+          "isinstance",
+          "items"
+        ]
+      },
+      {
+        "name": "verify_3sat_unsat_cert",
+        "versions": [],
+        "start_line": 218,
+        "end_line": 325,
+        "args": [
+          "clauses",
+          "cert"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "_check_node",
+          "abs",
+          "add",
+          "any",
+          "dict",
+          "frozenset",
+          "get",
+          "int",
+          "isinstance",
+          "items",
+          "len",
+          "range",
+          "tuple",
+          "verify_3sat_unsat_cert"
+        ]
+      },
+      {
+        "name": "verify_f3_sat",
+        "versions": [],
+        "start_line": 328,
+        "end_line": 331,
+        "args": [
+          "A",
+          "b",
+          "x"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "all",
+          "int",
+          "isinstance",
+          "len",
+          "sum",
+          "zip"
+        ]
+      },
+      {
+        "name": "verify_f3_unsat_cert",
+        "versions": [],
+        "start_line": 334,
+        "end_line": 341,
+        "args": [
+          "A",
+          "b",
+          "y"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "int",
+          "isinstance",
+          "len",
+          "range",
+          "sum"
+        ]
+      },
+      {
+        "name": "_v302_zw_add",
+        "versions": [
+          "V302"
+        ],
+        "start_line": 4474,
+        "end_line": 4475,
+        "args": [
+          "x",
+          "y"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": []
+      },
+      {
+        "name": "_v302_zw_mul",
+        "versions": [
+          "V302"
+        ],
+        "start_line": 4478,
+        "end_line": 4484,
+        "args": [
+          "x",
+          "y"
+        ],
+        "docstring_first_2_lines": "Exact multiplication in Z[omega] where omega^2 = -1 - omega. | (a + b*w)(c + d*w) = (ac - bd) + (ad + bc - bd)*w.",
+        "calls_sample": []
+      },
+      {
+        "name": "_v302_profile_zw_fft",
+        "versions": [
+          "V302"
+        ],
+        "start_line": 4487,
+        "end_line": 4494,
+        "args": [
+          "p"
+        ],
+        "docstring_first_2_lines": "Exact 1D F_3 Fourier transform of ternary profile p=(a,b,c) in Z[omega] (unnormalized by 1/3): | hat(p)(0) = (a+b+c, 0)",
+        "calls_sample": []
+      },
+      {
+        "name": "_v302_recursive_zw_fourier_support",
+        "versions": [
+          "V302"
+        ],
+        "start_line": 4497,
+        "end_line": 4524,
+        "args": [
+          "directions",
+          "profiles",
+          "dim"
+        ],
+        "docstring_first_2_lines": "Computes EXACT unnormalized F_3^dim Fourier transform of F(x) = prod_j p_j(l_j . x) | RECURSIVELY in Z[omega] WITHOUT constructing the 3^dim x 3^dim translated response matrix!",
+        "calls_sample": [
+          "_iprod",
+          "_v302_profile_zw_fft",
+          "_v302_zw_add",
+          "_v302_zw_mul",
+          "get",
+          "items",
+          "len",
+          "list",
+          "range",
+          "tuple",
+          "zip"
+        ]
+      },
+      {
+        "name": "_v302_exact_rational_response_rank_and_stab",
+        "versions": [
+          "V302"
+        ],
+        "start_line": 4527,
+        "end_line": 4548,
+        "args": [
+          "directions",
+          "profiles",
+          "dim"
+        ],
+        "docstring_first_2_lines": "Independent exact oracle: builds 3^dim x 3^dim translated response matrix F(x + s) and | computes its exact rational rank (via _v297_fraction_free_basis) + translation stabilizer order.",
+        "calls_sample": [
+          "_iprod",
+          "_v297_fraction_free_basis",
+          "all",
+          "append",
+          "len",
+          "list",
+          "range",
+          "sum",
+          "tuple",
+          "zip"
+        ]
+      },
+      {
+        "name": "sce88_non_symmetry_harmonic_zero_flow",
+        "versions": [
+          "V302"
+        ],
+        "start_line": 4551,
+        "end_line": 4634,
+        "args": [],
+        "docstring_first_2_lines": "V302: Proves and verifies exact pre-construction Eisenstein harmonic-zero prediction in Z[omega] | for harmonic compression WITHOUT translation symmetry (e.g. p=(1,1,2), F(x,y)=p(x)p(y)p(x+y) rank 7/9),",
+        "calls_sample": [
+          "_v302_exact_rational_response_rank_and_stab",
+          "_v302_recursive_zw_fourier_support",
+          "dumps",
+          "len",
+          "open",
+          "perf_counter",
+          "round",
+          "sorted",
+          "strftime",
+          "write"
+        ]
+      },
+      {
+        "name": "sce88_harmonic_reappearance_and_fullrank_compress_flow",
+        "versions": [
+          "V303"
+        ],
+        "start_line": 4638,
+        "end_line": 4751,
+        "args": [],
+        "docstring_first_2_lines": "V303: Verifies: | 1) Corrected Eisenstein identity hat(F)(1,2) = hat(F)(2,1) = (a+b+c)(a-c)(a-b) across 512 positive profiles",
+        "calls_sample": [
+          "_fm_dirs_profs",
+          "_iprod",
+          "_v302_recursive_zw_fourier_support",
+          "append",
+          "dumps",
+          "get",
+          "len",
+          "open",
+          "perf_counter",
+          "range",
+          "round",
+          "str",
+          "strftime",
+          "tuple",
+          "write"
+        ]
+      },
+      {
+        "name": "_v304_mat_mul",
+        "versions": [
+          "V304"
+        ],
+        "start_line": 4755,
+        "end_line": 4759,
+        "args": [
+          "A",
+          "B"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "len",
+          "range",
+          "sum"
+        ]
+      },
+      {
+        "name": "_v304_vec_mat",
+        "versions": [
+          "V304"
+        ],
+        "start_line": 4762,
+        "end_line": 4763,
+        "args": [
+          "v",
+          "M"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "len",
+          "range",
+          "sum"
+        ]
+      },
+      {
+        "name": "_v304_mat_vec",
+        "versions": [
+          "V304"
+        ],
+        "start_line": 4766,
+        "end_line": 4767,
+        "args": [
+          "M",
+          "v"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "len",
+          "range",
+          "sum"
+        ]
+      },
+      {
+        "name": "_v304_rat_rref_independent_indices",
+        "versions": [
+          "V304"
+        ],
+        "start_line": 4770,
+        "end_line": 4790,
+        "args": [
+          "rows"
+        ],
+        "docstring_first_2_lines": "Exact rational (Fraction) row-independence selector; returns list of linearly independent row indices.",
+        "calls_sample": [
+          "Fraction",
+          "append",
+          "enumerate",
+          "len",
+          "next",
+          "range"
+        ]
+      },
+      {
+        "name": "_v304_blind_hankel_compress",
+        "versions": [
+          "V304"
+        ],
+        "start_line": 4793,
+        "end_line": 4862,
+        "args": [
+          "alpha",
+          "ops",
+          "beta"
+        ],
+        "docstring_first_2_lines": "Blindly discovers Reachable space R=span{alpha M_w}, Observable space C=span{M_w beta}, | effective Hankel dimension d_eff = rank(R * C), and (when d_eff < len(alpha)) constructs exact",
+        "calls_sample": [
+          "Fraction",
+          "_v304_mat_mul",
+          "_v304_rat_rref_independent_indices",
+          "append",
+          "len",
+          "next",
+          "pop",
+          "range",
+          "sum"
+        ]
+      },
+      {
+        "name": "_v304_blind_repair_grammar",
+        "versions": [
+          "V304"
+        ],
+        "start_line": 4865,
+        "end_line": 4903,
+        "args": [
+          "seq",
+          "max_rules"
+        ],
+        "docstring_first_2_lines": "Blindly discovers a compact straight-line recursive grammar (Re-Pair) directly from ANY raw symbol sequence | with ZERO predefined Fibonacci or substitution labels!",
+        "calls_sample": [
+          "append",
+          "get",
+          "items",
+          "len",
+          "list",
+          "max",
+          "range"
+        ]
+      },
+      {
+        "name": "_v304_eval_grammar_product",
+        "versions": [
+          "V304"
+        ],
+        "start_line": 4906,
+        "end_line": 4920,
+        "args": [
+          "rules",
+          "top_seq",
+          "base_ops"
+        ],
+        "docstring_first_2_lines": "Evaluates the exact operator product over a blindly-discovered grammar DAG in O(|rules| + |top_seq|) matrix muls.",
+        "calls_sample": [
+          "_v304_mat_mul",
+          "keys",
+          "len",
+          "range",
+          "sorted"
+        ]
+      },
+      {
+        "name": "sce88_blind_hankel_and_recursive_grammar_flow",
+        "versions": [
+          "V304"
+        ],
+        "start_line": 4923,
+        "end_line": 5808,
+        "args": [],
+        "docstring_first_2_lines": "V304: Blindly discovers minimal Hankel operators (rank(R*C)) AND compact recursive grammars directly | from unfamiliar raw equations/sequences with ZERO symmetry labels and ZERO predefined Fibonacci labels!",
+        "calls_sample": [
+          "Fraction",
+          "Random",
+          "_canonical_b_a_b",
+          "_complete_weighted_rules",
+          "_det2",
+          "_eval_word_mat",
+          "_exact_rank_factorize_xq",
+          "_iprod",
+          "_is_identity_mat",
+          "_mat_pow",
+          "_orient_rule",
+          "_proj_norm_mat",
+          "_rewrite_word",
+          "_test_xq_qx_finite_conditions",
+          "_tr2",
+          "_v304_blind_hankel_compress",
+          "_v304_blind_repair_grammar",
+          "_v304_eval_grammar_product",
+          "_v304_mat_mul",
+          "_v304_rat_rref_independent_indices"
+        ]
+      },
+      {
+        "name": "sce88_az_delta_possibility_map_flow",
+        "versions": [
+          "V310"
+        ],
+        "start_line": 5812,
+        "end_line": 6513,
+        "args": [],
+        "docstring_first_2_lines": "V310: Adam's Complete Grounded A-Z Delta & Possibility Map (ZERO arbitrary letter meanings). | Anchors all 26 symbols A-Z directly to Adam's verified original mathematics and proves the 4 generating",
+        "calls_sample": [
+          "Fraction",
+          "_act_T",
+          "_comm",
+          "_compute_obs_rank",
+          "_indep_block_trace_rank_f3",
+          "_iprod",
+          "_is_zero_mat",
+          "_m2_add_f3",
+          "_m2_det_f3",
+          "_m2_mul_f3",
+          "_m2_sc_f3",
+          "_m2_sub_f3",
+          "_m3_add_f3",
+          "_m3_mul_f3",
+          "_m3_sub_f3",
+          "_mat_add",
+          "_mat_sub",
+          "_multi_obs_quotient_f3",
+          "_run_sa_closure_f3",
+          "_solve_vinv_f3"
+        ]
+      },
+      {
+        "name": "_v316_d4_single",
+        "versions": [
+          "V316"
+        ],
+        "start_line": 6517,
+        "end_line": 6528,
+        "args": [
+          "grid",
+          "idx"
+        ],
+        "docstring_first_2_lines": "Computes ONLY the single requested D_4 element (0..7) \u2014 avoids 8x redundant grid copies.",
+        "calls_sample": [
+          "len",
+          "list",
+          "range",
+          "reversed"
+        ]
+      },
+      {
+        "name": "_v316_d4_transforms",
+        "versions": [
+          "V316"
+        ],
+        "start_line": 6537,
+        "end_line": 6538,
+        "args": [
+          "grid"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "_v316_d4_single",
+          "enumerate"
+        ]
+      },
+      {
+        "name": "_v316_crop_zero_nullspace",
+        "versions": [
+          "V316"
+        ],
+        "start_line": 6541,
+        "end_line": 6551,
+        "args": [
+          "grid",
+          "bg"
+        ],
+        "docstring_first_2_lines": "QX Contraction: removes pure Zero-Ponder (bg) nullspace border rows/columns.",
+        "calls_sample": [
+          "any",
+          "len",
+          "list",
+          "range"
+        ]
+      },
+      {
+        "name": "_v316_try_color_map",
+        "versions": [
+          "V316"
+        ],
+        "start_line": 6554,
+        "end_line": 6571,
+        "args": [
+          "src_grids",
+          "dst_grids"
+        ],
+        "docstring_first_2_lines": "Checks if a single consistent value mapping f: val_in -> val_out maps every src_grid[i] == dst_grid[i].",
+        "calls_sample": [
+          "len",
+          "range",
+          "zip"
+        ]
+      },
+      {
+        "name": "_v316_apply_color_map",
+        "versions": [
+          "V316"
+        ],
+        "start_line": 6574,
+        "end_line": 6575,
+        "args": [
+          "grid",
+          "cmap"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "get"
+        ]
+      },
+      {
+        "name": "sce88_arc_induce_and_predict",
+        "versions": [
+          "V308",
+          "V309"
+        ],
+        "start_line": 7031,
+        "end_line": 7332,
+        "args": [
+          "train_pairs",
+          "test_inputs"
+        ],
+        "docstring_first_2_lines": "Induces a transformation strictly from Xova's EXISTING native SCE-88 mathematics (V258-V318): |   1) General Recursive Composition F = C o T o Q with shared intermediate evaluation & competing-hypothesis agreement (V318)",
+        "calls_sample": [
+          "_check_fn",
+          "_rel_sig_5",
+          "_try_subgrid_split",
+          "_v316_apply_color_map",
+          "_v316_d4_single",
+          "_v316_try_color_map",
+          "_v318_compose_ctq_search",
+          "_v319_multi_object_canvas_search",
+          "_v320_qxm_ternary_canvas_search",
+          "_v323_selective_xq_flow_search",
+          "add",
+          "all",
+          "append",
+          "enumerate",
+          "fn",
+          "items",
+          "iter",
+          "len",
+          "list",
+          "next"
+        ]
+      },
+      {
+        "name": "_v336_prime_factors",
+        "versions": [
+          "V336"
+        ],
+        "start_line": 12796,
+        "end_line": 12807,
+        "args": [
+          "n"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "get"
+        ]
+      },
+      {
+        "name": "_v336_mixed_prime_kernel_formula",
+        "versions": [
+          "V336"
+        ],
+        "start_line": 12810,
+        "end_line": 12860,
+        "args": [
+          "n_vars",
+          "edges_mod"
+        ],
+        "docstring_first_2_lines": "Exact mixed-prime modular kernel cardinality: |   |ker(T mod M)| = prod_{p | M} p^(sum_{k=1}^{v_p(M)} c_{p, k})",
+        "calls_sample": [
+          "_v336_prime_factors",
+          "append",
+          "gcd",
+          "items",
+          "pop",
+          "range"
+        ]
+      },
+      {
+        "name": "_v336_ac3_difference_propagate",
+        "versions": [
+          "V336"
+        ],
+        "start_line": 12863,
+        "end_line": 12885,
+        "args": [
+          "n_vars",
+          "edges_mod",
+          "two_B"
+        ],
+        "docstring_first_2_lines": "Finite-domain constraint propagation (arc consistency on homogeneous difference space [-2B, 2B]^{n_vars}). | Returns True if propagation proves EVERY variable collapses to {0} (unique lossless certificate!).",
+        "calls_sample": [
+          "all",
+          "any",
+          "len",
+          "range",
+          "set"
+        ]
+      },
+      {
+        "name": "sce88_mixed_prime_kernel_and_propagation_flow",
+        "versions": [
+          "V336"
+        ],
+        "start_line": 12888,
+        "end_line": 13087,
+        "args": [],
+        "docstring_first_2_lines": "V336 \u2014 Mixed-Prime Modular Graph Geometry, Exact Kernel Cardinality Formula |   |ker(T mod M)| = prod_p p^(sum_k c_{p,k}),",
+        "calls_sample": [
+          "Path",
+          "Random",
+          "_v336_ac3_difference_propagate",
+          "_v336_mixed_prime_kernel_formula",
+          "abs",
+          "add",
+          "all",
+          "any",
+          "append",
+          "choice",
+          "dumps",
+          "exists",
+          "len",
+          "list",
+          "max",
+          "open",
+          "perf_counter",
+          "randint",
+          "range",
+          "round"
+        ]
+      },
+      {
+        "name": "_v337_mat_mul_int",
+        "versions": [
+          "V337"
+        ],
+        "start_line": 13091,
+        "end_line": 13093,
+        "args": [
+          "A",
+          "B"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "len",
+          "range",
+          "sum"
+        ]
+      },
+      {
+        "name": "_v337_mat_pow_int",
+        "versions": [
+          "V337"
+        ],
+        "start_line": 13096,
+        "end_line": 13106,
+        "args": [
+          "M",
+          "exp"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "_v337_mat_mul_int",
+          "len",
+          "range"
+        ]
+      },
+      {
+        "name": "_v337_ac_cycle_survives",
+        "versions": [
+          "V337"
+        ],
+        "start_line": 13109,
+        "end_line": 13127,
+        "args": [
+          "d",
+          "mats"
+        ],
+        "docstring_first_2_lines": "Run local arc consistency (AC-3) on a cycle of 0/1 relation matrices M_0..M_{n-1}. Returns True if all domains non-empty.",
+        "calls_sample": [
+          "all",
+          "any",
+          "len",
+          "range",
+          "set"
+        ]
+      },
+      {
+        "name": "_v337_perm_comp",
+        "versions": [
+          "V337"
+        ],
+        "start_line": 13130,
+        "end_line": 13132,
+        "args": [
+          "p",
+          "q"
+        ],
+        "docstring_first_2_lines": "Apply q then p: (p o q)(x) = p[q[x]].",
+        "calls_sample": [
+          "len",
+          "range",
+          "tuple"
+        ]
+      },
+      {
+        "name": "_v337_perm_inv",
+        "versions": [
+          "V337"
+        ],
+        "start_line": 13135,
+        "end_line": 13139,
+        "args": [
+          "p"
+        ],
+        "docstring_first_2_lines": "",
+        "calls_sample": [
+          "enumerate",
+          "len",
+          "tuple"
+        ]
+      },
+      {
+        "name": "sce88_cycle_trace_holonomy_and_k4_boundary_flow",
+        "versions": [
+          "V337"
+        ],
+        "start_line": 13142,
+        "end_line": 13335,
+        "args": [],
+        "docstring_first_2_lines": "V337 \u2014 Ordered Cycle Trace N = tr(M_1 ... M_n), Spanning-Tree Holonomy Fixed-Point Intersection | (connecting directly to V293-V294 holonomy & V298-V300 separator rank),",
+        "calls_sample": [
+          "Path",
+          "Random",
+          "_iperms",
+          "_iprod",
+          "_v337_ac_cycle_survives",
+          "_v337_mat_mul_int",
+          "_v337_mat_pow_int",
+          "_v337_perm_comp",
+          "_v337_perm_inv",
+          "all",
+          "any",
+          "append",
+          "choice",
+          "dumps",
+          "exists",
+          "len",
+          "list",
+          "open",
+          "perf_counter",
+          "random"
+        ]
+      }
+    ]
+  },
+  "call_sites": {
+    "agent_evolve.py": {
+      "exists": true,
+      "line_count": 830,
+      "matching_lines": [
+        {
+          "lineno": 561,
+          "code": "import xova_research_math_engine as _xrme"
+        }
+      ]
+    },
+    "xova_converse.py": {
+      "exists": true,
+      "line_count": 689,
+      "matching_lines": [
+        {
+          "lineno": 387,
+          "code": "# through shared 2025-V337 mathematical discourse BEFORE rigid 1-line templates can hijack them."
+        },
+        {
+          "lineno": 394,
+          "code": "any(k in t for k in (\"closure\", \"lucas\", \"v286\", \"v332\", \"v335\", \"v336\", \"v337\", \"v260\", \"selfmodel\", \"self model\", \"agent-09\", \"sce-88\", \"ternary\", \"rff\"))"
+        },
+        {
+          "lineno": 429,
+          "code": "if _ot and any(k in t for k in (\"selfmodel\", \"self model\", \"agent-09\", \"memory graph\", \"v286\", \"v332\", \"v335\", \"v336\", \"v337\", \"v260\", \"relationship\", \"connect\""
+        },
+        {
+          "lineno": 439,
+          "code": "if any(k in t for k in (\"memory graph\", \"v286\", \"v332\", \"v335\", \"v336\", \"v337\", \"v260\", \"relationship\", \"connect\")):"
+        },
+        {
+          "lineno": 478,
+          "code": "if any(k in t for k in (\"memory graph\", \"v286\", \"v332\", \"v335\", \"v336\", \"v337\", \"relationship\", \"connect\")):"
+        },
+        {
+          "lineno": 574,
+          "code": "r\"across\\s+(?:your|all|the)\\s+(?:88|v\\d+|versions?|body|mathematics)|v260\\s*[-\\u2013]\\s*v337)\\b\", t"
+        },
+        {
+          "lineno": 611,
+          "code": "import xova_research_math_engine as _xrme_v290"
+        }
+      ]
+    },
+    "sce88_88station_telemetry.py": {
+      "exists": true,
+      "line_count": 472,
+      "matching_lines": [
+        {
+          "lineno": 253,
+          "code": "\"V286->V332->V336->V337: H'=UH, t'=U^(-T)t, SNF(B)=SNF(UB), tr(UMU^-1)=tr(M)\","
+        },
+        {
+          "lineno": 257,
+          "code": "\"memory_refs\": [\"context_broker.json:xova.lucas_phase\", \"xova_research_math_engine.py (V260-V337)\"],"
+        },
+        {
+          "lineno": 434,
+          "code": "{\"from\": \"V286\", \"to\": \"V337\", \"law\": \"Unimodular conjugation M'=UMU^-1 preserves ordered cycle trace tr(M1..Mk) (40/40, nc breaks)\"},"
+        },
+        {
+          "lineno": 435,
+          "code": "{\"from\": \"V332+V336\", \"to\": \"V337\", \"law\": \"Mixed-prime Z/6Z=Z/2ZxZ/3Z local consistency with empty global Fix(H1) cap Fix(H2)\"},"
+        }
+      ]
+    },
+    "xova_worker_math_gate.py": {
+      "exists": true,
+      "line_count": 1336,
+      "matching_lines": []
+    },
+    "xova_pursue.py": {
+      "exists": true,
+      "line_count": 388,
+      "matching_lines": [
+        {
+          "lineno": 100,
+          "code": "_dp = _ae258.develop_and_verify_structure(\"research\", \"p_vs_np_math\", _r_gaps, _ae258._read_broker())"
+        },
+        {
+          "lineno": 272,
+          "code": "_dp = _ae258.develop_and_verify_structure(\"research\", \"p_vs_np_math\", _r_gaps, _ae258._read_broker())"
+        }
+      ]
+    }
+  },
+  "v337_decision_chain_forensics": {
+    "ledger": "sce88_decision_chain.jsonl",
+    "total_bytes": 375657893,
+    "bytes_inspected": 3000000,
+    "total_lines_inspected": 1090,
+    "lines_containing_v337": 430,
+    "total_raw_v337_mentions": 430,
+    "distinct_step_ids": 0,
+    "distinct_timestamps": 430,
+    "time_span_aest": "2026-12-14 23:35:04 AEST -> 2026-12-16 05:19:25 AEST",
+    "actors": {
+      "jarvis": 215,
+      "xova": 215
+    },
+    "decision_trits": {
+      "verdict=HOLD": 296,
+      "verdict=ALLOW": 134
+    },
+    "json_key_paths_containing_v337": {
+      "proposal_head(str)": 430
+    },
+    "unique_v337_value_hashes_count": 1,
+    "interpretation": "REPEATED_CACHED_METADATA_OR_KEY_REFERENCE"
+  }
+}
