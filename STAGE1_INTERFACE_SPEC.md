@@ -1,66 +1,53 @@
-# STAGE 1 INTERFACE SPECIFICATION (PROPOSAL — NOT DEPLOYED)
+# STAGE 1 INTERFACE SPECIFICATION — AMENDED (v1.1, OFFLINE-VERIFIED, NOT DEPLOYED)
 
 > **Anchor:** `Xova is SCE-88, down through all the one-bit models of your maths.`
-> **Date:** `2026-12-16 05:21 AEST` (UTC+10)
-> **Status:** **INTERFACE SPECIFICATION ONLY — ZERO DEPLOYMENT, ZERO PRODUCTION MODIFICATIONS.**
+> **Date:** `2026-12-16 05:27 AEST` (UTC+10)
+> **Status:** **OFFLINE IMPLEMENTATION VERIFIED (`7/7` TESTS PASSED) — HELD PENDING COMMANDER X DEPLOYMENT APPROVAL.**
 > **Constitutional Laws:** Zero LLMs (`DEC-12`), Zero Artificial Limitations (`DEC-09`), Add-Only, Preserve existing ternary SCE-88 decision chain, Preserve `xova_research_math_engine.py`, Preserve Xova/Jarvis/Azmuth untouched.
 
 ---
 
-## 1. Non-Duplication Contract
+## 1. Non-Duplication & Proof Independence Contract (Amendment 2)
 - **Reuse untouched:** `xova_research_math_engine.py` (`V260–V337`, `verify_3sat_unsat_cert`, `verify_f3_unsat_cert`), `xova_math_bridge.py` (`her_health`, WormCipher V2), `sce88_closure.py`, `xova_v338_odd_core_antitone.py`.
-- **Add strictly beside them (2 new add-only modules, zero edits to existing code in Stage 1):**
-  1. `xova_proof_dag_verifier.py` — exact promoted copy of Stage 0's `verify_proof_dag.py` (`v1.1.0`, zero solver imports, `20/20` tamper-tested) extended with adapter wrappers that can also dispatch `verify_3sat_unsat_cert` and `verify_f3_unsat_cert` under the same unified `INTEGRITY_FAILURE` / `LOGICAL_VERIFICATION_FAILURE` / `VALID_REFUTATION` contract.
-  2. `xova_epistemic_proof_store.py` — content-addressed immutable proof store (`objects/<sha256>.json`) + append-only WormCipher-chained epistemic index (`xova_epistemic_claims.jsonl`), strictly NEVER unlinking or truncating persistent indices.
+- **Standalone zero-trust replay process:** `src/verify_proof_dag.py` (`v1.1.0`, `SHA-256: 1496379b...`) remains **100% standalone** with ZERO imports from `xova_research_math_engine.py` or any solver. Any future dispatch to `RME` verifiers (`verify_3sat_unsat_cert`, `verify_f3_unsat_cert`) stays behind a separate adapter boundary, NEVER inside the independent replay process.
+- **Full 64-hex SHA-256 `claim_id`:** Bound cryptographically via `compute_claim_id(claim_statement, input_sha256, scope_assumptions)`.
 
 ---
 
-## 2. Five-Field Epistemic Record Schema (Preserving Ternary Decision Chain)
+## 2. Five Orthogonal Fields — `TIMEOUT` Strictly Removed from `claim_status` (Amendment 1)
 
-Every stored claim/derivation record separates **five orthogonal fields** (per GPT's architectural amendment):
-```json
-{
-  "schema_version": "xova-epistemic-claim-1.0",
-  "claim_id": "clm-<sha256_16>",
-  "ts": 1797362000.0,
-  "worm_prev_hash": "<prev_sha256>",
-  "claim_status": "PROVEN | OBSERVED | INFERRED | UNKNOWN | REFUTED | TIMEOUT",
-  "evidence_origin": "INDEPENDENTLY_VERIFIED | LOCALLY_OBSERVED | HISTORICALLY_REPORTED | DERIVED",
-  "execution_status": "COMPLETED | COMPLETED_FIXED_POINT | TIMEOUT | MEM_CAP | ERROR",
-  "verification_status": "VALID_REFUTATION | VALID_WITNESS | UNVERIFIED | INTEGRITY_FAILURE | LOGICAL_VERIFICATION_FAILURE",
-  "decision_trit": 0,
-  "hidden_zero": {
-    "P": 1,
-    "N": 0,
-    "D": 1,
-    "S": 1,
-    "positive_evidence_ids": ["ev-..."],
-    "negative_evidence_ids": []
-  },
-  "proof_id": "<full_64_hex_sha256_or_null>",
-  "proof_support_axiom_ids": [],
-  "counterfactually_necessary_axiom_ids": [],
-  "scope_assumptions": {"environment": "isolated_math", "epoch_hash": "<sha256_16>"}
-}
-```
+| Field | Allowed Values |
+|---|---|
+| **`claim_status`** | `PROVEN`, `OBSERVED`, `INFERRED`, `UNKNOWN`, `REFUTED` *(NO `TIMEOUT`!)* |
+| **`evidence_origin`** | `INDEPENDENTLY_VERIFIED`, `LOCALLY_OBSERVED`, `HISTORICALLY_REPORTED`, `DERIVED` |
+| **`execution_status`** | `COMPLETED`, `COMPLETED_FIXED_POINT`, `TIMEOUT`, `MEM_CAP`, `ERROR` |
+| **`verification_status`** | `VALID_REFUTATION`, `VALID_WITNESS`, `OBSERVATION_VERIFIED`, `UNVERIFIED`, `INTEGRITY_FAILURE`, `LOGICAL_VERIFICATION_FAILURE` |
+| **`decision_trit`** | `-1`, `0`, `+1` *(existing SCE-88 ternary chain preserved untouched)* |
 
-### Hard Invariants Enforced by `xova_epistemic_proof_store.py`
-1. `UNKNOWN` and `TIMEOUT` can **NEVER** coerce to `REFUTED` or `PROVEN`.
-2. `INTEGRITY_FAILURE` or `LOGICAL_VERIFICATION_FAILURE` yields `INVALID` — **NEVER** flips the claim to the opposite truth value.
-3. `decision_trit` remains strictly `{-1, 0, +1}` and is NEVER mutated by unverified claims.
-4. `proof_support_axiom_ids` (leaves present in a proof DAG) are strictly separated from `counterfactually_necessary_axiom_ids` (leaves proven necessary by negative-control deletion).
-5. Cross-platform hashing records BOTH `raw_bytes_sha256` and `canonical_json_sha256`.
+### Hard Invariants Enforced in `src/xova_epistemic_proof_store.py`
+1. `TIMEOUT` passed to `claim_status` raises `ValueError` immediately.
+2. **Non-Overwrite Invariant:** An interrupted run (`TIMEOUT`, `MEM_CAP`, `ERROR`) can **NEVER** overwrite an existing verified conclusion (`PROVEN`, `REFUTED`, `OBSERVED`), its `proof_id`, its `hidden_zero` evidence IDs, or its proven `counterfactually_necessary_axiom_ids`.
+3. Failed verification (`INTEGRITY_FAILURE` or `LOGICAL_VERIFICATION_FAILURE`) can **NEVER** establish `PROVEN`, `REFUTED`, or the opposite claim.
+4. Individual `positive_evidence_ids` and `negative_evidence_ids` are always retained behind Hidden-Zero `(P, N, D, S)`.
 
 ---
 
-## 3. Read-Only Query API (Answering GPT's Four Questions)
-- `what_do_i_know(topic_filter=None)` -> returns active claims where `claim_status in ("PROVEN", "OBSERVED")` with `verification_status` and `evidence_origin`.
-- `how_do_i_know(claim_id, replay=True)` -> loads `proof_id` from `objects/<sha256>.json`, runs `xova_proof_dag_verifier.py` in a fresh subprocess, returns live replay result + `proof_support_axiom_ids`.
-- `what_contradicts(claim_id)` -> returns linked `REFUTED` proofs and Hidden-Zero opposing `negative_evidence_ids` where `P > 0 and N > 0`.
-- `what_would_change(claim_id)` -> returns `counterfactually_necessary_axiom_ids` (if proven) or `proof_support_axiom_ids` (explicitly labeled as *support dependencies*, not yet proven minimal) + `scope_assumptions`.
+## 3. Observation Evidence Without a Mathematical DAG (Amendment 3)
+- `store_observation_evidence(source_identity, observed_payload, scope, verification_method, observed_ts)` persists an immutable content-addressed JSON object (`observation_objects/<evidence_id>.json`) with `content_sha256`.
+- `how_do_i_know(claim_id, replay=True)` automatically dispatches to:
+  1. `PROOF_DAG` -> fresh-subprocess zero-trust replay via `verify_proof_dag.py` (`v1.1.0`).
+  2. `OBSERVATION_EVIDENCE` -> retrieves stored observation object(s) and verifies both `evidence_id` and `content_sha256` integrity.
+  3. `NONE_UNVERIFIED` -> honestly reports unverified/unknown status.
 
 ---
 
-## 4. Approval & Rollback Gate
-- **Pre-Stage-1 Gate:** Explicit approval from Commander X after GPT's independent review of this spec and Option A alignment.
-- **Stage 1 Deployment Footprint:** Strictly 2 new add-only files + isolated unit/tamper/restart test run. Zero edits to existing running daemons, zero service restarts, instant rollback by simply not importing the 2 new files.
+## 4. Eight-Stage Execution Provenance Lifecycle (Amendment 4)
+Every provenance record carries a unique `execution_id`, positive `evidence_ref`, `actor`, `target_module`, `ts`, and one of 8 stages:
+`PROPOSED` -> `REFERENCED` -> `EXECUTED` -> `RESULT_PRODUCED` -> `RESULT_VERIFIED` -> `RESULT_CONSUMED` -> `DECISION_INFLUENCED` -> `LEARNING_UPDATED`.
+- Repeated `REFERENCED` metadata (tested at `430` repeats with `1` hash) **NEVER** implies `EXECUTED` (`confirmed_executed == False`, `distinct EXECUTED == 0`).
+
+---
+
+## 5. Historical Provenance Note (Amendment 6)
+- GPT's historical `V310` script explicitly uses an experimental `TEST` alphabet — it is **NOT** classified as equivalent to Adam's grounded 26-symbol A–Z alphabet (`sce88_az_delta_possibility_map_flow`, `RME L5812–6513`) without direct mathematical comparison.
+- `V322` remains unidentified across `xova_research_math_engine.py` and all `990` AOOSTAR plugins.

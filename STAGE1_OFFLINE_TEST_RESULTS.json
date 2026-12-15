@@ -1,0 +1,87 @@
+{
+  "schema_version": "stage1-offline-test-results-1.0",
+  "tests": {
+    "01_zero_import_side_effects": {
+      "passed": true,
+      "files_created": 0
+    },
+    "02_epistemic_separation_and_no_timeout_overwrite": {
+      "passed": true,
+      "timeout_rejected_in_claim_status": true,
+      "deduplicated": true,
+      "preserved_claim_status": "REFUTED",
+      "recorded_execution_status": "TIMEOUT"
+    },
+    "03_four_questions_proof_dag_replay": {
+      "passed": true,
+      "q1_count": 1,
+      "q2_replay_valid": true,
+      "q2_steps_replayed": 134,
+      "q4_necessary_axioms": 20
+    },
+    "04_observation_evidence_and_hidden_zero_conflict": {
+      "passed": true,
+      "evidence_type": "OBSERVATION_EVIDENCE",
+      "obs_integrity_ok": true,
+      "hidden_zero": {
+        "P": 1,
+        "N": 1,
+        "D": 0,
+        "S": 2
+      }
+    },
+    "05_430_referenced_metadata_never_implies_executed": {
+      "passed": true,
+      "before_real_exec": {
+        "DECISION_INFLUENCED": 0,
+        "EXECUTED": 0,
+        "LEARNING_UPDATED": 0,
+        "PROPOSED": 0,
+        "REFERENCED": 1,
+        "RESULT_CONSUMED": 0,
+        "RESULT_PRODUCED": 0,
+        "RESULT_VERIFIED": 0
+      },
+      "after_real_exec": {
+        "DECISION_INFLUENCED": 0,
+        "EXECUTED": 1,
+        "LEARNING_UPDATED": 0,
+        "PROPOSED": 0,
+        "REFERENCED": 1,
+        "RESULT_CONSUMED": 0,
+        "RESULT_PRODUCED": 0,
+        "RESULT_VERIFIED": 0
+      }
+    },
+    "06_concurrent_xova_jarvis_writers": {
+      "passed": true,
+      "xova_rc": 0,
+      "jarvis_rc": 0,
+      "claims_chain": {
+        "exists": true,
+        "valid_lines": 40,
+        "corrupt_lines": 0,
+        "chain_ok": true
+      },
+      "provenance_chain": {
+        "exists": true,
+        "valid_lines": 40,
+        "corrupt_lines": 0,
+        "chain_ok": true
+      }
+    },
+    "07_interrupted_write_restart_and_reconstruction": {
+      "passed": true,
+      "chain_after_crash": {
+        "exists": true,
+        "valid_lines": 3,
+        "corrupt_lines": 1,
+        "chain_ok": true
+      },
+      "rebuilt_proofs_count": 1
+    }
+  },
+  "all_passed": true,
+  "total_tests": 7,
+  "elapsed_s": 9.7603
+}
