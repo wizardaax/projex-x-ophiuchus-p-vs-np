@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0",
+  "generated_at_aest": "2026-12-16 04:58 AEST",
+  "baseline_commit": "5313565",
+  "repo_url": "https://github.com/wizardaax/projex-x-ophiuchus-p-vs-np",
+  "verified_local_and_external_artifacts": [
+    {
+      "id": "EV-01",
+      "label": "Original Research Archive Zip",
+      "path": "D:\\Downloads\\Projex_X_Neon_NP.zip",
+      "sha256": "e7d93f9cf303355db0184d4ca3781c6334d95880e1383a58989ba3d7b8bdddd7",
+      "status": "VERIFIED",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "EV-02",
+      "label": "Rampone G64 Official arXiv Source Tarball (arXiv:2608.23652)",
+      "path": "D:\\projex-x-ophiuchus-p-vs-np\\external\\rampone_2608_23652\\source.tar.gz",
+      "sha256": "76b80ec7de840e9d637686868276b16c37381b4caca8ef4eaea7e30a311e2d66",
+      "status": "VERIFIED",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "EV-03",
+      "label": "Rampone G64 Official Verification Script (anc/verify_G64.py)",
+      "path": "D:\\projex-x-ophiuchus-p-vs-np\\external\\rampone_2608_23652\\anc\\verify_G64.py",
+      "sha256": "3280827092808f66a0670f793540a5fe96f087990fd7b5c83c13e825a7223372",
+      "status": "VERIFIED",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "EV-04",
+      "label": "Neon Full Conversation Transcript (pre- & post-compaction)",
+      "path": "C:\\Users\\adz_7\\.gemini\\antigravity-cli\\brain\\8285b199-5fbf-4aa3-a69d-2bd65c16c044\\.system_generated\\logs\\transcript.jsonl",
+      "bytes": 1100859,
+      "status": "VERIFIED",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "EV-05",
+      "label": "Ophiuchus Dynamic PC_d Results (Grotzsch PC_3 UNSAT + 134-step DAG, Brinkmann C5+PC_3 5/5 UNSAT, G64 PC_3)",
+      "path": "D:\\projex-x-ophiuchus-p-vs-np\\results\\dynamic_pc_gf3_lab.json",
+      "commit": "5313565",
+      "status": "VERIFIED",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "EV-06",
+      "label": "Ophiuchus Global GF(3) Cycle-Space & Macaulay Results (G64 rank=89/89, ker=63=gradients, C6 cross 11/11 UNKNOWN)",
+      "path": "D:\\projex-x-ophiuchus-p-vs-np\\results\\global_ternary_gf3_macaulay_lab.json",
+      "commit": "fc6f9d2",
+      "status": "VERIFIED",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "EV-07",
+      "label": "Ophiuchus Full-Matrix C4 Nullity Theorem & SG(10,4) Replay Results",
+      "path": "D:\\projex-x-ophiuchus-p-vs-np\\results\\nullity_and_p3_only_lab.json",
+      "commit": "72454d2",
+      "status": "VERIFIED",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "EV-08",
+      "label": "Ophiuchus Rampone G64 Combined Pipeline & Winding Theorem Results",
+      "path": "D:\\projex-x-ophiuchus-p-vs-np\\results\\rampone_g64_and_unified_lab.json",
+      "commit": "72454d2",
+      "status": "VERIFIED",
+      "fact_pentagon": 1
+    }
+  ],
+  "live_aoostar_readonly_observations": [
+    {
+      "id": "AO-01",
+      "path": "\\\\192.168.0.89\\xova_plugins",
+      "observed": "990 .py plugins total; includes xova_math_bridge.py (161,250 B), xova_worker_math_gate.py (67,021 B), xova_continuous_worker.py (54,510 B), xova_pursue.py (21,206 B), memory_graph_builder.py (25,509 B), sce88_closure.py (8,999 B), xova_v262..v292 (26 files), and xova_v338_odd_core_antitone.py (16,377 B, deployed 2026-12-16 03:02 AEST, unwired).",
+      "timestamp_aest": "2026-12-16 04:54 AEST",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "AO-02",
+      "path": "\\\\192.168.0.89\\xova_memory\\context_broker.json",
+      "observed": "59 live broker slots; SCE-88 closure=True (+1 across all 4 domains).",
+      "timestamp_aest": "2026-12-16 04:54 AEST",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "AO-03",
+      "path": "\\\\192.168.0.89\\xova_memory\\autonomous_work_ledger.jsonl",
+      "observed": "Active step 20585 alternating xova/jarvis with 0 LLM calls, WormCipher chain step 27485 (bound=True), avg_coh=0.6889, 88cells(math=28,tel=28,ops=32,fail=0,fb_trit=1), dynamic_agents=6/13.",
+      "timestamp_aest": "2026-12-16 04:54 AEST",
+      "fact_pentagon": 1
+    },
+    {
+      "id": "AO-04",
+      "path": "\\\\192.168.0.89\\xova_memory",
+      "observed": "Live active files: xova_run_audit.jsonl (4.16 GB), sce88_decision_chain.jsonl (375 MB), mesh_feed.jsonl (204 MB), memory_graph.json (72.9 MB), worker_math_gate_chain.jsonl (57.7 MB), sce88_outcome_learning.jsonl (6.97 MB), evolution_engine_state.json (phase 248, 34,723 obs, 8,397 applied).",
+      "timestamp_aest": "2026-12-16 04:54 AEST",
+      "fact_pentagon": 1
+    }
+  ],
+  "missing_or_inaccessible_records": [
+    {
+      "id": "GAP-01",
+      "item": "GPT's private ChatGPT conversation history",
+      "reason": "Not accessible from Nitro/Antigravity; only Commander X's pasted excerpts were visible to Neon.",
+      "reconciliation_needed": "GPT to cross-check any pre-Dec-16 derivations not present in Projex_X_Neon_NP.zip."
+    },
+    {
+      "id": "GAP-02",
+      "item": "Standalone V293 through V337 Python source files",
+      "reason": "Verified absent from \\\\192.168.0.89\\xova_plugins (jumps from xova_v292 to xova_v338) and absent from Codex 2026-12-10/12 folders.",
+      "reconciliation_needed": "Verify whether original scripts live in GPT session artifacts or another archive before Stage 1."
+    },
+    {
+      "id": "GAP-03",
+      "item": "Direct source reads of /home/adam/github/wizardaax/{ziltrix-sch-core,Sigma94,Snell-Vern-Hybrid-Drive-Matrix,recursive-field-math-pro} and /home/adam/azmuth",
+      "reason": "Not mounted via Nitro Samba shares (only xova_plugins and xova_memory are mounted); avoided SSH mutation/probing during read-only review.",
+      "reconciliation_needed": "Imports and equations verified indirectly via xova_math_bridge.py and sce88_collective_cognition.py."
+    }
+  ],
+  "open_unresolved_claims": [
+    {
+      "claim": "P3-FIXPOINT is individually indispensable to (C4 + C5 + P3)",
+      "fact_pentagon": 0,
+      "evidence": "0 P3-only witnesses found across 682 random UNSAT graphs (n=10..14); all 19 C4-miss P3-UNSAT cases were also caught by C5."
+    },
+    {
+      "claim": "Bounded-degree or hybrid polynomial detection of Rampone G64 UNSAT",
+      "fact_pentagon": 0,
+      "evidence": "G64 defeats P1, P2, P3, C4, C5, AC-3, SAC, C6 shared+cross (11/11), unanchored PC_3 (0 degree falls), and C6-anchored PC_3 (15-35 degree falls, stalls UNKNOWN)."
+    },
+    {
+      "claim": "P = NP or P != NP",
+      "fact_pentagon": 0,
+      "evidence": "Unresolved; no claim made."
+    }
+  ]
+}
