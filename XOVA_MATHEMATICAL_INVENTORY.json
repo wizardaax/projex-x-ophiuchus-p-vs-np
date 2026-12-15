@@ -1,0 +1,1422 @@
+{
+  "schema_version": "xova-math-inventory-1.0",
+  "generated_at_aest": "2026-12-16 05:09 AEST",
+  "mode": "READ_ONLY_STATIC_AST_AND_TAIL_SCAN_ZERO_EXECUTION",
+  "total_plugins_scanned_on_host": 990,
+  "target_math_plugins_audited": 26,
+  "tag_counts": {
+    "DISCONNECTED": 21,
+    "IMPORTABLE": 26,
+    "PRESENT": 26,
+    "REGISTERED": 5,
+    "TESTED": 25
+  },
+  "generic_v2_v3_scanners_found": [],
+  "v293_v337_authorised_archive_search": {
+    "searched_roots_count": 4,
+    "filename_hits": []
+  },
+  "audit_seconds": 71.826,
+  "plugins": [
+    {
+      "filename": "xova_v262_combined_math_ops.py",
+      "module_name": "xova_v262_combined_math_ops",
+      "version": "V262",
+      "bytes": 11879,
+      "raw_bytes_sha256": "ef582890d5e784987f3fef21701c0d67966851fa5dc27ddfdb6e11ce2f747e79",
+      "lf_normalized_sha256": "ef582890d5e784987f3fef21701c0d67966851fa5dc27ddfdb6e11ce2f747e79",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v262_combined_math_ops.py \u2014 V262 Provenance-Separated Combined Mathematical",
+      "top_level_functions": [
+        "_sigma_eight_square",
+        "verify_eight_square_identity_4096",
+        "_rff_asym_score",
+        "exact_count_cut_factorized",
+        "solve_f2_parity_system"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "math",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "F_2",
+        "F_3",
+        "0.328",
+        "Lucas",
+        "RFF",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": true,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v263_tensor_crossing_engine.py",
+      "module_name": "xova_v263_tensor_crossing_engine",
+      "version": "V263",
+      "bytes": 18068,
+      "raw_bytes_sha256": "4fad63ccda6bfc1018969db1378221b7ebf39228029b192e29adf718602b2c9c",
+      "lf_normalized_sha256": "4fad63ccda6bfc1018969db1378221b7ebf39228029b192e29adf718602b2c9c",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v263_tensor_crossing_engine.py \u2014 V263 Multi-Level Recursive Tensor",
+      "top_level_functions": [
+        "_eps3",
+        "contract_ternary_crossing_grid",
+        "exact_tensor_contract_3sat"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "math",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "F_3",
+        "0.328",
+        "RFF",
+        "tensor",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": false,
+      "has_self_test_or_verify_fn": false,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": true,
+      "static_import_callers": [
+        "xova_v268_direct_lucas_and_topology.py",
+        "xova_v269_preconstruction_cancellation.py",
+        "xova_v271_adam_methodology_flow.py"
+      ],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [
+        "xova_v268_direct_lucas_and_topology.py",
+        "xova_v269_preconstruction_cancellation.py",
+        "xova_v271_adam_methodology_flow.py"
+      ],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "REGISTERED"
+      ]
+    },
+    {
+      "filename": "xova_v264_grouped_ternary_contraction.py",
+      "module_name": "xova_v264_grouped_ternary_contraction",
+      "version": "V264",
+      "bytes": 11563,
+      "raw_bytes_sha256": "5e28536a8d4edd33b60873e3fabcc63636359777d79cfd3a8d70c3e274d1ef8e",
+      "lf_normalized_sha256": "5e28536a8d4edd33b60873e3fabcc63636359777d79cfd3a8d70c3e274d1ef8e",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v264_grouped_ternary_contraction.py \u2014 V264 Grouped (lambda+1)-Operator",
+      "top_level_functions": [
+        "_eps3",
+        "grouped_rank_theorem_d3",
+        "contract_grouped_ternary_crossing"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "math",
+        "random",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "0.328",
+        "tensor",
+        "symmetry",
+        "ternary"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": false,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": true,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v265_recursive_contraction_audit.py",
+      "module_name": "xova_v265_recursive_contraction_audit",
+      "version": "V265",
+      "bytes": 5493,
+      "raw_bytes_sha256": "3077dd78d59612997ad93d3cf68bcdae17b8e968500095ca8d5d54da121b86f8",
+      "lf_normalized_sha256": "3077dd78d59612997ad93d3cf68bcdae17b8e968500095ca8d5d54da121b86f8",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v265_recursive_contraction_audit.py \u2014 V265 Complete Recursive",
+      "top_level_functions": [
+        "simulate_recursive_exponent",
+        "finite_internal_cost_audit",
+        "full_v265_audit"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "math",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "F_2",
+        "F_3",
+        "tensor",
+        "ternary"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": true,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v266_complete_network_contraction_test.py",
+      "module_name": "xova_v266_complete_network_contraction_test",
+      "version": "V266",
+      "bytes": 14986,
+      "raw_bytes_sha256": "fe7255a45d46c07c73cd863ea170347747819b504fd2b8bc5c2aef29d7e38d88",
+      "lf_normalized_sha256": "fe7255a45d46c07c73cd863ea170347747819b504fd2b8bc5c2aef29d7e38d88",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v266_complete_network_contraction_test.py \u2014 V266 Verification of:",
+      "top_level_functions": [
+        "_eps3",
+        "closed_form_Ar",
+        "direct_subset_Ar",
+        "verify_closed_form_Ar",
+        "verify_corrected_column_spectral_formula",
+        "test_complete_network_contraction_structured_vs_arbitrary"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "math",
+        "random",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "Lucas",
+        "annihilate",
+        "tensor",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v267_exact_tt_bond_audit.py",
+      "module_name": "xova_v267_exact_tt_bond_audit",
+      "version": "V267",
+      "bytes": 14481,
+      "raw_bytes_sha256": "0b09d0f18da090677528c469ef2310eadd6c7cd2c9018ef0323623b5d110180e",
+      "lf_normalized_sha256": "0b09d0f18da090677528c469ef2310eadd6c7cd2c9018ef0323623b5d110180e",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v267_exact_tt_bond_audit.py \u2014 V267 Correlated Tensor-Train (MPS) Exact",
+      "top_level_functions": [
+        "lucas_exact",
+        "verify_shifted_lucas_441",
+        "_make_correlated_tt",
+        "_exact_rank_q",
+        "_is_non_product_tt_lam2",
+        "contract_correlated_tt_poly",
+        "eval_lucas_functional_exact_zphi",
+        "exact_lossless_bond_audit",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "fractions",
+        "json",
+        "math",
+        "random",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "F_3",
+        "Lucas",
+        "RFF",
+        "annihilate",
+        "tensor",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [
+        "xova_v268_direct_lucas_and_topology.py"
+      ],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [
+        "xova_v268_direct_lucas_and_topology.py"
+      ],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "REGISTERED"
+      ]
+    },
+    {
+      "filename": "xova_v268_direct_lucas_and_topology.py",
+      "module_name": "xova_v268_direct_lucas_and_topology",
+      "version": "V268",
+      "bytes": 14025,
+      "raw_bytes_sha256": "a13aafb63718a218abf2f61dc37c39fc8b2a096ceab5d67eb661cf2482c30b34",
+      "lf_normalized_sha256": "a13aafb63718a218abf2f61dc37c39fc8b2a096ceab5d67eb661cf2482c30b34",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v268_direct_lucas_and_topology.py \u2014 V268 Direct Z[phi] Lucas Contraction",
+      "top_level_functions": [
+        "contract_direct_lucas_zphi",
+        "benchmark_direct_lucas_vs_full_poly",
+        "contract_scrambled_ternary_cycle_200",
+        "make_branching_tree_3sat",
+        "make_2d_ladder_mesh_3sat",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "math",
+        "random",
+        "sys",
+        "time",
+        "typing",
+        "xova_research_math_engine",
+        "xova_v263_tensor_crossing_engine",
+        "xova_v267_exact_tt_bond_audit"
+      ],
+      "mathematical_keywords": [
+        "Lucas",
+        "tensor",
+        "cycle",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": false,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [
+        "xova_v271_adam_methodology_flow.py"
+      ],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [
+        "xova_v271_adam_methodology_flow.py"
+      ],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "REGISTERED"
+      ]
+    },
+    {
+      "filename": "xova_v269_preconstruction_cancellation.py",
+      "module_name": "xova_v269_preconstruction_cancellation",
+      "version": "V269",
+      "bytes": 15051,
+      "raw_bytes_sha256": "3af273a11ab858f81de6611e92cd68bd9700f4fa7dbcc02177d30fc24d872a7d",
+      "lf_normalized_sha256": "3af273a11ab858f81de6611e92cd68bd9700f4fa7dbcc02177d30fc24d872a7d",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v269_preconstruction_cancellation.py \u2014 V269 Pre-Construction Exact",
+      "top_level_functions": [
+        "brute_count_3sat",
+        "preconstruct_cancel",
+        "split_components",
+        "naive_signed_clause_cancel",
+        "dag_preconstructed_signed_cancel",
+        "preconstructed_tensor_contract",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "time",
+        "typing",
+        "xova_research_math_engine",
+        "xova_v263_tensor_crossing_engine"
+      ],
+      "mathematical_keywords": [
+        "RFF",
+        "tensor",
+        "symmetry"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": false,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [
+        "xova_v271_adam_methodology_flow.py"
+      ],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [
+        "xova_v271_adam_methodology_flow.py"
+      ],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "REGISTERED"
+      ]
+    },
+    {
+      "filename": "xova_v270_quotient_and_openai_s56.py",
+      "module_name": "xova_v270_quotient_and_openai_s56",
+      "version": "V270",
+      "bytes": 14151,
+      "raw_bytes_sha256": "f45f4a92a7c452c8c450f67d400e5bffe5036b2f8004163ed21b2b19430388b6",
+      "lf_normalized_sha256": "f45f4a92a7c452c8c450f67d400e5bffe5036b2f8004163ed21b2b19430388b6",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v270_quotient_and_openai_s56.py \u2014 V270 Exact Balanced-Ternary F_3 Affine",
+      "top_level_functions": [
+        "verify_beigel_tarui_eq53",
+        "demo_openai_s6_nonlinear_parity_vs_linear",
+        "f3_affine_quotient_parameterize",
+        "eval_nonlinear_f3_constraints",
+        "count_mixed_f3_direct",
+        "count_mixed_f3_quotient",
+        "run_18_f3_quotient_suite"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "math",
+        "random",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "F_2",
+        "F_3",
+        "quotient",
+        "tensor",
+        "ternary"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": true,
+      "static_import_callers": [
+        "xova_v271_adam_methodology_flow.py"
+      ],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [
+        "xova_v271_adam_methodology_flow.py"
+      ],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "REGISTERED"
+      ]
+    },
+    {
+      "filename": "xova_v271_adam_methodology_flow.py",
+      "module_name": "xova_v271_adam_methodology_flow",
+      "version": "V271",
+      "bytes": 7853,
+      "raw_bytes_sha256": "64a6d2ae4481bca8a26b4f1134dc7563a97a53f532c213d270a5b2aed282f632",
+      "lf_normalized_sha256": "64a6d2ae4481bca8a26b4f1134dc7563a97a53f532c213d270a5b2aed282f632",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v271_adam_methodology_flow.py \u2014 V271 Unified 4-Atom Continuous Flow Engine",
+      "top_level_functions": [
+        "_atom2_counting_contradiction",
+        "unified_4atom_flow_cnf",
+        "run_unified_flow_suite"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "sys",
+        "time",
+        "typing",
+        "xova_research_math_engine",
+        "xova_v263_tensor_crossing_engine",
+        "xova_v268_direct_lucas_and_topology",
+        "xova_v269_preconstruction_cancellation",
+        "xova_v270_quotient_and_openai_s56"
+      ],
+      "mathematical_keywords": [
+        "F_2",
+        "F_3",
+        "Lucas",
+        "RFF",
+        "quotient",
+        "annihilate",
+        "tensor",
+        "symmetry"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": false,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": true,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v272_sum_product_axioms.py",
+      "module_name": "xova_v272_sum_product_axioms",
+      "version": "V272",
+      "bytes": 14147,
+      "raw_bytes_sha256": "d04ae714a50caaff9fbfb9086e61eea678df6471019f415699088b9071086c25",
+      "lf_normalized_sha256": "d04ae714a50caaff9fbfb9086e61eea678df6471019f415699088b9071086c25",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v272_sum_product_axioms.py \u2014 V272 Fundamental Sum-Product Conservation:",
+      "top_level_functions": [
+        "verify_opposing_addition_100_formulas",
+        "verify_ternary_sum_product_law",
+        "emergent_sum_product_eval",
+        "demo_emergent_behavior"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "random",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "F_2",
+        "F_3",
+        "quotient",
+        "annihilate",
+        "sum-product",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v273_symmetry_discovery_engine.py",
+      "module_name": "xova_v273_symmetry_discovery_engine",
+      "version": "V273",
+      "bytes": 10631,
+      "raw_bytes_sha256": "99760c3764f4ea7111bb25a75e4c029ab2ce3890bf4a8333ca179c595d79eaf0",
+      "lf_normalized_sha256": "99760c3764f4ea7111bb25a75e4c029ab2ce3890bf4a8333ca179c595d79eaf0",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v273_symmetry_discovery_engine.py \u2014 V273 Automatic Symmetry &",
+      "top_level_functions": [
+        "discover_reflection_symmetry_cnf",
+        "discover_ternary_reflection_symmetry",
+        "discover_permutation_orbits_and_count",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "json",
+        "math",
+        "random",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "F_3",
+        "Lucas",
+        "RFF",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": false,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v274_sym_antisym_decomposition.py",
+      "module_name": "xova_v274_sym_antisym_decomposition",
+      "version": "V274",
+      "bytes": 19313,
+      "raw_bytes_sha256": "b8c3069deb6d94b1be74a20a99d51370ed99c7993fb179775c7069f27e831c70",
+      "lf_normalized_sha256": "b8c3069deb6d94b1be74a20a99d51370ed99c7993fb179775c7069f27e831c70",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V274 \u2014 UNIVERSAL SYMMETRIC-ANTISYMMETRIC DECOMPOSITION & PARTIAL-SYMMETRY CONSERVATION",
+      "top_level_functions": [
+        "verify_cross_equation_decomposition",
+        "_clause_sat_bool",
+        "_neg_clause_bool",
+        "_canon_clause_bool",
+        "generate_partial_sym_bool_cnf",
+        "split_sym_asym_bool",
+        "eval_bool_exhaustive_vs_partial_sym",
+        "run_bool_partial_symmetry_sweep",
+        "_tern_clause_sat",
+        "_neg_tern_clause",
+        "run_ternary_partial_symmetry_verification",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "cmath",
+        "datetime",
+        "json",
+        "math",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "Lucas",
+        "RFF",
+        "annihilate",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v275_symmetry_interactions.py",
+      "module_name": "xova_v275_symmetry_interactions",
+      "version": "V275",
+      "bytes": 13625,
+      "raw_bytes_sha256": "a339bf241200d8f2a9c1045f537a9582f0ce79de53cc1ef0b048be915325b4a4",
+      "lf_normalized_sha256": "a339bf241200d8f2a9c1045f537a9582f0ce79de53cc1ef0b048be915325b4a4",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V275 \u2014 CROSS-EQUATION SYMMETRY INTERACTION ALGEBRA, CORRECTED 4-SECTOR ZILTRIT",
+      "top_level_functions": [
+        "sa_decompose",
+        "verify_product_law",
+        "ziltrit_flip",
+        "verify_ziltrit_4sector",
+        "verify_cross_equation_products",
+        "verify_recursive_symmetry_flow",
+        "measure_rff_and_snell_asymmetry",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "cmath",
+        "datetime",
+        "json",
+        "math",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "Lucas",
+        "RFF",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v276_quadratic_algebra_and_32_8_recovery.py",
+      "module_name": "xova_v276_quadratic_algebra_and_32_8_recovery",
+      "version": "V276",
+      "bytes": 6586,
+      "raw_bytes_sha256": "33459a0bfacbf0d76d2edb8c6fc153210990a0a4350a33ddbbf1efa978714fc4",
+      "lf_normalized_sha256": "33459a0bfacbf0d76d2edb8c6fc153210990a0a4350a33ddbbf1efa978714fc4",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V276 \u2014 UNIVERSAL QUADRATIC SYMMETRY ALGEBRA (z = S + A*u, u^2 = d)",
+      "top_level_functions": [
+        "qmul",
+        "qnorm",
+        "verify_quadratic_algebra",
+        "verify_riemann_tau_first_100",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "datetime",
+        "json",
+        "math",
+        "os",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "Lucas",
+        "RFF",
+        "torsion",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v277_cayley_torsion_unification.py",
+      "module_name": "xova_v277_cayley_torsion_unification",
+      "version": "V277",
+      "bytes": 7865,
+      "raw_bytes_sha256": "398351b9ace6895cd48cac5baac9c792b6c17516b0348de1c8fd3b887a24314f",
+      "lf_normalized_sha256": "398351b9ace6895cd48cac5baac9c792b6c17516b0348de1c8fd3b887a24314f",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V277 \u2014 UNIVERSAL CAYLEY MAP, RIEMANN TORSION tau(g) = A(g)/2,",
+      "top_level_functions": [
+        "cayley_SA",
+        "qmul",
+        "qnorm",
+        "verify_universal_cayley_exact",
+        "verify_riemann_zeros_exact_cayley",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "datetime",
+        "fractions",
+        "json",
+        "os",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "Cayley",
+        "torsion",
+        "symmetry",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v278_variance_03_unified_flow.py",
+      "module_name": "xova_v278_variance_03_unified_flow",
+      "version": "V278",
+      "bytes": 11036,
+      "raw_bytes_sha256": "dff53170b854ffee01a22fb6e5a3b1bc27cd619054aed7c5802a773b26a183f7",
+      "lf_normalized_sha256": "dff53170b854ffee01a22fb6e5a3b1bc27cd619054aed7c5802a773b26a183f7",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V278 \u2014 UNIFIED 0.3-VARIANCE ANALYSIS ACROSS ALL QUADRATIC ALGEBRAS,",
+      "top_level_functions": [
+        "qmul",
+        "qnorm",
+        "cayley_SA",
+        "analyze_quadratic_stability_cone",
+        "analyze_cayley_under_03_variance",
+        "analyze_periodic_lock_breaking",
+        "_sa_decompose_exact",
+        "analyze_recursive_03_flow",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "datetime",
+        "fractions",
+        "json",
+        "math",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "RFF",
+        "Cayley",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": false,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v280_unified_symmetry_flow_engine.py",
+      "module_name": "xova_v280_unified_symmetry_flow_engine",
+      "version": "V280",
+      "bytes": 10484,
+      "raw_bytes_sha256": "d92832f8752ab47478048cdac31ce552c4db9306943e43e8f6780b7845ff5015",
+      "lf_normalized_sha256": "d92832f8752ab47478048cdac31ce552c4db9306943e43e8f6780b7845ff5015",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V280 \u2014 UNIFIED SYMMETRY FLOW ENGINE:",
+      "top_level_functions": [
+        "_variance",
+        "verify_3k_minus_02_and_anchor_plot",
+        "verify_cayley_on_3k_minus_02",
+        "_bool_clause_sat",
+        "_neg_bool_clause",
+        "run_merged_symmetry_counting_flow",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "datetime",
+        "fractions",
+        "json",
+        "math",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "RFF",
+        "Cayley",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v281_auto_symmetry_transform_and_invariance.py",
+      "module_name": "xova_v281_auto_symmetry_transform_and_invariance",
+      "version": "V281",
+      "bytes": 21195,
+      "raw_bytes_sha256": "9a9f8ea6903b604bfb92955333d1d1634c20a885025a864735158accb07e7c5e",
+      "lf_normalized_sha256": "9a9f8ea6903b604bfb92955333d1d1634c20a885025a864735158accb07e7c5e",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V281 \u2014 CROSS-EQUATION INVARIANCE AUDIT & BLIND AUTOMATIC DISCOVERY OF",
+      "top_level_functions": [
+        "verify_invariance_audit",
+        "_eval_clause",
+        "_canonical_clause",
+        "_apply_flip_mask_to_clause",
+        "has_global_flip_symmetry",
+        "build_hidden_structured_instance",
+        "build_random_3sat_control",
+        "exact_tensor_contract",
+        "blind_discover_and_contract",
+        "exhaustive_oracle",
+        "run_v281_experiments",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "collections",
+        "datetime",
+        "fractions",
+        "json",
+        "math",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "F_2",
+        "Lucas",
+        "RFF",
+        "Cayley",
+        "torsion",
+        "tensor",
+        "sum-product",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v282_symmetry_topology_flow_criterion.py",
+      "module_name": "xova_v282_symmetry_topology_flow_criterion",
+      "version": "V282",
+      "bytes": 20955,
+      "raw_bytes_sha256": "5db994432f8c9930289711d54094d580c30f30cdbbad1ad679ee502b2cfb5110",
+      "lf_normalized_sha256": "5db994432f8c9930289711d54094d580c30f30cdbbad1ad679ee502b2cfb5110",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V282 \u2014 SYMMETRY vs TOPOLOGY (FILL-IN) FLOW CRITERION,",
+      "top_level_functions": [
+        "estimate_flow_cost",
+        "exact_contract_factors",
+        "build_overlapping_parity_instance",
+        "factors_from_overlapping_original",
+        "factors_from_overlapping_blind_eliminated",
+        "test_family_a_overlapping_fillin",
+        "test_family_c_invertible_bijection_fillin",
+        "test_family_b_ternary_f3_quotient_and_bijection",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "collections",
+        "datetime",
+        "json",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "F_3",
+        "quotient",
+        "tensor",
+        "sum-product",
+        "symmetry",
+        "ternary"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v283_shared_merge_and_nonmonotone_flow.py",
+      "module_name": "xova_v283_shared_merge_and_nonmonotone_flow",
+      "version": "V283",
+      "bytes": 15847,
+      "raw_bytes_sha256": "8fb6464b59354bc85a862f33650a20af5c9dac705a826cd2fc4717c9c5348281",
+      "lf_normalized_sha256": "8fb6464b59354bc85a862f33650a20af5c9dac705a826cd2fc4717c9c5348281",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V283 \u2014 SHARED SYMMETRY MERGING vs INDEPENDENT LOCAL DECOMPOSITION",
+      "top_level_functions": [
+        "exact_contract_factors",
+        "build_shared_bridge_system",
+        "run_shared_merge_and_nonmonotone_experiment",
+        "run_ternary_nonmonotone_flow",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "collections",
+        "datetime",
+        "json",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "cycle",
+        "sum-product",
+        "symmetry",
+        "ternary"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": false,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v284_ternary_f3_cycle_closure_and_eisenstein.py",
+      "module_name": "xova_v284_ternary_f3_cycle_closure_and_eisenstein",
+      "version": "V284",
+      "bytes": 16992,
+      "raw_bytes_sha256": "aee920af5c8e80c972229044ca44e716391121f00e028b3ba51484497edf034b",
+      "lf_normalized_sha256": "aee920af5c8e80c972229044ca44e716391121f00e028b3ba51484497edf034b",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V284 \u2014 BALANCED-TERNARY F_3 CYCLE CLOSURE, EXACT EISENSTEIN Z[omega]",
+      "top_level_functions": [
+        "mod3_trit",
+        "e_add",
+        "e_mul",
+        "e_trace",
+        "verify_eisenstein_cycle_indicator",
+        "exact_contract",
+        "run_f3_cyclic_experiment",
+        "run_interacting_cycles_hybrid",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "collections",
+        "datetime",
+        "json",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "F_3",
+        "Lucas",
+        "Eisenstein",
+        "cycle",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v285_cycle_basis_symmetry_and_d_pm3.py",
+      "module_name": "xova_v285_cycle_basis_symmetry_and_d_pm3",
+      "version": "V285",
+      "bytes": 17226,
+      "raw_bytes_sha256": "3d942ee6081d7aeae3d81ad1c2db5ed8d0f2676b60b2026987eead93d44e49d2",
+      "lf_normalized_sha256": "3d942ee6081d7aeae3d81ad1c2db5ed8d0f2676b60b2026987eead93d44e49d2",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V285 \u2014 GL(c, F_3) EQUIVALENT CYCLE-BASIS SYMMETRY, AUTOMATIC MINIMUM",
+      "top_level_functions": [
+        "mod3_trit",
+        "verify_d_plus3_vs_d_minus3",
+        "f3_is_independent",
+        "discover_minimum_cycle_basis_f3",
+        "exact_contract_int",
+        "cycle_factor_direct",
+        "run_cycle_basis_symmetry_experiment",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "collections",
+        "datetime",
+        "json",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "F_3",
+        "Eisenstein",
+        "cycle",
+        "symmetry",
+        "ternary"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v286_contragradient_duality_and_hub_flow.py",
+      "module_name": "xova_v286_contragradient_duality_and_hub_flow",
+      "version": "V286",
+      "bytes": 14810,
+      "raw_bytes_sha256": "2bdbe90dc0c8233bacf3e1dd72064616a7bfa55031c6069d293972ed15395d54",
+      "lf_normalized_sha256": "2bdbe90dc0c8233bacf3e1dd72064616a7bfa55031c6069d293972ed15395d54",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V286 \u2014 CONTRAGRADIENT DUALITY (H' = U H, t' = U^(-T) t, H'^T t' = H^T t)",
+      "top_level_functions": [
+        "mod3_trit",
+        "f3_mat_mul",
+        "f3_mat_T",
+        "f3_mat_inv",
+        "verify_contragradient_duality",
+        "exact_contract_int",
+        "cycle_factor_direct",
+        "run_hub_unloading_longer_basis_experiment",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "collections",
+        "datetime",
+        "json",
+        "math",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "F_3",
+        "Lucas",
+        "RFF",
+        "Eisenstein",
+        "contragradient",
+        "cycle",
+        "symmetry",
+        "ternary",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v292_blind_collective_symmetry_discovery.py",
+      "module_name": "xova_v292_blind_collective_symmetry_discovery",
+      "version": "V292",
+      "bytes": 14507,
+      "raw_bytes_sha256": "9cafa7e925b9664d772403e57178d034e865f35ff88bf964034ba11154c22b42",
+      "lf_normalized_sha256": "9cafa7e925b9664d772403e57178d034e865f35ff88bf964034ba11154c22b42",
+      "ast_parseable": true,
+      "purpose_summary": "XOVA V292 \u2014 BLIND DISCOVERY OF COLLECTIVE SYMMETRY EMERGING BETWEEN",
+      "top_level_functions": [
+        "_apply_perm_to_tbl",
+        "blind_discover_collective_symmetry",
+        "eval_factor_list",
+        "count_exhaustive",
+        "count_collective_orbit",
+        "build_collective_s3_from_asymmetric_factors",
+        "build_random_f3_control",
+        "main"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "collections",
+        "datetime",
+        "itertools",
+        "json",
+        "random",
+        "time"
+      ],
+      "mathematical_keywords": [
+        "F_2",
+        "F_3",
+        "annihilate",
+        "cycle",
+        "symmetry"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": false,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "filename": "xova_v338_odd_core_antitone.py",
+      "module_name": "xova_v338_odd_core_antitone",
+      "version": "V338",
+      "bytes": 16377,
+      "raw_bytes_sha256": "9891558fa05cbb0196305bd4d036d142701660dad4b76b43e02a45e55278507a",
+      "lf_normalized_sha256": "9891558fa05cbb0196305bd4d036d142701660dad4b76b43e02a45e55278507a",
+      "ast_parseable": true,
+      "purpose_summary": "xova_v338_odd_core_antitone.py \u2014 Projex X Ophiuchus (P vs NP) Bridge Plugin for Xova & Jarvis.",
+      "top_level_functions": [
+        "bits",
+        "make_graph",
+        "is_bipartite_subset",
+        "odd_core",
+        "find_odd_cycle",
+        "reconstruct_3colouring",
+        "verify_3colouring",
+        "verify_automorphisms",
+        "solve_3col_antitone",
+        "_rank_gf2",
+        "_rank_mod_p",
+        "hankel_cut_rank",
+        "self_test"
+      ],
+      "top_level_classes": [],
+      "imports": [
+        "__future__",
+        "collections",
+        "hashlib",
+        "json",
+        "math",
+        "time",
+        "typing"
+      ],
+      "mathematical_keywords": [
+        "GF(2)",
+        "GF(3)",
+        "Hankel",
+        "Tarjan",
+        "odd_core",
+        "antitone",
+        "quotient",
+        "annihilate",
+        "cycle",
+        "phi"
+      ],
+      "has_main_guard": true,
+      "has_self_test_or_verify_fn": true,
+      "references_broker": false,
+      "references_sce88": false,
+      "references_persistent_memory": false,
+      "references_worm_cipher": false,
+      "mentions_llm_terms": false,
+      "static_import_callers": [],
+      "dynamic_or_subprocess_callers": [],
+      "string_mention_files": [],
+      "recent_ledger_tail_hits": {},
+      "connectivity_tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    }
+  ]
+}

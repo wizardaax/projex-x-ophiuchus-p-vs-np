@@ -30,7 +30,17 @@ from pathlib import Path
 from time import perf_counter
 from typing import Any
 
-VERIFIER_VERSION = "stage0-verify-proof-dag-1.0.0"
+VERIFIER_VERSION = "stage0-verify-proof-dag-1.1.0"
+MAX_FILE_BYTES = 50_000_000  # 50 MB safety ceiling against oversized malformed inputs
+MAX_DAG_STEPS = 500_000
+
+
+def _is_strict_int(x: Any) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def _is_hex_sha256(x: Any) -> bool:
+    return isinstance(x, str) and len(x) == 64 and all(c in "0123456789abcdef" for c in x)
 
 
 def canonical_json_bytes(obj: Any) -> bytes:
@@ -424,6 +434,19 @@ def verify_c4_parity_certificate(
 def verify_proof_file(proof_path: Path, against_graph_path: Path | None = None) -> dict[str, Any]:
     t0 = perf_counter()
     try:
+        return _verify_proof_file_inner(proof_path, against_graph_path, t0)
+    except Exception as exc:
+        return fail_result("INTEGRITY_FAILURE", f"unhandled malformed-object error ({type(exc).__name__}): {exc}", t0)
+
+
+def _verify_proof_file_inner(proof_path: Path, against_graph_path: Path | None, t0: float) -> dict[str, Any]:
+    try:
+        st_size = proof_path.stat().st_size
+    except OSError as exc:
+        return fail_result("INTEGRITY_FAILURE", f"cannot stat proof file: {exc}", t0)
+    if st_size > MAX_FILE_BYTES:
+        return fail_result("INTEGRITY_FAILURE", f"OVERSIZED_INPUT: {st_size} bytes > {MAX_FILE_BYTES}", t0)
+    try:
         raw_text = proof_path.read_text(encoding="utf-8")
         obj = json.loads(raw_text)
     except Exception as exc:
@@ -438,30 +461,40 @@ def verify_proof_file(proof_path: Path, against_graph_path: Path | None = None) 
     ]
     for fld in required:
         if fld not in obj:
-            return fail_result("INTEGRITY_FAILURE", f"missing required field {fld!r}", t0, obj.get("proof_id"))
+            return fail_result("INTEGRITY_FAILURE", f"missing required field {fld!r}", t0, obj.get("proof_id") if isinstance(obj.get("proof_id"), str) else None)
+
+    pid_raw = obj["proof_id"]
+    if not _is_hex_sha256(pid_raw):
+        return fail_result("INTEGRITY_FAILURE", f"invalid proof_id type/format: {type(pid_raw).__name__}", t0, None)
+    if not isinstance(obj["schema_version"], str) or not isinstance(obj["proof_kind"], str):
+        return fail_result("INTEGRITY_FAILURE", "schema_version and proof_kind must be strings", t0, pid_raw)
+    if not _is_hex_sha256(obj["input_sha256"]):
+        return fail_result("INTEGRITY_FAILURE", f"invalid input_sha256 type/format: {type(obj['input_sha256']).__name__}", t0, pid_raw)
+    if not isinstance(obj["field_rules"], dict) or not isinstance(obj["payload"], dict):
+        return fail_result("INTEGRITY_FAILURE", "field_rules and payload must be JSON objects", t0, pid_raw)
 
     # 1. Verify content-addressed proof_id SHA-256 (hash of object excluding proof_id & non-core metadata)
     body_for_hash = {k: v for k, v in obj.items() if k not in ("proof_id", "verifier_metadata")}
     expected_pid = sha256_canonical(body_for_hash)
-    if obj["proof_id"] != expected_pid:
+    if pid_raw != expected_pid:
         return fail_result(
             "INTEGRITY_FAILURE",
-            f"proof_id SHA-256 mismatch: declared {obj['proof_id'][:16]} != actual {expected_pid[:16]}",
+            f"proof_id SHA-256 mismatch: declared {pid_raw[:16]} != actual {expected_pid[:16]}",
             t0,
-            obj["proof_id"],
+            pid_raw,
         )
 
     # 2. Verify canonical_input SHA-256
     cin = obj["canonical_input"]
     if not isinstance(cin, dict) or "n" not in cin or "edges" not in cin:
-        return fail_result("INTEGRITY_FAILURE", "malformed canonical_input", t0, obj["proof_id"])
+        return fail_result("INTEGRITY_FAILURE", "malformed canonical_input", t0, pid_raw)
     actual_in_hash = sha256_canonical(cin)
     if obj["input_sha256"] != actual_in_hash:
         return fail_result(
             "INTEGRITY_FAILURE",
             f"input_sha256 mismatch: declared {obj['input_sha256'][:16]} != actual {actual_in_hash[:16]}",
             t0,
-            obj["proof_id"],
+            pid_raw,
         )
 
     # 3. Optional replay against an external target graph (catches cross-graph certificate substitution!)
@@ -469,24 +502,24 @@ def verify_proof_file(proof_path: Path, against_graph_path: Path | None = None) 
         try:
             ext_g = json.loads(against_graph_path.read_text(encoding="utf-8"))
         except Exception as exc:
-            return fail_result("INTEGRITY_FAILURE", f"failed reading --against-graph: {exc}", t0, obj["proof_id"])
+            return fail_result("INTEGRITY_FAILURE", f"failed reading --against-graph: {exc}", t0, pid_raw)
         ext_hash = sha256_canonical(ext_g)
         if ext_hash != actual_in_hash:
             return fail_result(
                 "LOGICAL_VERIFICATION_FAILURE",
                 f"GRAPH_MISMATCH: proof is for input {actual_in_hash[:16]}, not target graph {ext_hash[:16]}",
                 t0,
-                obj["proof_id"],
+                pid_raw,
             )
 
     n = cin["n"]
     edges = cin["edges"]
-    if not isinstance(n, int) or n <= 0 or not isinstance(edges, list):
-        return fail_result("INTEGRITY_FAILURE", "invalid graph n/edges", t0, obj["proof_id"])
+    if not _is_strict_int(n) or n <= 0 or n > 100000 or not isinstance(edges, list):
+        return fail_result("INTEGRITY_FAILURE", "invalid graph n/edges", t0, pid_raw)
     edge_set = set()
     for e in edges:
-        if not isinstance(e, list) or len(e) != 2 or not (0 <= e[0] < e[1] < n):
-            return fail_result("INTEGRITY_FAILURE", f"non-canonical edge {e!r}", t0, obj["proof_id"])
+        if not isinstance(e, list) or len(e) != 2 or not (_is_strict_int(e[0]) and _is_strict_int(e[1])) or not (0 <= e[0] < e[1] < n):
+            return fail_result("INTEGRITY_FAILURE", f"non-canonical edge {e!r}", t0, pid_raw)
         edge_set.add((e[0], e[1]))
 
     kind = obj["proof_kind"]
@@ -494,12 +527,17 @@ def verify_proof_file(proof_path: Path, against_graph_path: Path | None = None) 
 
     if kind == "DYNAMIC_PC_GF3":
         if obj["field_rules"].get("field") != "GF(3)" or obj["field_rules"].get("reduction") != "z_i^3 = z_i":
-            return fail_result("LOGICAL_VERIFICATION_FAILURE", "unsupported field_rules for DYNAMIC_PC_GF3", t0, obj["proof_id"])
+            return fail_result("LOGICAL_VERIFICATION_FAILURE", "unsupported field_rules for DYNAMIC_PC_GF3", t0, pid_raw)
         max_deg = payload.get("max_deg")
         sym = payload.get("symmetry_justification")
         branches = payload.get("branches")
-        if not isinstance(max_deg, int) or max_deg < 1 or not isinstance(sym, dict) or not isinstance(branches, list):
-            return fail_result("INTEGRITY_FAILURE", "malformed DYNAMIC_PC_GF3 payload", t0, obj["proof_id"])
+        if not _is_strict_int(max_deg) or max_deg < 1 or max_deg > 32 or not isinstance(sym, dict) or not isinstance(branches, list) or not branches:
+            return fail_result("INTEGRITY_FAILURE", "malformed DYNAMIC_PC_GF3 payload", t0, pid_raw)
+        for b_idx, br in enumerate(branches):
+            if not isinstance(br, dict) or not isinstance(br.get("pins"), dict) or not isinstance(br.get("vertex_remap"), dict):
+                return fail_result("INTEGRITY_FAILURE", f"malformed branch {b_idx} structure", t0, pid_raw)
+            if isinstance(br.get("steps"), list) and len(br["steps"]) > MAX_DAG_STEPS:
+                return fail_result("INTEGRITY_FAILURE", f"branch {b_idx} exceeds MAX_DAG_STEPS", t0, pid_raw)
 
         sym_ok, sym_msg = verify_symmetry_justification(n, edge_set, sym, branches)
         if not sym_ok:

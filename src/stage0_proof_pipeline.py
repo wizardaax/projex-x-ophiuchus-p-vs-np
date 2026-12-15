@@ -232,15 +232,21 @@ def make_proof_object(
     return {"proof_id": pid, **body}
 
 
-def store_proof_object(proof_obj: dict[str, Any], meta: dict[str, Any]) -> dict[str, Any]:
-    """Content-addressed immutable object store + append-only JSONL index with deduplication."""
-    OBJECTS_DIR.mkdir(parents=True, exist_ok=True)
+def store_proof_object(
+    proof_obj: dict[str, Any],
+    meta: dict[str, Any],
+    objects_dir: Path,
+    index_path: Path,
+) -> dict[str, Any]:
+    """Content-addressed immutable object store + append-only JSONL index with deduplication.
+    NEVER unlinks or resets an existing persistent index."""
+    objects_dir.mkdir(parents=True, exist_ok=True)
     pid = proof_obj["proof_id"]
-    obj_path = OBJECTS_DIR / f"{pid}.json"
+    obj_path = objects_dir / f"{pid}.json"
     raw_bytes = canonical_json_bytes(proof_obj)
     deduplicated = obj_path.exists()
     if not deduplicated:
-        tmp_path = OBJECTS_DIR / f"{pid}.json.tmp"
+        tmp_path = objects_dir / f"{pid}.json.tmp"
         tmp_path.write_bytes(raw_bytes)
         tmp_path.replace(obj_path)
     idx_entry = {
@@ -252,9 +258,27 @@ def store_proof_object(proof_obj: dict[str, Any], meta: dict[str, Any]) -> dict[
         "deduplicated": deduplicated,
         **meta,
     }
-    with INDEX_PATH.open("a", encoding="utf-8") as fh:
+    with index_path.open("a", encoding="utf-8") as fh:
         fh.write(json.dumps(idx_entry, sort_keys=True) + "\n")
     return {"path": obj_path, "bytes": len(raw_bytes), "deduplicated": deduplicated}
+
+
+def reconstruct_index_from_objects(objects_dir: Path) -> list[dict[str, Any]]:
+    """Rebuild index cleanly from immutable content-addressed objects (ignoring leftover .tmp files)."""
+    entries = []
+    for p in sorted(objects_dir.glob("*.json")):
+        v = run_fresh_verifier(p)
+        if v["valid"]:
+            obj = json.loads(p.read_text(encoding="utf-8"))
+            entries.append({
+                "proof_id": obj["proof_id"],
+                "proof_kind": obj["proof_kind"],
+                "label": obj["canonical_input"]["label"],
+                "input_sha256": obj["input_sha256"],
+                "object_bytes": p.stat().st_size,
+                "reconstructed": True,
+            })
+    return entries
 
 
 def run_fresh_verifier(proof_path: Path, against_graph_path: Path | None = None) -> dict[str, Any]:
@@ -392,13 +416,102 @@ def run_14_tamper_tests(grotz_proof: dict[str, Any], brink_proof: dict[str, Any]
         t14["payload"]["max_deg"] = 4
         check_tamper("14_hash_mismatch_no_rehash", "INTEGRITY_FAILURE", canonical_json_bytes(t14))
 
+        # 15. GPT's exact malformed proof test: proof_id = null (MUST return exit 2 INTEGRITY_FAILURE, NOT exit 1!)
+        t15 = copy.deepcopy(grotz_proof)
+        t15["proof_id"] = None
+        check_tamper("15_proof_id_null", "INTEGRITY_FAILURE", canonical_json_bytes(t15))
+
+        # 16. Invalid field type: boolean n = true
+        t16 = copy.deepcopy(grotz_proof)
+        t16["canonical_input"]["n"] = True
+        check_tamper("16_invalid_field_type_bool_n", "INTEGRITY_FAILURE", canonical_json_bytes(rehash_proof(t16)))
+
+        # 17. Malformed nesting: payload is a list instead of dict
+        t17 = copy.deepcopy(grotz_proof)
+        t17["payload"] = ["bad_list"]
+        check_tamper("17_malformed_nesting_payload_list", "INTEGRITY_FAILURE", canonical_json_bytes(rehash_proof(t17)))
+
+        # 18. Null field_rules
+        t18 = copy.deepcopy(grotz_proof)
+        t18["field_rules"] = None
+        check_tamper("18_null_field_rules", "INTEGRITY_FAILURE", canonical_json_bytes(rehash_proof(t18)))
+
+        # 19. Invalid numeric value: GF(3) coefficient = 99
+        t19 = copy.deepcopy(grotz_proof)
+        t19["payload"]["branches"][0]["axioms"][0][0][1] = 99
+        check_tamper("19_invalid_numeric_coeff_99", "LOGICAL_VERIFICATION_FAILURE", canonical_json_bytes(rehash_proof(t19)))
+
+        # 20. Oversized max_deg = 999
+        t20 = copy.deepcopy(grotz_proof)
+        t20["payload"]["max_deg"] = 999
+        check_tamper("20_oversized_max_deg_999", "INTEGRITY_FAILURE", canonical_json_bytes(rehash_proof(t20)))
+
     return results
 
 
+def test_store_resilience_and_cross_platform(
+    proof_objs: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Verify restart persistence, interrupted-write recovery, index reconstruction, and CRLF/LF hash portability."""
+    with tempfile.TemporaryDirectory() as td:
+        troot = Path(td)
+        obj_dir = troot / "objects"
+        idx_path = troot / "index.jsonl"
+
+        # 1. Write all objects cleanly
+        for po in proof_objs:
+            store_proof_object(po, {"claim_status": "REFUTED"}, obj_dir, idx_path)
+
+        # 2. Simulate interrupted write: leftover .tmp file + truncated last line in index.jsonl
+        (obj_dir / "interrupted_partial.json.tmp").write_bytes(b'{"proof_id":"partial')
+        with idx_path.open("a", encoding="utf-8") as fh:
+            fh.write('{"proof_id":"truncated_line_no_newline')
+
+        # 3. Verify valid lines survive restart & truncated tail is detected without crashing
+        valid_lines = 0
+        corrupt_lines = 0
+        for line in idx_path.read_text(encoding="utf-8").splitlines():
+            try:
+                json.loads(line)
+                valid_lines += 1
+            except json.JSONDecodeError:
+                corrupt_lines += 1
+
+        # 4. Reconstruct full index from immutable objects/*.json (ignoring .tmp)
+        rebuilt = reconstruct_index_from_objects(obj_dir)
+        rebuilt_ids = sorted(e["proof_id"] for e in rebuilt)
+        expected_ids = sorted(po["proof_id"] for po in proof_objs)
+
+        # 5. Cross-platform CRLF vs LF canonical JSON SHA-256 verification
+        sample = proof_objs[0]
+        lf_bytes = (json.dumps(sample, indent=2) + "\n").encode("utf-8")
+        crlf_bytes = (json.dumps(sample, indent=2).replace("\n", "\r\n") + "\r\n").encode("utf-8")
+        raw_lf_sha = hashlib.sha256(lf_bytes).hexdigest()
+        raw_crlf_sha = hashlib.sha256(crlf_bytes).hexdigest()
+        canon_from_lf = sha256_canonical(json.loads(lf_bytes.decode("utf-8")))
+        canon_from_crlf = sha256_canonical(json.loads(crlf_bytes.decode("utf-8")))
+
+        return {
+            "restart_valid_index_lines": valid_lines,
+            "interrupted_tail_detected": corrupt_lines == 1,
+            "tmp_orphan_ignored": len(rebuilt) == len(proof_objs),
+            "index_reconstruction_exact_match": rebuilt_ids == expected_ids,
+            "cross_platform_raw_differs_on_crlf": raw_lf_sha != raw_crlf_sha,
+            "cross_platform_canonical_identical": canon_from_lf == canon_from_crlf,
+            "canonical_sha256": canon_from_lf,
+        }
+
+
 def main() -> None:
-    # Fresh index for clean deterministic Stage 0 benchmark
-    if INDEX_PATH.exists():
-        INDEX_PATH.unlink()
+    # Dedicated isolated temporary directory for benchmark storage — NEVER unlinks persistent index!
+    with tempfile.TemporaryDirectory() as bench_td:
+        bench_root = Path(bench_td)
+        bench_objects = bench_root / "objects"
+        bench_index = bench_root / "index.jsonl"
+        _run_pipeline(bench_objects, bench_index)
+
+
+def _run_pipeline(bench_objects: Path, bench_index: Path) -> None:
 
     verif_out: dict[str, Any] = {
         "schema_version": "stage0-verification-results-1.0",
@@ -424,9 +537,9 @@ def main() -> None:
             "branches": [br_grotz],
         },
     )
-    st_g = store_proof_object(grotz_proof, {"claim_status": "REFUTED", "execution_status": "COMPLETED"})
+    st_g = store_proof_object(grotz_proof, {"claim_status": "REFUTED", "execution_status": "COMPLETED"}, bench_objects, bench_index)
     # Test deduplication by storing exact same proof a second time!
-    st_g_dup = store_proof_object(grotz_proof, {"claim_status": "REFUTED", "execution_status": "COMPLETED_DEDUP_CHECK"})
+    st_g_dup = store_proof_object(grotz_proof, {"claim_status": "REFUTED", "execution_status": "COMPLETED_DEDUP_CHECK"}, bench_objects, bench_index)
     v_grotz = run_fresh_verifier(st_g["path"])
     assert v_grotz["valid"] is True
     verif_out["regressions"]["grotzsch_pc3"] = {
@@ -488,7 +601,7 @@ def main() -> None:
             "branches": brink_branches,
         },
     )
-    st_b = store_proof_object(brink_proof, {"claim_status": "REFUTED", "execution_status": "COMPLETED"})
+    st_b = store_proof_object(brink_proof, {"claim_status": "REFUTED", "execution_status": "COMPLETED"}, bench_objects, bench_index)
     v_brink = run_fresh_verifier(st_b["path"])
     assert v_brink["valid"] is True
     total_b_steps = sum(b["pruned_dag_steps"] for b in brink_branches)
@@ -577,6 +690,7 @@ def main() -> None:
         return []
 
     c4_regs = {}
+    c4_proofs_list = []
     for k_sg, name_sg in [(4, "SG(10,4)_n25"), (5, "SG(12,5)_n36")]:
         sg_adj, _, _ = schrijver_graph(k_sg)
         cert_cycs = extract_c4_certificate_cycles(sg_adj)
@@ -588,7 +702,8 @@ def main() -> None:
             field_rules={"field": "GF(2)", "constraint": "XOR(x_e in C4) = desc(C4) mod 2"},
             payload={"certificate_cycles": cert_cycs},
         )
-        st_c4 = store_proof_object(c4_proof, {"claim_status": "REFUTED", "execution_status": "COMPLETED"})
+        c4_proofs_list.append(c4_proof)
+        st_c4 = store_proof_object(c4_proof, {"claim_status": "REFUTED", "execution_status": "COMPLETED"}, bench_objects, bench_index)
         v_c4 = run_fresh_verifier(st_c4["path"])
         assert v_c4["valid"] is True
         c4_regs[name_sg] = {"claim_status": "REFUTED", "verification": v_c4, "bytes": st_c4["bytes"]}
@@ -609,13 +724,20 @@ def main() -> None:
     all_tamper_pass = all(t["passed"] for t in tamper_list)
     assert all_tamper_pass, "One or more tamper tests failed!"
 
-    # 9. Storage Benchmark Summary
+    # 9. Resilience (restart, interrupted write, index reconstruction) & Cross-Platform Hash Tests
+    all_proofs = [grotz_proof, brink_proof] + c4_proofs_list
+    resilience = test_store_resilience_and_cross_platform(all_proofs)
+    assert resilience["index_reconstruction_exact_match"] is True
+    assert resilience["cross_platform_canonical_identical"] is True
+    verif_out["resilience_and_cross_platform"] = resilience
+    print(f"[STAGE0 RESILIENCE] rebuild={resilience['index_reconstruction_exact_match']} crlf_canon_eq={resilience['cross_platform_canonical_identical']}")
+
+    # 10. Storage Benchmark Summary (measured strictly in isolated temp benchmark store!)
     total_obj_bytes = sum(e["bytes"] for e in storage_entries)
-    index_bytes = INDEX_PATH.stat().st_size
+    index_bytes = bench_index.stat().st_size
     storage_out = {
-        "schema_version": "stage0-storage-benchmark-1.0",
-        "store_objects_dir": "proof_store/objects",
-        "store_index_path": "proof_store/index.jsonl",
+        "schema_version": "stage0-storage-benchmark-1.1",
+        "benchmark_isolation": "dedicated_tempdir_never_unlinks_persistent_index",
         "unique_objects_stored": len(storage_entries),
         "total_object_bytes": total_obj_bytes,
         "index_bytes": index_bytes,
@@ -629,7 +751,7 @@ def main() -> None:
         encoding="utf-8",
     )
     (REPO_ROOT / "STAGE0_STORAGE_BENCHMARK.json").write_text(json.dumps(storage_out, indent=2) + "\n", encoding="utf-8")
-    print(f"[STAGE0 COMPLETE] all_tamper_pass={all_tamper_pass} ({len(tamper_list)}/14) total_obj_bytes={total_obj_bytes} index_bytes={index_bytes}")
+    print(f"[STAGE0 COMPLETE] all_tamper_pass={all_tamper_pass} ({len(tamper_list)}/20) total_obj_bytes={total_obj_bytes} index_bytes={index_bytes}")
 
 
 if __name__ == "__main__":

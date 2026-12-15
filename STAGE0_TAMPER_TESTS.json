@@ -1,6 +1,6 @@
 {
   "all_passed": true,
-  "total_tests": 14,
+  "total_tests": 20,
   "tests": [
     {
       "test_id": "01_altered_input_graph",
@@ -125,7 +125,61 @@
       "actual_status": "INTEGRITY_FAILURE",
       "valid": false,
       "exit_code": 2,
-      "reason": "proof_id SHA-256 mismatch: declared 6675eb3ccf35bb9f != actual d3cc76debd4efc32",
+      "reason": "proof_id SHA-256 mismatch: declared 656f22d13841439d != actual 5e2dbeae82bd51f2",
+      "passed": true
+    },
+    {
+      "test_id": "15_proof_id_null",
+      "expected_status": "INTEGRITY_FAILURE",
+      "actual_status": "INTEGRITY_FAILURE",
+      "valid": false,
+      "exit_code": 2,
+      "reason": "invalid proof_id type/format: NoneType",
+      "passed": true
+    },
+    {
+      "test_id": "16_invalid_field_type_bool_n",
+      "expected_status": "INTEGRITY_FAILURE",
+      "actual_status": "INTEGRITY_FAILURE",
+      "valid": false,
+      "exit_code": 2,
+      "reason": "invalid graph n/edges",
+      "passed": true
+    },
+    {
+      "test_id": "17_malformed_nesting_payload_list",
+      "expected_status": "INTEGRITY_FAILURE",
+      "actual_status": "INTEGRITY_FAILURE",
+      "valid": false,
+      "exit_code": 2,
+      "reason": "field_rules and payload must be JSON objects",
+      "passed": true
+    },
+    {
+      "test_id": "18_null_field_rules",
+      "expected_status": "INTEGRITY_FAILURE",
+      "actual_status": "INTEGRITY_FAILURE",
+      "valid": false,
+      "exit_code": 2,
+      "reason": "field_rules and payload must be JSON objects",
+      "passed": true
+    },
+    {
+      "test_id": "19_invalid_numeric_coeff_99",
+      "expected_status": "LOGICAL_VERIFICATION_FAILURE",
+      "actual_status": "LOGICAL_VERIFICATION_FAILURE",
+      "valid": false,
+      "exit_code": 3,
+      "reason": "branch 0: malformed stored axiom 0: invalid GF(3) coefficient 99",
+      "passed": true
+    },
+    {
+      "test_id": "20_oversized_max_deg_999",
+      "expected_status": "INTEGRITY_FAILURE",
+      "actual_status": "INTEGRITY_FAILURE",
+      "valid": false,
+      "exit_code": 2,
+      "reason": "malformed DYNAMIC_PC_GF3 payload",
       "passed": true
     }
   ]

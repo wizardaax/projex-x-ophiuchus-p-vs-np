@@ -1,7 +1,7 @@
 {
   "schema_version": "stage0-verification-results-1.0",
   "verifier_script": "src/verify_proof_dag.py",
-  "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
+  "verifier_sha256": "1496379bc953e3da6f6b674c1d60787ab6419a31addf7dc5f0f4ef49f624404a",
   "regressions": {
     "grotzsch_pc3": {
       "claim_status": "REFUTED",
@@ -10,14 +10,14 @@
         "verification_status": "VALID_REFUTATION",
         "valid": true,
         "proof_kind": "DYNAMIC_PC_GF3",
-        "proof_id": "6675eb3ccf35bb9f7f2c513af12bfb3469999da4448d9803c084079a17ae2220",
+        "proof_id": "656f22d13841439d074d877f5cfdd72c2945a3a53a9182652db1656264665486",
         "input_sha256": "da4ee38a4eec87f5f3ad55a34694cb4bc807345865e22f598614c89c407b6711",
         "branches_verified": 1,
         "total_dag_steps_replayed": 134,
         "max_deg": 3,
-        "verifier_version": "stage0-verify-proof-dag-1.0.0",
-        "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
-        "verify_s": 0.016215,
+        "verifier_version": "stage0-verify-proof-dag-1.1.0",
+        "verifier_sha256": "1496379bc953e3da6f6b674c1d60787ab6419a31addf7dc5f0f4ef49f624404a",
+        "verify_s": 0.01306,
         "exit_code": 0
       },
       "pruned_dag_steps": 134,
@@ -38,14 +38,14 @@
         "verification_status": "VALID_REFUTATION",
         "valid": true,
         "proof_kind": "DYNAMIC_PC_GF3",
-        "proof_id": "24443f535750f3a5f78ad54d832d871a412637ca951d9b7ac09bd1c684ae4acf",
+        "proof_id": "c428aeaa4c080af007e9634a4fc3cf82d878a63a31a2367745672cbef3653d02",
         "input_sha256": "095444695624e9c4fab8e5d3cadc3ab2a21fe2324ef8eb873b348bfbd915936f",
         "branches_verified": 5,
         "total_dag_steps_replayed": 2489,
         "max_deg": 3,
-        "verifier_version": "stage0-verify-proof-dag-1.0.0",
-        "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
-        "verify_s": 0.044852,
+        "verifier_version": "stage0-verify-proof-dag-1.1.0",
+        "verifier_sha256": "1496379bc953e3da6f6b674c1d60787ab6419a31addf7dc5f0f4ef49f624404a",
+        "verify_s": 0.053605,
         "exit_code": 0
       },
       "branch_dag_steps": [
@@ -63,7 +63,7 @@
       "verdict": "UNKNOWN",
       "final_rank": 869,
       "degree_falls": 6,
-      "seconds": 0.0179
+      "seconds": 0.03175
     },
     "rampone_g64_unanchored_pc3": {
       "claim_status": "UNKNOWN",
@@ -71,13 +71,13 @@
       "verdict": "UNKNOWN",
       "final_rank": 9362,
       "degree_falls": 0,
-      "seconds": 0.17378
+      "seconds": 0.22884
     },
     "resource_timeout_separation": {
       "claim_status": "UNKNOWN",
       "execution_status": "TIMEOUT",
       "never_coerced_to_refuted": true,
-      "seconds": 0.05732
+      "seconds": 0.0619
     },
     "c4_parity_certificates": {
       "SG(10,4)_n25": {
@@ -89,9 +89,9 @@
           "proof_id": "a4f22a6db6b92c917b5f8302c08585b545a74eb49449a704c1bf4ba4ce02da2f",
           "input_sha256": "f0c157492d6364b1f883f43f67e1d1607dc4cedf2dd4b607e4e5a96b0aa0e6ba",
           "certificate_cycles_verified": 27,
-          "verifier_version": "stage0-verify-proof-dag-1.0.0",
-          "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
-          "verify_s": 0.008633,
+          "verifier_version": "stage0-verify-proof-dag-1.1.0",
+          "verifier_sha256": "1496379bc953e3da6f6b674c1d60787ab6419a31addf7dc5f0f4ef49f624404a",
+          "verify_s": 0.002324,
           "exit_code": 0
         },
         "bytes": 1263
@@ -105,13 +105,22 @@
           "proof_id": "07a828cfc890ec66a8839505279857703fb00a367549c2eb10637d9c9909a77c",
           "input_sha256": "6531b20102ee817292ef4f353d3aa980966272b9734d970e3975f06c87dfdc9f",
           "certificate_cycles_verified": 39,
-          "verifier_version": "stage0-verify-proof-dag-1.0.0",
-          "verifier_sha256": "88acdd9ea13d77201205b9412130941c688df008cc23feca9b628b5fba4b2ef5",
-          "verify_s": 0.00703,
+          "verifier_version": "stage0-verify-proof-dag-1.1.0",
+          "verifier_sha256": "1496379bc953e3da6f6b674c1d60787ab6419a31addf7dc5f0f4ef49f624404a",
+          "verify_s": 0.001975,
           "exit_code": 0
         },
         "bytes": 1699
       }
     }
+  },
+  "resilience_and_cross_platform": {
+    "restart_valid_index_lines": 4,
+    "interrupted_tail_detected": true,
+    "tmp_orphan_ignored": true,
+    "index_reconstruction_exact_match": true,
+    "cross_platform_raw_differs_on_crlf": true,
+    "cross_platform_canonical_identical": true,
+    "canonical_sha256": "10fb1ae67c93ba35caa49b60ff6da2da3dbe4f54703381d06228eb06059ca00e"
   }
 }

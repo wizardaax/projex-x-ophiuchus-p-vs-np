@@ -1,0 +1,351 @@
+{
+  "schema_version": "xova-math-dependencies-1.0",
+  "nodes": [
+    {
+      "id": "xova_v262_combined_math_ops",
+      "version": "V262",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v263_tensor_crossing_engine",
+      "version": "V263",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "REGISTERED"
+      ]
+    },
+    {
+      "id": "xova_v264_grouped_ternary_contraction",
+      "version": "V264",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v265_recursive_contraction_audit",
+      "version": "V265",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v266_complete_network_contraction_test",
+      "version": "V266",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v267_exact_tt_bond_audit",
+      "version": "V267",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "REGISTERED"
+      ]
+    },
+    {
+      "id": "xova_v268_direct_lucas_and_topology",
+      "version": "V268",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "REGISTERED"
+      ]
+    },
+    {
+      "id": "xova_v269_preconstruction_cancellation",
+      "version": "V269",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "REGISTERED"
+      ]
+    },
+    {
+      "id": "xova_v270_quotient_and_openai_s56",
+      "version": "V270",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "REGISTERED"
+      ]
+    },
+    {
+      "id": "xova_v271_adam_methodology_flow",
+      "version": "V271",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v272_sum_product_axioms",
+      "version": "V272",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v273_symmetry_discovery_engine",
+      "version": "V273",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v274_sym_antisym_decomposition",
+      "version": "V274",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v275_symmetry_interactions",
+      "version": "V275",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v276_quadratic_algebra_and_32_8_recovery",
+      "version": "V276",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v277_cayley_torsion_unification",
+      "version": "V277",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v278_variance_03_unified_flow",
+      "version": "V278",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v280_unified_symmetry_flow_engine",
+      "version": "V280",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v281_auto_symmetry_transform_and_invariance",
+      "version": "V281",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v282_symmetry_topology_flow_criterion",
+      "version": "V282",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v283_shared_merge_and_nonmonotone_flow",
+      "version": "V283",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v284_ternary_f3_cycle_closure_and_eisenstein",
+      "version": "V284",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v285_cycle_basis_symmetry_and_d_pm3",
+      "version": "V285",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v286_contragradient_duality_and_hub_flow",
+      "version": "V286",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v292_blind_collective_symmetry_discovery",
+      "version": "V292",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    },
+    {
+      "id": "xova_v338_odd_core_antitone",
+      "version": "V338",
+      "tags": [
+        "PRESENT",
+        "IMPORTABLE",
+        "TESTED",
+        "DISCONNECTED"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "xova_v268_direct_lucas_and_topology",
+      "to": "xova_v263_tensor_crossing_engine",
+      "kind": "static_caller"
+    },
+    {
+      "from": "xova_v269_preconstruction_cancellation",
+      "to": "xova_v263_tensor_crossing_engine",
+      "kind": "static_caller"
+    },
+    {
+      "from": "xova_v271_adam_methodology_flow",
+      "to": "xova_v263_tensor_crossing_engine",
+      "kind": "static_caller"
+    },
+    {
+      "from": "xova_v268_direct_lucas_and_topology",
+      "to": "xova_v267_exact_tt_bond_audit",
+      "kind": "static_caller"
+    },
+    {
+      "from": "xova_v268_direct_lucas_and_topology",
+      "to": "xova_research_math_engine",
+      "kind": "static_import"
+    },
+    {
+      "from": "xova_v268_direct_lucas_and_topology",
+      "to": "xova_v263_tensor_crossing_engine",
+      "kind": "static_import"
+    },
+    {
+      "from": "xova_v268_direct_lucas_and_topology",
+      "to": "xova_v267_exact_tt_bond_audit",
+      "kind": "static_import"
+    },
+    {
+      "from": "xova_v271_adam_methodology_flow",
+      "to": "xova_v268_direct_lucas_and_topology",
+      "kind": "static_caller"
+    },
+    {
+      "from": "xova_v269_preconstruction_cancellation",
+      "to": "xova_research_math_engine",
+      "kind": "static_import"
+    },
+    {
+      "from": "xova_v269_preconstruction_cancellation",
+      "to": "xova_v263_tensor_crossing_engine",
+      "kind": "static_import"
+    },
+    {
+      "from": "xova_v271_adam_methodology_flow",
+      "to": "xova_v269_preconstruction_cancellation",
+      "kind": "static_caller"
+    },
+    {
+      "from": "xova_v271_adam_methodology_flow",
+      "to": "xova_v270_quotient_and_openai_s56",
+      "kind": "static_caller"
+    },
+    {
+      "from": "xova_v271_adam_methodology_flow",
+      "to": "xova_research_math_engine",
+      "kind": "static_import"
+    },
+    {
+      "from": "xova_v271_adam_methodology_flow",
+      "to": "xova_v263_tensor_crossing_engine",
+      "kind": "static_import"
+    },
+    {
+      "from": "xova_v271_adam_methodology_flow",
+      "to": "xova_v268_direct_lucas_and_topology",
+      "kind": "static_import"
+    },
+    {
+      "from": "xova_v271_adam_methodology_flow",
+      "to": "xova_v269_preconstruction_cancellation",
+      "kind": "static_import"
+    },
+    {
+      "from": "xova_v271_adam_methodology_flow",
+      "to": "xova_v270_quotient_and_openai_s56",
+      "kind": "static_import"
+    }
+  ]
+}

@@ -1,7 +1,6 @@
 {
-  "schema_version": "stage0-storage-benchmark-1.0",
-  "store_objects_dir": "proof_store/objects",
-  "store_index_path": "proof_store/index.jsonl",
+  "schema_version": "stage0-storage-benchmark-1.1",
+  "benchmark_isolation": "dedicated_tempdir_never_unlinks_persistent_index",
   "unique_objects_stored": 4,
   "total_object_bytes": 186580,
   "index_bytes": 1673,
@@ -9,14 +8,14 @@
   "objects": [
     {
       "label": "Grotzsch_n11_PC3",
-      "proof_id": "6675eb3ccf35bb9f7f2c513af12bfb3469999da4448d9803c084079a17ae2220",
+      "proof_id": "656f22d13841439d074d877f5cfdd72c2945a3a53a9182652db1656264665486",
       "bytes": 9808,
       "dag_steps": 134,
       "bytes_per_step": 73.19
     },
     {
       "label": "Brinkmann_n21_C5_PC3_5branches",
-      "proof_id": "24443f535750f3a5f78ad54d832d871a412637ca951d9b7ac09bd1c684ae4acf",
+      "proof_id": "c428aeaa4c080af007e9634a4fc3cf82d878a63a31a2367745672cbef3653d02",
       "bytes": 173810,
       "dag_steps": 2489,
       "bytes_per_step": 69.83
