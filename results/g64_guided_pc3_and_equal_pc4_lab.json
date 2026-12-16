@@ -1,0 +1,163 @@
+{
+  "schema_version": "g64-guided-pc3-equal-pc4-1.0",
+  "motif_verts": [
+    0,
+    2,
+    15,
+    27,
+    34,
+    44,
+    49,
+    54
+  ],
+  "deleted_control_edge": [
+    0,
+    24
+  ],
+  "orbit_pattern": "01100220",
+  "part_a_pc3_timeout_resolution_25s": [
+    {
+      "vertex": 5,
+      "color": 2,
+      "sat_witness_color": 2,
+      "g64": {
+        "verdict": "TIMEOUT",
+        "final_rank": 19191,
+        "degree_falls": 253,
+        "closure_rounds": 9,
+        "replay_verified": null,
+        "seconds": 28.33784
+      },
+      "sat_control": {
+        "verdict": "UNKNOWN",
+        "final_rank": 15715,
+        "degree_falls": 130,
+        "closure_rounds": 6,
+        "seconds": 2.02609
+      }
+    },
+    {
+      "vertex": 13,
+      "color": 1,
+      "sat_witness_color": 2,
+      "g64": {
+        "verdict": "TIMEOUT",
+        "final_rank": 18559,
+        "degree_falls": 234,
+        "closure_rounds": 14,
+        "replay_verified": null,
+        "seconds": 41.32324
+      },
+      "sat_control": {
+        "verdict": "UNKNOWN",
+        "final_rank": 16814,
+        "degree_falls": 160,
+        "closure_rounds": 8,
+        "seconds": 2.79933
+      }
+    }
+  ],
+  "part_b1_base_orbit_equal_pc4_15k": {
+    "g64": {
+      "name": "G64_01100220_eqPC4_15k",
+      "verdict": "UNKNOWN_BUDGET_REACHED",
+      "free_vars": 56,
+      "pc3_rank": 11398,
+      "pc3_falls": 70,
+      "pc3_seconds": 0.408,
+      "pc3_timed_out": false,
+      "guided_vars_count": 41,
+      "cubic_seeds_available": 10860,
+      "deg4_product_budget": 15000,
+      "deg4_candidates_processed": 15000,
+      "deg4_pivots_added": 13545,
+      "le3_pivots_from_deg4": 106,
+      "pc4_falls": 106,
+      "pc4_fall_to_le2": 12,
+      "final_rank": 25049,
+      "rank_gain_in_pc4": 13651,
+      "pivot_nnz": 169706,
+      "pc4_timed_out": false,
+      "mem_capped": false,
+      "replay_verification": null,
+      "total_seconds": 2.02
+    },
+    "sat_control": {
+      "name": "SAT_01100220_eqPC4_15k",
+      "verdict": "UNKNOWN_BUDGET_REACHED",
+      "free_vars": 56,
+      "pc3_rank": 11064,
+      "pc3_falls": 64,
+      "pc3_seconds": 0.413,
+      "pc3_timed_out": false,
+      "guided_vars_count": 39,
+      "cubic_seeds_available": 10407,
+      "deg4_product_budget": 15000,
+      "deg4_candidates_processed": 15000,
+      "deg4_pivots_added": 13394,
+      "le3_pivots_from_deg4": 88,
+      "pc4_falls": 88,
+      "pc4_fall_to_le2": 10,
+      "final_rank": 24546,
+      "rank_gain_in_pc4": 13482,
+      "pivot_nnz": 165690,
+      "pc4_timed_out": false,
+      "mem_capped": false,
+      "replay_verification": null,
+      "total_seconds": 2.126
+    },
+    "equal_candidates_verified": true
+  },
+  "part_b2_guided_u5c2_equal_pc4_10k": {
+    "g64": {
+      "name": "G64_01100220_u5c2_eqPC4_10k",
+      "verdict": "TIMEOUT",
+      "free_vars": 55,
+      "pc3_rank": 19189,
+      "pc3_falls": 252,
+      "pc3_seconds": 26.809,
+      "pc3_timed_out": true,
+      "guided_vars_count": 49,
+      "cubic_seeds_available": 18604,
+      "deg4_product_budget": 10000,
+      "deg4_candidates_processed": 3072,
+      "deg4_pivots_added": 2558,
+      "le3_pivots_from_deg4": 75,
+      "pc4_falls": 75,
+      "pc4_fall_to_le2": 15,
+      "final_rank": 21822,
+      "rank_gain_in_pc4": 2633,
+      "pivot_nnz": 279085,
+      "pc4_timed_out": true,
+      "mem_capped": false,
+      "replay_verification": null,
+      "total_seconds": 48.875
+    },
+    "sat_control": {
+      "name": "SAT_01100220_u5c2_eqPC4_10k",
+      "verdict": "UNKNOWN_BUDGET_REACHED",
+      "free_vars": 55,
+      "pc3_rank": 15715,
+      "pc3_falls": 130,
+      "pc3_seconds": 1.626,
+      "pc3_timed_out": false,
+      "guided_vars_count": 44,
+      "cubic_seeds_available": 15195,
+      "deg4_product_budget": 10000,
+      "deg4_candidates_processed": 10000,
+      "deg4_pivots_added": 8503,
+      "le3_pivots_from_deg4": 104,
+      "pc4_falls": 104,
+      "pc4_fall_to_le2": 12,
+      "final_rank": 24322,
+      "rank_gain_in_pc4": 8607,
+      "pivot_nnz": 165030,
+      "pc4_timed_out": false,
+      "mem_capped": false,
+      "replay_verification": null,
+      "total_seconds": 2.469
+    },
+    "equal_candidates_verified": false
+  },
+  "total_seconds": 130.26
+}
