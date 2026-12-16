@@ -1,0 +1,373 @@
+{
+  "schema_version": "g64-opt1-opt2-single-orbit-1.0",
+  "motif_verts": [
+    0,
+    2,
+    15,
+    27,
+    34,
+    44,
+    49,
+    54
+  ],
+  "deleted_control_edge": [
+    0,
+    24
+  ],
+  "orbit_pattern": "01100220",
+  "sat_control_extending_witness_verified": true,
+  "option1_failed_literal_pc3": {
+    "probed_vertices": [
+      5,
+      7,
+      12,
+      13,
+      22,
+      23
+    ],
+    "nontrivial_g64_branches_refuted": 0,
+    "orbit_certified_unsat": false,
+    "sat_witness_branch_falsely_refuted": false,
+    "probes": [
+      {
+        "vertex": 5,
+        "deg_in_H": 1,
+        "sat_witness_color": 2,
+        "g64": {
+          "0": {
+            "verdict": "UNSAT",
+            "direct_pin_conflict": true,
+            "final_rank": 21,
+            "degree_falls": 0,
+            "replay_verified": true,
+            "seconds": 0.00096
+          },
+          "1": {
+            "verdict": "TIMEOUT",
+            "direct_pin_conflict": false,
+            "final_rank": 15539,
+            "degree_falls": 135,
+            "replay_verified": null,
+            "seconds": 8.18656
+          },
+          "2": {
+            "verdict": "TIMEOUT",
+            "direct_pin_conflict": false,
+            "final_rank": 18406,
+            "degree_falls": 207,
+            "replay_verified": null,
+            "seconds": 7.72789
+          }
+        },
+        "sat_control": {
+          "0": {
+            "verdict": "UNSAT",
+            "final_rank": 20,
+            "degree_falls": 0,
+            "seconds": 0.00103
+          },
+          "1": {
+            "verdict": "TIMEOUT",
+            "final_rank": 15505,
+            "degree_falls": 147,
+            "seconds": 13.35766
+          },
+          "2": {
+            "verdict": "UNKNOWN",
+            "final_rank": 15715,
+            "degree_falls": 130,
+            "seconds": 1.61121
+          }
+        }
+      },
+      {
+        "vertex": 7,
+        "deg_in_H": 1,
+        "sat_witness_color": 0,
+        "g64": {
+          "0": {
+            "verdict": "UNKNOWN",
+            "direct_pin_conflict": false,
+            "final_rank": 13384,
+            "degree_falls": 96,
+            "replay_verified": null,
+            "seconds": 0.46303
+          },
+          "1": {
+            "verdict": "UNKNOWN",
+            "direct_pin_conflict": false,
+            "final_rank": 13537,
+            "degree_falls": 102,
+            "replay_verified": null,
+            "seconds": 0.56593
+          },
+          "2": {
+            "verdict": "UNSAT",
+            "direct_pin_conflict": true,
+            "final_rank": 31,
+            "degree_falls": 0,
+            "replay_verified": true,
+            "seconds": 0.00122
+          }
+        },
+        "sat_control": {
+          "0": {
+            "verdict": "UNKNOWN",
+            "final_rank": 13078,
+            "degree_falls": 90,
+            "seconds": 0.47747
+          },
+          "1": {
+            "verdict": "UNKNOWN",
+            "final_rank": 13135,
+            "degree_falls": 94,
+            "seconds": 0.50458
+          },
+          "2": {
+            "verdict": "UNSAT",
+            "final_rank": 30,
+            "degree_falls": 0,
+            "seconds": 0.00095
+          }
+        }
+      },
+      {
+        "vertex": 12,
+        "deg_in_H": 1,
+        "sat_witness_color": 0,
+        "g64": {
+          "0": {
+            "verdict": "UNKNOWN",
+            "direct_pin_conflict": false,
+            "final_rank": 16339,
+            "degree_falls": 119,
+            "replay_verified": null,
+            "seconds": 1.18759
+          },
+          "1": {
+            "verdict": "UNSAT",
+            "direct_pin_conflict": true,
+            "final_rank": 9,
+            "degree_falls": 0,
+            "replay_verified": true,
+            "seconds": 0.00081
+          },
+          "2": {
+            "verdict": "UNKNOWN",
+            "direct_pin_conflict": false,
+            "final_rank": 13122,
+            "degree_falls": 91,
+            "replay_verified": null,
+            "seconds": 0.54252
+          }
+        },
+        "sat_control": {
+          "0": {
+            "verdict": "UNKNOWN",
+            "final_rank": 14947,
+            "degree_falls": 111,
+            "seconds": 1.06664
+          },
+          "1": {
+            "verdict": "UNSAT",
+            "final_rank": 8,
+            "degree_falls": 0,
+            "seconds": 0.00117
+          },
+          "2": {
+            "verdict": "UNKNOWN",
+            "final_rank": 12810,
+            "degree_falls": 85,
+            "seconds": 0.48825
+          }
+        }
+      },
+      {
+        "vertex": 13,
+        "deg_in_H": 1,
+        "sat_witness_color": 2,
+        "g64": {
+          "0": {
+            "verdict": "UNSAT",
+            "direct_pin_conflict": true,
+            "final_rank": 55,
+            "degree_falls": 0,
+            "replay_verified": true,
+            "seconds": 0.00122
+          },
+          "1": {
+            "verdict": "TIMEOUT",
+            "direct_pin_conflict": false,
+            "final_rank": 17978,
+            "degree_falls": 208,
+            "replay_verified": null,
+            "seconds": 7.91582
+          },
+          "2": {
+            "verdict": "UNKNOWN",
+            "direct_pin_conflict": false,
+            "final_rank": 12869,
+            "degree_falls": 84,
+            "replay_verified": null,
+            "seconds": 0.44609
+          }
+        },
+        "sat_control": {
+          "0": {
+            "verdict": "UNSAT",
+            "final_rank": 54,
+            "degree_falls": 0,
+            "seconds": 0.00116
+          },
+          "1": {
+            "verdict": "UNKNOWN",
+            "final_rank": 16814,
+            "degree_falls": 160,
+            "seconds": 2.21426
+          },
+          "2": {
+            "verdict": "UNKNOWN",
+            "final_rank": 12337,
+            "degree_falls": 73,
+            "seconds": 0.40535
+          }
+        }
+      },
+      {
+        "vertex": 22,
+        "deg_in_H": 1,
+        "sat_witness_color": 1,
+        "g64": {
+          "0": {
+            "verdict": "UNSAT",
+            "direct_pin_conflict": true,
+            "final_rank": 85,
+            "degree_falls": 0,
+            "replay_verified": true,
+            "seconds": 0.00178
+          },
+          "1": {
+            "verdict": "UNKNOWN",
+            "direct_pin_conflict": false,
+            "final_rank": 12666,
+            "degree_falls": 106,
+            "replay_verified": null,
+            "seconds": 0.48686
+          },
+          "2": {
+            "verdict": "TIMEOUT",
+            "direct_pin_conflict": false,
+            "final_rank": 18517,
+            "degree_falls": 245,
+            "replay_verified": null,
+            "seconds": 5.05348
+          }
+        },
+        "sat_control": {
+          "0": {
+            "verdict": "UNSAT",
+            "final_rank": 84,
+            "degree_falls": 0,
+            "seconds": 0.0019
+          },
+          "1": {
+            "verdict": "UNKNOWN",
+            "final_rank": 12133,
+            "degree_falls": 95,
+            "seconds": 0.42507
+          },
+          "2": {
+            "verdict": "TIMEOUT",
+            "final_rank": 17789,
+            "degree_falls": 223,
+            "seconds": 5.68428
+          }
+        }
+      },
+      {
+        "vertex": 23,
+        "deg_in_H": 1,
+        "sat_witness_color": 1,
+        "g64": {
+          "0": {
+            "verdict": "UNKNOWN",
+            "direct_pin_conflict": false,
+            "final_rank": 13538,
+            "degree_falls": 100,
+            "replay_verified": null,
+            "seconds": 0.46673
+          },
+          "1": {
+            "verdict": "UNKNOWN",
+            "direct_pin_conflict": false,
+            "final_rank": 14469,
+            "degree_falls": 124,
+            "replay_verified": null,
+            "seconds": 0.90299
+          },
+          "2": {
+            "verdict": "UNSAT",
+            "direct_pin_conflict": true,
+            "final_rank": 89,
+            "degree_falls": 0,
+            "replay_verified": true,
+            "seconds": 0.00218
+          }
+        },
+        "sat_control": {
+          "0": {
+            "verdict": "UNKNOWN",
+            "final_rank": 13238,
+            "degree_falls": 94,
+            "seconds": 0.48246
+          },
+          "1": {
+            "verdict": "UNKNOWN",
+            "final_rank": 13094,
+            "degree_falls": 91,
+            "seconds": 0.50075
+          },
+          "2": {
+            "verdict": "UNSAT",
+            "final_rank": 88,
+            "degree_falls": 0,
+            "seconds": 0.00293
+          }
+        }
+      }
+    ]
+  },
+  "option2_selective_pc4": {
+    "g64": {
+      "name": "G64_01100220_selPC4",
+      "verdict": "UNKNOWN",
+      "pc3_rank": 11398,
+      "final_rank": 11398,
+      "pc3_falls": 70,
+      "pc4_falls": 0,
+      "pc4_rounds": 1,
+      "fall_vars_count": 41,
+      "pivot_nnz": 62858,
+      "timed_out": false,
+      "mem_capped": false,
+      "replay_verification": null,
+      "seconds": 0.48
+    },
+    "sat_control": {
+      "name": "SAT_01100220_selPC4",
+      "verdict": "UNKNOWN",
+      "pc3_rank": 11064,
+      "final_rank": 11064,
+      "pc3_falls": 64,
+      "pc4_falls": 0,
+      "pc4_rounds": 1,
+      "fall_vars_count": 39,
+      "pivot_nnz": 61973,
+      "timed_out": false,
+      "mem_capped": false,
+      "replay_verification": null,
+      "seconds": 0.445
+    }
+  },
+  "total_seconds": 62.441
+}
