@@ -163,3 +163,46 @@ python src\rampone_g64_and_unified_lab.py
    - Inspected isolated AOOSTAR candidate `worm_cipher_v3.py` (`V80`) strictly read-only using synthetic test passphrases (zero live keys, zero production edits).
    - **`15 / 15` PASS (`2.34 s`):** verifies exact integer femtoradian golden-angle phase (`< 1e-9 rad` error), empty/short/150KB multi-chunk round-trip, genuine `rounds` mixing (`rounds=1` vs `rounds=7`), V78 AD/CT boundary-shift attack fixed via 64-bit length-framed HMAC-SHA256, 1-bit ciphertext/header/tag/AD/passphrase/truncation tamper rejection, and legacy `WORMC2` backward decryption.
    - Outputs: `WORMCIPHER_V2_V3_AUDIT_REPORT.md` & `WORMCIPHER_V2_V3_TEST_VECTORS.json` (with honest cryptographic scope vs `AES-256-GCM`, `ChaCha20-Poly1305`, `ML-KEM`, `ML-DSA`).
+
+
+---
+
+## 9. Option 3 Parallel Verification — Track A (Ophiuchus Proof Identity) & Track B (Xova Minimum-Information Study) (`2026-12-17`)
+
+### Track A — Mathematical Fingerprint vs Execution Receipt (`src/track_a_math_fingerprint_vs_receipt.py` -> `results/track_a_math_fingerprint_vs_receipt.json`)
+- **Boundary:** Strictly offline on Nitro; **0** of the 6 historical proof files in `proof_store/objects/` modified (verified by pre/post SHA-256); historical `proof_id` values untouched.
+- **Independent Reproduction via `src/verify_proof_dag.py` (`sha256=1496379bc953e3da...`):**
+  - Original proofs replayed (`VALID_REFUTATION`): **6/6**
+  - Timing perturbations preserving mathematical fingerprint: **12/12**
+  - Proof-content mutations detected: **6/6**
+  - Graph-input mutations detected: **6/6**
+  - Distinct mathematical fingerprints recovered: **4**
+    - Grötzsch (`4c8fd0e87abf6ee0...`): `6675eb3c...json` & `b98d1b3a...json` (differed only in `solve_s`)
+    - Brinkmann (`54ec479bba58bde5...`): `24443f53...json` & `a12b971c...json` (differed only in branch `solve_s`)
+    - `SG(10,4)` (`a4f22a6db6b92c91...`): `a4f22a6d...json`
+    - `SG(12,5)` (`07a828cfc890ec66...`): `07a828cf...json`
+- **Unresolved Boundary Preserved:** `G64` remains unresolved by all tested polynomial-calculus runs (`PC_3` fixed-point `31/31 UNKNOWN`; equal-product `PC_4` budget-capped).
+
+### Track B — Xova 5-Axis Minimum-Information Study (`results/track_b_xova_min_info_study.json`, strictly read-only on AOOSTAR, zero production edits)
+| Axis | Mathematical Measurement | Retrieval / Decision Result | What Must Survive vs What Can Be Discarded |
+|---|---|---|---|
+| **1. Equivalent meaning, different vocab (A vs B)** | `A`: `S=0.900999, A_flow=0.214227` · `B`: `S=0.703049, A_flow=0.497131` | `same_q1_retrieved=false` (different docs) | **Lost currently:** lexical tokens differ completely; no vocabulary-invariant relational class maps A & B together. |
+| **2. Reversed relation, same vocab (A vs C)** | `S=0.900999` identical · `A_flow` separated (`0.214227` vs `1.091420`) | `same_q1_retrieved=true` (same doc) | **Must survive:** signed `A_flow` beyond integer `net_cov` tie-breaks without `max(0, A_flow)` clamping. |
+| **3. Distinct histories, same observation (`V338` `n=8`)** | `14` distinct future states, `min_bits_exact=3.8074`, `rank=12` over `GF(2), GF(3), Q` | Independently verified via `v338.self_test()` | **Must survive:** future-state equivalence class / Hankel rank (cannot collapse to initial count `10`). |
+| **4. Identical knowledge, different executions** | Same subject fingerprint identical (`true`); different subject separated (`true`) | Verified via `compute_tool_fingerprint()` | **Can discard:** timestamp, run ID, runtime duration; **must retain:** `(input_hash, engine_version, scope, subject_goal_id, target_agent, target_time_window)`. |
+| **5. Balanced zero conflicting evidence** | `(0,0)` `inf` · `(1,1)` `2.529544` · `(3,3)` `1.460433` · `(30,30)` `0.461830` · `(300,300)` `0.146043` | All 5 have `D=0`, `ucb_mean=0.0`; `S` grows `0->600`, `live_weight_probe` `0.0->3.0` | **Must survive:** `(P, N, S=P+N, zero_reason)` alongside `D=P-N` without artificial clamps. |
+
+
+---
+
+## 10. Balanced-Zero Crossover, `601` Provenance & V274 A/C Selection Dependency (`2026-12-17`)
+- **Artifact:** `src/track_b_crossover_and_ac_analysis.py` -> `results/track_b_crossover_and_ac_analysis.json` (zero equation changes, zero invented coefficients).
+- **Exact Provenance of `601`:** `601 = T + 1` came from the fixed test horizon `T = 600` (`total_trials_across_actions=600`) passed in Track B so all 5 rows shared the horizon of `(300,300)` (`S=600`). In live `xova_conflict_nogood_gate.py`, `T` is computed dynamically as `max(all_actor_trials, n_trials)` from `hidden_zero_gate_telemetry.jsonl`.
+- **Opposing Behaviour at Balanced Zero (`D = P - N = 0`, `S = 2k`):**
+  - Exploration radius `R(S, T) = sqrt(2 * ln(T + 1) / S)` decreases as `O(S^(-1/2))`.
+  - Asymmetric reweighting sensitivity `Delta(S, eps) = (1 + eps)P - N = (eps / 2) * S` increases linearly as `O(S)`.
+  - Exact crossover `R = Delta`: `S*(T, eps) = (8 * ln(T + 1) / eps^2)^(1/3)`. At `T = 600, eps = 0.01`, **`S* = 79.9941`** (`k* = 39.9971`, right between `(30,30)` and `(300,300)`).
+- **Why A (`A_flow=+0.214227`) and C (`A_flow=+1.091420`) Selected the Same `Q1`:**
+  1. Both `A_flow` values were strictly positive, so `max(0.0, A_flow)` clamping was NOT the cause.
+  2. `Zero Infinity and Persistence.docx` was the only candidate with `net_cov = 3` (all others `<= 2`), so integer `net_cov` overrode `sa_term` even on Statement A where rank #2 had higher `A_flow` (`0.463255`) and higher `sa_term` (`1.118396 > 1.115226`).
+  3. The word `"different"` was dropped as a stopword from both bases before V274 ran; only swapping `"identical"` and `"observations"` shifted `A_flow`.

@@ -1,0 +1,144 @@
+{
+  "track": "A_OPHIUCHUS_MATH_FINGERPRINT_VS_RECEIPT",
+  "verifier": "src/verify_proof_dag.py",
+  "verifier_sha256": "1496379bc953e3da6f6b674c1d60787ab6419a31addf7dc5f0f4ef49f624404a",
+  "summary": {
+    "total_proof_files": 6,
+    "original_proofs_replayed_ok": "6/6",
+    "timing_invariance_ok": "12/12",
+    "proof_content_changes_detected": "6/6",
+    "graph_input_changes_detected": "6/6",
+    "distinct_mathematical_fingerprints": 4,
+    "original_files_modified": 0
+  },
+  "equivalence_classes": [
+    {
+      "mathematical_fingerprint": "07a828cfc890ec66a8839505279857703fb00a367549c2eb10637d9c9909a77c",
+      "files": [
+        "07a828cfc890ec66a8839505279857703fb00a367549c2eb10637d9c9909a77c.json"
+      ],
+      "count": 1
+    },
+    {
+      "mathematical_fingerprint": "4c8fd0e87abf6ee0640f737eef91b35f8f80224dcd7d0d0392cbd3e70be79960",
+      "files": [
+        "6675eb3ccf35bb9f7f2c513af12bfb3469999da4448d9803c084079a17ae2220.json",
+        "b98d1b3ac57a6ce07110316daeff1df3a8378d51c8a822f412eda1d15cc4b1c2.json"
+      ],
+      "count": 2
+    },
+    {
+      "mathematical_fingerprint": "54ec479bba58bde5e9b825198ed0d26abfa304665f7b0ece607fa9c28b7d43c4",
+      "files": [
+        "24443f535750f3a5f78ad54d832d871a412637ca951d9b7ac09bd1c684ae4acf.json",
+        "a12b971cfc27b2cd0a89e43a48762892e6c8849ab006351f28a35c23e1f56d3d.json"
+      ],
+      "count": 2
+    },
+    {
+      "mathematical_fingerprint": "a4f22a6db6b92c917b5f8302c08585b545a74eb49449a704c1bf4ba4ce02da2f",
+      "files": [
+        "a4f22a6db6b92c917b5f8302c08585b545a74eb49449a704c1bf4ba4ce02da2f.json"
+      ],
+      "count": 1
+    }
+  ],
+  "records": [
+    {
+      "file": "07a828cfc890ec66a8839505279857703fb00a367549c2eb10637d9c9909a77c.json",
+      "historical_proof_id": "07a828cfc890ec66a8839505279857703fb00a367549c2eb10637d9c9909a77c",
+      "label": null,
+      "proof_kind": "GLOBAL_C4_GF2_PARITY",
+      "replayed_valid_refutation": true,
+      "mathematical_fingerprint": "07a828cfc890ec66a8839505279857703fb00a367549c2eb10637d9c9909a77c",
+      "execution_receipt_metadata": {
+        "proof_id": "07a828cfc890ec66a8839505279857703fb00a367549c2eb10637d9c9909a77c"
+      },
+      "timing_invariance_passed": 2,
+      "proof_content_change_detected": true,
+      "graph_input_change_detected": true
+    },
+    {
+      "file": "24443f535750f3a5f78ad54d832d871a412637ca951d9b7ac09bd1c684ae4acf.json",
+      "historical_proof_id": "24443f535750f3a5f78ad54d832d871a412637ca951d9b7ac09bd1c684ae4acf",
+      "label": null,
+      "proof_kind": "DYNAMIC_PC_GF3",
+      "replayed_valid_refutation": true,
+      "mathematical_fingerprint": "54ec479bba58bde5e9b825198ed0d26abfa304665f7b0ece607fa9c28b7d43c4",
+      "execution_receipt_metadata": {
+        "payload.branches[0].solve_s": 0.09773,
+        "payload.branches[1].solve_s": 0.06022,
+        "payload.branches[2].solve_s": 0.10187,
+        "payload.branches[3].solve_s": 0.13555,
+        "payload.branches[4].solve_s": 0.04726,
+        "proof_id": "24443f535750f3a5f78ad54d832d871a412637ca951d9b7ac09bd1c684ae4acf"
+      },
+      "timing_invariance_passed": 2,
+      "proof_content_change_detected": true,
+      "graph_input_change_detected": true
+    },
+    {
+      "file": "6675eb3ccf35bb9f7f2c513af12bfb3469999da4448d9803c084079a17ae2220.json",
+      "historical_proof_id": "6675eb3ccf35bb9f7f2c513af12bfb3469999da4448d9803c084079a17ae2220",
+      "label": null,
+      "proof_kind": "DYNAMIC_PC_GF3",
+      "replayed_valid_refutation": true,
+      "mathematical_fingerprint": "4c8fd0e87abf6ee0640f737eef91b35f8f80224dcd7d0d0392cbd3e70be79960",
+      "execution_receipt_metadata": {
+        "payload.branches[0].solve_s": 0.00891,
+        "proof_id": "6675eb3ccf35bb9f7f2c513af12bfb3469999da4448d9803c084079a17ae2220"
+      },
+      "timing_invariance_passed": 2,
+      "proof_content_change_detected": true,
+      "graph_input_change_detected": true
+    },
+    {
+      "file": "a12b971cfc27b2cd0a89e43a48762892e6c8849ab006351f28a35c23e1f56d3d.json",
+      "historical_proof_id": "a12b971cfc27b2cd0a89e43a48762892e6c8849ab006351f28a35c23e1f56d3d",
+      "label": null,
+      "proof_kind": "DYNAMIC_PC_GF3",
+      "replayed_valid_refutation": true,
+      "mathematical_fingerprint": "54ec479bba58bde5e9b825198ed0d26abfa304665f7b0ece607fa9c28b7d43c4",
+      "execution_receipt_metadata": {
+        "payload.branches[0].solve_s": 0.09851,
+        "payload.branches[1].solve_s": 0.05554,
+        "payload.branches[2].solve_s": 0.10993,
+        "payload.branches[3].solve_s": 0.12926,
+        "payload.branches[4].solve_s": 0.04825,
+        "proof_id": "a12b971cfc27b2cd0a89e43a48762892e6c8849ab006351f28a35c23e1f56d3d"
+      },
+      "timing_invariance_passed": 2,
+      "proof_content_change_detected": true,
+      "graph_input_change_detected": true
+    },
+    {
+      "file": "a4f22a6db6b92c917b5f8302c08585b545a74eb49449a704c1bf4ba4ce02da2f.json",
+      "historical_proof_id": "a4f22a6db6b92c917b5f8302c08585b545a74eb49449a704c1bf4ba4ce02da2f",
+      "label": null,
+      "proof_kind": "GLOBAL_C4_GF2_PARITY",
+      "replayed_valid_refutation": true,
+      "mathematical_fingerprint": "a4f22a6db6b92c917b5f8302c08585b545a74eb49449a704c1bf4ba4ce02da2f",
+      "execution_receipt_metadata": {
+        "proof_id": "a4f22a6db6b92c917b5f8302c08585b545a74eb49449a704c1bf4ba4ce02da2f"
+      },
+      "timing_invariance_passed": 2,
+      "proof_content_change_detected": true,
+      "graph_input_change_detected": true
+    },
+    {
+      "file": "b98d1b3ac57a6ce07110316daeff1df3a8378d51c8a822f412eda1d15cc4b1c2.json",
+      "historical_proof_id": "b98d1b3ac57a6ce07110316daeff1df3a8378d51c8a822f412eda1d15cc4b1c2",
+      "label": null,
+      "proof_kind": "DYNAMIC_PC_GF3",
+      "replayed_valid_refutation": true,
+      "mathematical_fingerprint": "4c8fd0e87abf6ee0640f737eef91b35f8f80224dcd7d0d0392cbd3e70be79960",
+      "execution_receipt_metadata": {
+        "payload.branches[0].solve_s": 0.00648,
+        "proof_id": "b98d1b3ac57a6ce07110316daeff1df3a8378d51c8a822f412eda1d15cc4b1c2"
+      },
+      "timing_invariance_passed": 2,
+      "proof_content_change_detected": true,
+      "graph_input_change_detected": true
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "provenance_of_601": {
+    "formula": "sqrt(2 * ln(T + 1) / S)",
+    "value_601": "T + 1 where T = 600 was a fixed test constant (total_trials_across_actions=600) in Track B so all 5 rows shared the same horizon as the largest row (300,300) with S=600.",
+    "live_production_T": "In live xova_conflict_nogood_gate.py, T is NOT fixed at 600; it is dynamically computed as max(all_actor_trials, n_trials) from hidden_zero_gate_telemetry.jsonl."
+  },
+  "opposing_behaviour_balanced_zero": {
+    "exploration_scaling": "R(S, T) = sqrt(2 * ln(T + 1) / S) ~ O(S^(-1/2)) (strictly decreasing with S)",
+    "asymmetric_sensitivity_scaling": "Delta(S, eps) = (1 + eps)*P - N = (eps / 2) * S ~ O(S) (strictly increasing with S)",
+    "exact_crossover_formula": "S*(T, eps) = (8 * ln(T + 1) / eps^2)^(1/3)",
+    "T600_eps001_table": [
+      {
+        "P": 0,
+        "N": 0,
+        "D": 0,
+        "S": 0,
+        "ucb_radius_T600": null,
+        "ucb_is_inf": true,
+        "asymmetric_delta_eps001": 0.0,
+        "dominant_term": "EXPLORATION"
+      },
+      {
+        "P": 1,
+        "N": 1,
+        "D": 0,
+        "S": 2,
+        "ucb_radius_T600": 2.529544,
+        "ucb_is_inf": false,
+        "asymmetric_delta_eps001": 0.01,
+        "dominant_term": "EXPLORATION"
+      },
+      {
+        "P": 3,
+        "N": 3,
+        "D": 0,
+        "S": 6,
+        "ucb_radius_T600": 1.460433,
+        "ucb_is_inf": false,
+        "asymmetric_delta_eps001": 0.03,
+        "dominant_term": "EXPLORATION"
+      },
+      {
+        "P": 30,
+        "N": 30,
+        "D": 0,
+        "S": 60,
+        "ucb_radius_T600": 0.46183,
+        "ucb_is_inf": false,
+        "asymmetric_delta_eps001": 0.3,
+        "dominant_term": "EXPLORATION"
+      },
+      {
+        "P": 40,
+        "N": 40,
+        "D": 0,
+        "S": 80,
+        "ucb_radius_T600": 0.399956,
+        "ucb_is_inf": false,
+        "asymmetric_delta_eps001": 0.4,
+        "dominant_term": "ASYMMETRIC_SENSITIVITY"
+      },
+      {
+        "P": 300,
+        "N": 300,
+        "D": 0,
+        "S": 600,
+        "ucb_radius_T600": 0.146043,
+        "ucb_is_inf": false,
+        "asymmetric_delta_eps001": 3.0,
+        "dominant_term": "ASYMMETRIC_SENSITIVITY"
+      }
+    ],
+    "crossover_grid": [
+      {
+        "T": 60,
+        "T_plus_1": 61,
+        "eps": 0.01,
+        "S_crossover": 69.0253,
+        "k_crossover_each_side": 34.5126,
+        "value_at_crossover": 0.345126
+      },
+      {
+        "T": 60,
+        "T_plus_1": 61,
+        "eps": 0.05,
+        "S_crossover": 23.6063,
+        "k_crossover_each_side": 11.8032,
+        "value_at_crossover": 0.590158
+      },
+      {
+        "T": 60,
+        "T_plus_1": 61,
+        "eps": 0.1,
+        "S_crossover": 14.871,
+        "k_crossover_each_side": 7.4355,
+        "value_at_crossover": 0.743552
+      },
+      {
+        "T": 600,
+        "T_plus_1": 601,
+        "eps": 0.01,
+        "S_crossover": 79.9941,
+        "k_crossover_each_side": 39.9971,
+        "value_at_crossover": 0.399971
+      },
+      {
+        "T": 600,
+        "T_plus_1": 601,
+        "eps": 0.05,
+        "S_crossover": 27.3576,
+        "k_crossover_each_side": 13.6788,
+        "value_at_crossover": 0.68394
+      },
+      {
+        "T": 600,
+        "T_plus_1": 601,
+        "eps": 0.1,
+        "S_crossover": 17.2342,
+        "k_crossover_each_side": 8.6171,
+        "value_at_crossover": 0.861711
+      },
+      {
+        "T": 6000,
+        "T_plus_1": 6001,
+        "eps": 0.01,
+        "S_crossover": 88.6199,
+        "k_crossover_each_side": 44.3099,
+        "value_at_crossover": 0.443099
+      },
+      {
+        "T": 6000,
+        "T_plus_1": 6001,
+        "eps": 0.05,
+        "S_crossover": 30.3076,
+        "k_crossover_each_side": 15.1538,
+        "value_at_crossover": 0.757689
+      },
+      {
+        "T": 6000,
+        "T_plus_1": 6001,
+        "eps": 0.1,
+        "S_crossover": 19.0926,
+        "k_crossover_each_side": 9.5463,
+        "value_at_crossover": 0.954629
+      }
+    ]
+  },
+  "v274_ac_selection_dependency": {
+    "statement_A": "Two systems have identical observations today but different outcomes tomorrow.",
+    "statement_C": "Two systems have different observations today but identical outcomes tomorrow.",
+    "finding_1_net_cov_dominance": "Zero Infinity and Persistence.docx is the ONLY candidate with net_cov=3 (matched_basis=['systems','identical','observations']); all other candidates have net_cov<=2. On Statement A, rank #2 (Adam Hive Hub v3) actually had higher A_flow (0.463255 > 0.214227) and higher sa_term (1.118396 > 1.115226), yet rank #1 still won because integer net_cov is the primary sort key in (net_cov, sa_term, prov_rank).",
+    "finding_2_stopword_drop": "The word 'different' was removed as a stopword from both A and C bases before V274 ran. The only remaining difference between A's basis and C's basis was swapping the order of 'identical' and 'observations', which changed A_flow from +0.214227 to +1.091420 without representing the 'identical vs different' contrast itself.",
+    "finding_3_negative_clamp_not_cause": "Both A (+0.214227) and C (+1.091420) had strictly positive A_flow, confirming that removing max(0.0, A_flow) alone cannot resolve the A vs C retrieval failure.",
+    "A_basis": [
+      "two",
+      "systems",
+      "identical",
+      "observations",
+      "outcomes",
+      "tomorrow"
+    ],
+    "C_basis": [
+      "two",
+      "systems",
+      "observations",
+      "identical",
+      "outcomes",
+      "tomorrow"
+    ],
+    "A_top5": [
+      {
+        "ref": "Zero Infinity and Persistence.docx",
+        "net_cov": 3,
+        "S_frob": 0.900999,
+        "A_flow": 0.214227,
+        "sa_term": 1.115226,
+        "prov_rank": 2
+      },
+      {
+        "ref": "Adam Hive Hub v3_251119_215749.pdf.ocr.txt",
+        "net_cov": 2,
+        "S_frob": 0.655141,
+        "A_flow": 0.463255,
+        "sa_term": 1.118396,
+        "prov_rank": 2
+      },
+      {
+        "ref": "memory_graph.json (ADAMS_2025_DERIVATION_METHODOLOGY.md)",
+        "net_cov": 2,
+        "S_frob": 0.558872,
+        "A_flow": 0.395182,
+        "sa_term": 0.954054,
+        "prov_rank": 1
+      },
+      {
+        "ref": "mesh_runner.py",
+        "net_cov": 2,
+        "S_frob": 0.513896,
+        "A_flow": 0.36338,
+        "sa_term": 0.877276,
+        "prov_rank": 2
+      },
+      {
+        "ref": "mesh_runner_linux.py",
+        "net_cov": 2,
+        "S_frob": 0.50298,
+        "A_flow": 0.355661,
+        "sa_term": 0.858641,
+        "prov_rank": 2
+      }
+    ],
+    "C_top5": [
+      {
+        "ref": "Zero Infinity and Persistence.docx",
+        "net_cov": 3,
+        "S_frob": 0.900999,
+        "A_flow": 1.09142,
+        "sa_term": 1.992419,
+        "prov_rank": 2
+      },
+      {
+        "ref": "Adam Hive Hub v3_251119_215749.pdf.ocr.txt",
+        "net_cov": 2,
+        "S_frob": 0.655141,
+        "A_flow": 0.463255,
+        "sa_term": 1.118396,
+        "prov_rank": 2
+      },
+      {
+        "ref": "memory_graph.json (ADAMS_2025_DERIVATION_METHODOLOGY.md)",
+        "net_cov": 2,
+        "S_frob": 0.558872,
+        "A_flow": 0.395182,
+        "sa_term": 0.954054,
+        "prov_rank": 1
+      },
+      {
+        "ref": "mesh_runner.py",
+        "net_cov": 2,
+        "S_frob": 0.513896,
+        "A_flow": 0.36338,
+        "sa_term": 0.877276,
+        "prov_rank": 2
+      },
+      {
+        "ref": "mesh_runner_linux.py",
+        "net_cov": 2,
+        "S_frob": 0.50298,
+        "A_flow": 0.355661,
+        "sa_term": 0.858641,
+        "prov_rank": 2
+      }
+    ]
+  }
+}
